@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Captl'instant</title></head>
+<body>
+<script>
+// Transmet une seule fois au Studio (studio.captlinstant.fr) l'accès et les styles enregistrés sur ce navigateur.
+(function(){
+  var ST='https://studio.captlinstant.fr', KEYS=['kitAcces','siteAcces','kitStyles','csStyle','csType','csPrompt','csOnb','csStrat'];
+  if(window.parent===window) return;
+  var o={}; try{ KEYS.forEach(function(k){ var v=localStorage.getItem(k); if(v!==null) o[k]=v; }); }catch(_){}
+  window.parent.postMessage({captXfer:o},ST);
+})();
+</script>
+</body></html>
