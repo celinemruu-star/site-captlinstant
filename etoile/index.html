@@ -982,6 +982,11 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
 .ce-play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:14px;cursor:pointer;flex:none;font-weight:700}
 .ce-play:hover{background:var(--acc)}
 .ce-ctrl input[type=range]{flex:1}
+.ce-zone{display:block;margin:12px auto 0;border:1px solid var(--line2);background:var(--card);color:var(--dim);border-radius:999px;padding:7px 13px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;cursor:pointer}
+.ce-zone:before{content:"";display:inline-block;width:10px;height:14px;border:1.5px dashed currentColor;border-radius:2px;margin-right:8px;vertical-align:-3px}
+.ce-zone[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs-gridg i{position:absolute;left:0;right:0;top:12.5%;bottom:12.5%;border:2px dashed rgba(255,255,255,.85);box-shadow:0 0 0 999px rgba(18,15,12,.35);pointer-events:none}
+.cs-gridn{max-width:340px;margin:12px auto 0;font:500 11.5px/1.5 var(--mono);color:var(--mut);text-align:center}
 .ce-time{font:500 12px/1 var(--mono);color:var(--dim);min-width:86px;text-align:right}
 .ce-insp{padding:0;overflow:hidden}
 .ce-tabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -2931,14 +2936,14 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   /* ---------- types de contenu : réglages prêts à l'emploi ---------- */
   function TYPES(){ return {
-    conseil:{n:T('Conseil face caméra','Talking-head tip'),d:T('sous-titres bas · coupes normales','captions low · normal cuts'),kw:'blanc_gras',pos:'bas',up:false,size:1,lvl:'normale',hook:1,hs:'pill',bar:0,mc:22,mw:5,cta:T('Abonne-toi pour plus de conseils','Follow for more tips'),btn:T("S'abonner",'Follow')},
-    tuto:{n:T('Tuto / astuce','Tutorial / hack'),d:T('étiquettes · rythmé · barre de progression','labels · punchy · progress bar'),kw:'etiquette_couleur',pos:'bas',up:false,size:1,lvl:'forte',hook:1,hs:'pill',bar:1,mc:18,mw:4,cta:T('Enregistre ce tuto pour plus tard','Save this for later'),btn:T('Enregistrer','Save')},
-    story:{n:T('Storytime / vlog','Storytime / vlog'),d:T('italique · centré · coupes légères','italic · centred · light cuts'),kw:'clair_italique',pos:'milieu',up:false,size:1.05,lvl:'douce',hook:1,hs:'grand',bar:0,mc:24,mw:6,cta:T('Abonne-toi pour la suite','Follow for part 2'),btn:T("S'abonner",'Follow')},
-    promo:{n:T('Promo / offre','Promo / offer'),d:T('majuscules · très rythmé · bouton','caps · very punchy · button'),kw:'etiquette_couleur',pos:'milieu',up:true,size:1.1,lvl:'forte',hook:1,hs:'pill',bar:1,mc:14,mw:3,cta:T('Réserve ta place maintenant','Book your spot now'),btn:T('Réserver','Book now')},
-    interview:{n:T('Interview / podcast','Interview / podcast'),d:T('horizontal → vertical · coupes douces','landscape → vertical · gentle cuts'),kw:'blanc_gras',pos:'bas',up:false,size:.95,lvl:'douce',hook:1,hs:'grand',bar:0,mc:26,mw:6,cta:T("Écoute l'épisode en entier",'Listen to the full episode'),btn:T('Écouter','Listen')},
-    citation:{n:T('Motivation / citation','Motivation / quote'),d:T('gros texte centré · calme','big centred text · calm'),kw:'clair_italique',pos:'milieu',up:false,size:1.3,lvl:'normale',hook:0,hs:'grand',bar:0,mc:22,mw:5,cta:T("Envoie-la à quelqu'un qui en a besoin",'Send it to someone who needs it'),btn:T('Partager','Share')},
-    evenement:{n:T('Mariage / événement','Wedding / event'),d:T('élégant · sans coupe · titre','elegant · no cuts · title'),kw:'clair_italique',pos:'bas',up:false,size:1,lvl:'off',hook:1,hs:'grand',bar:0,mc:24,mw:6,cta:T('Réserve ta date','Book your date'),btn:T('Me contacter','Contact me')},
-    libre:{n:T('Autre / libre','Other / free'),d:T('réglages par défaut','default settings'),kw:'blanc_gras',pos:'bas',up:false,size:1,lvl:'normale',hook:0,hs:'pill',bar:0,mc:22,mw:5,cta:T('Abonne-toi','Follow me'),btn:T("S'abonner",'Follow')} }; }
+    conseil:{n:T('Conseil face caméra','Talking-head tip'),d:T('sous-titres bas · coupes normales','captions low · normal cuts'),kw:'blanc_gras',pos:'bas',up:false,size:1,lvl:'normale',an:'mot',hook:1,hs:'pill',bar:0,mc:22,mw:5,cta:T('Abonne-toi pour plus de conseils','Follow for more tips'),btn:T("S'abonner",'Follow')},
+    tuto:{n:T('Tuto / astuce','Tutorial / hack'),d:T('étiquettes · rythmé · barre de progression','labels · punchy · progress bar'),kw:'etiquette_couleur',pos:'bas',up:false,size:1,lvl:'forte',an:'mot',hook:1,hs:'pill',bar:1,mc:18,mw:4,cta:T('Enregistre ce tuto pour plus tard','Save this for later'),btn:T('Enregistrer','Save')},
+    story:{n:T('Storytime / vlog','Storytime / vlog'),d:T('italique · centré · coupes légères','italic · centred · light cuts'),kw:'clair_italique',pos:'milieu',up:false,size:1.05,lvl:'douce',an:'pop',hook:1,hs:'grand',bar:0,mc:24,mw:6,cta:T('Abonne-toi pour la suite','Follow for part 2'),btn:T("S'abonner",'Follow')},
+    promo:{n:T('Promo / offre','Promo / offer'),d:T('majuscules · très rythmé · bouton','caps · very punchy · button'),kw:'etiquette_couleur',pos:'milieu',up:true,size:1.1,lvl:'forte',an:'pop',hook:1,hs:'pill',bar:1,mc:14,mw:3,cta:T('Réserve ta place maintenant','Book your spot now'),btn:T('Réserver','Book now')},
+    interview:{n:T('Interview / podcast','Interview / podcast'),d:T('horizontal → vertical · coupes douces','landscape → vertical · gentle cuts'),kw:'blanc_gras',pos:'bas',up:false,size:.95,lvl:'douce',an:'bloc',hook:1,hs:'grand',bar:0,mc:26,mw:6,cta:T("Écoute l'épisode en entier",'Listen to the full episode'),btn:T('Écouter','Listen')},
+    citation:{n:T('Motivation / citation','Motivation / quote'),d:T('gros texte centré · calme','big centred text · calm'),kw:'clair_italique',pos:'milieu',up:false,size:1.3,lvl:'normale',an:'pop',hook:0,hs:'grand',bar:0,mc:22,mw:5,cta:T("Envoie-la à quelqu'un qui en a besoin",'Send it to someone who needs it'),btn:T('Partager','Share')},
+    evenement:{n:T('Mariage / événement','Wedding / event'),d:T('élégant · sans coupe · titre','elegant · no cuts · title'),kw:'clair_italique',pos:'bas',up:false,size:1,lvl:'off',an:'bloc',hook:1,hs:'grand',bar:0,mc:24,mw:6,cta:T('Réserve ta date','Book your date'),btn:T('Me contacter','Contact me')},
+    libre:{n:T('Autre / libre','Other / free'),d:T('réglages par défaut','default settings'),kw:'blanc_gras',pos:'bas',up:false,size:1,lvl:'normale',an:'mot',hook:0,hs:'pill',bar:0,mc:22,mw:5,cta:T('Abonne-toi','Follow me'),btn:T("S'abonner",'Follow')} }; }
   var TYPE_POS={bas:76,milieu:46,haut:14};
   var TIPS=function(){ return [T('Les 3 premières secondes décident de tout : commence par ta phrase la plus forte.','The first 3 seconds decide everything: open with your strongest line.'),T('Filme face à une fenêtre : la lumière du jour est le meilleur projecteur gratuit.','Film facing a window: daylight is the best free light.'),T('Regarde l\'objectif, pas l\'écran : tu parles directement à la personne.','Look at the lens, not the screen: you\'re talking straight to the viewer.'),T('Une vidéo = une idée. Si tu en as trois, fais-en trois vidéos.','One video = one idea. If you have three, make three videos.'),T('Finis toujours par une action claire : s\'abonner, enregistrer, réserver.','Always end with one clear action: follow, save, book.'),T('Le son compte plus que l\'image : un micro-cravate à 15 € change tout.','Sound matters more than image: a €15 lav mic changes everything.'),T('Tu as raté une phrase ? Recommence-la sans couper : le studio enlèvera la mauvaise prise.','Fluffed a line? Just say it again: the studio removes the bad take.'),T('Poste à la même heure plusieurs fois par semaine : la régularité bat la perfection.','Post at the same time several times a week: consistency beats perfection.')]; };
 
@@ -2946,7 +2951,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function styles(){ return store('kitStyles')||[]; }
   function activeStyle(){ var id=store('csStyle'), L=styles(); for(var i=0;i<L.length;i++) if(String(L[i].id)===String(id)) return L[i]; if(id==='def') return DEF; return L[0]||DEF; }
   function lum(h){ h=String(h||'#000').replace('#',''); if(h.length===3) h=h.replace(/./g,'$&$&'); var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255; return .2126*r+.7152*g+.0722*b; }
-  function lookFrom(s){ return {sid:s.id,princ:s.princ||DEF.princ,clair:s.clair||DEF.clair,titre:s.titre||DEF.titre,sub:s.sub||DEF.sub,logo:s.logo||null,kw:'blanc_gras',pos:'bas',size:1,upper:false,logoOn:!!s.logo}; }
+  function lookFrom(s){ return {sid:s.id,princ:s.princ||DEF.princ,clair:s.clair||DEF.clair,titre:s.titre||DEF.titre,sub:s.sub||DEF.sub,logo:s.logo||null,kw:'blanc_gras',pos:'bas',anim:'mot',size:1,upper:false,logoOn:!!s.logo}; }
   function accent(L){ return lum(L.princ)>0.22?L.princ:L.clair; }
   function onAcc(L){ return lum(accent(L))>.55?'#1A100A':'#FFFFFF'; }
 
@@ -2965,7 +2970,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function ensureLogo(){ var s=P.look.logo; if(s===logoSrc) return; logoSrc=s; logoImg=null; if(!s) return; var im=new Image(); im.onload=function(){ logoImg=im; }; im.src=s; }
   function fontsReady(){ var L=P.look, fs=['800 40px "'+L.sub+'"','700 40px "'+L.sub+'"','italic 600 40px "'+L.titre+'"','400 40px "'+L.titre+'"']; return Promise.all(fs.map(function(f){ try{ return document.fonts.load(f); }catch(_){ return null; } })).catch(function(){}); }
   function applyType(k,keepText){ var t=TYPES()[k]||TYPES().conseil, L=P.look; P.type=k; store('csType',k);
-    L.kw=t.kw; L.pos=t.pos; L.upper=t.up; L.size=t.size; P.level=t.lvl; P.hook.on=!!t.hook; P.hook.st=t.hs; P.bar=!!t.bar;
+    L.kw=t.kw; L.pos=t.pos; L.anim=t.an||'mot'; L.upper=t.up; L.size=t.size; P.level=t.lvl; P.hook.on=!!t.hook; P.hook.st=t.hs; P.bar=!!t.bar;
     if(!keepText){ P.end.cta=t.cta; P.end.btn=t.btn; }
     if(P.words.length){ P.caps=buildCaps(P.words); }
     if(P.rms){ P.keep=computeKeep(); } fontsReady(); }
@@ -3055,26 +3060,45 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   function drawVideo(ctx,Wd,H,v){ ctx.fillStyle='#120F0C'; ctx.fillRect(0,0,Wd,H); if(!v||v.readyState<2||!v.videoWidth) return;
     var vw=v.videoWidth, vh=v.videoHeight, s=Math.max(Wd/vw,H/vh)*P.zoom, w=vw*s, h=vh*s; try{ ctx.drawImage(v,(Wd-w)*P.offX,(H-h)*P.offY,w,h); }catch(_){} }
+  /* zones sûres Instagram (9:16) : hors barre du haut, hors légende/boutons en bas, et dans le recadrage 4:5 du fil */
+  var SAFE={top:.155,bot:.75,left:.06,right:.86};
+  function capY(pos,H){ if(P.fmt==='9:16') return {haut:H*.25,milieu:H*.5,bas:H*.665}[pos]||H*.665; return {haut:H*.22,milieu:H*.5,bas:H*.76}[pos]||H*.76; }
   function drawCaption(ctx,Wd,H,t){
     var c=null; for(var i=0;i<P.caps.length;i++){ var q=P.caps[i]; if(t>=q.s&&t<q.e){ c=q; break; } } if(!c||!c.words.length) return;
-    var L=P.look, A=accent(L), fs=Wd*.072*L.size, st=L.kw, up=L.upper||st==='blanc_gras';
-    var pop=1-.12*Math.max(0,1-(t-c.s)/.12);
-    var items=c.words.map(function(w){ return {t:up?w.w.toUpperCase():w.w,k:w.k,said:w.s<=t+.02}; });
+    var L=P.look, A=accent(L), fs=Wd*.072*L.size, st=L.kw, up=L.upper||st==='blanc_gras', an=L.anim||'mot';
+    var pop=an==='bloc'?1-.12*Math.max(0,1-(t-c.s)/.12):1;
+    var cur=-1; c.words.forEach(function(w,k){ if(w.s<=t+.02) cur=k; });
+    var items=c.words.map(function(w,k){ return {t:up?w.w.toUpperCase():w.w,k:w.k,i:k,s:w.s,said:k<=cur,now:k===cur}; });
     function fontOf(w){ if(st==='clair_italique'&&w.k) return 'italic 600 '+Math.round(fs*1.18)+'px "'+L.titre+'"'; return (st==='blanc_gras'?'800 ':'700 ')+Math.round(fs)+'px "'+L.sub+'"'; }
-    ctx.save(); ctx.font=fontOf({}); var lines=wrapWords(ctx,items,Wd*.82,fontOf), lh=fs*1.28;
-    var y0={haut:H*.24,milieu:H*.5,bas:H*.74}[L.pos]||H*.74; y0-=(lines.length-1)*lh/2;
-    ctx.translate(Wd/2,y0); ctx.scale(pop,pop); ctx.textBaseline='middle';
+    ctx.save(); ctx.font=fontOf({}); var maxW=Wd*(P.fmt==='9:16'?.76:.82), lines=wrapWords(ctx,items,maxW,fontOf), lh=fs*1.28;
+    var y0=capY(L.pos,H)-(lines.length-1)*lh/2; if(P.fmt==='9:16'){ var yb=y0+(lines.length-.5)*lh; if(yb>H*SAFE.bot) y0-=yb-H*SAFE.bot; }
+    var cxm=P.fmt==='9:16'?Wd*(SAFE.left+SAFE.right)/2:Wd/2;
+    ctx.translate(cxm,y0); ctx.scale(pop,pop); ctx.textBaseline='middle';
     lines.forEach(function(ln,li){ var y=li*lh, x=-ln.w/2; ctx.font=fontOf({}); var sp=ctx.measureText(' ').width;
-      var lightP=lum(L.princ)>.55; if(st==='etiquette_couleur'){ var px=fs*.38; ctx.fillStyle=L.princ; rr(ctx,x-px,y-lh*.48,ln.w+px*2,lh*.96,fs*.22); ctx.fill(); }
-      ln.ws.forEach(function(it){ var w=it.w; ctx.font=fontOf(w); ctx.globalAlpha=w.said?1:.62;
-        if(st==='etiquette_couleur'){ if(w.k){ ctx.fillStyle=lightP?'#1A100A':L.clair; rr(ctx,x-fs*.12,y-lh*.4,it.m+fs*.24,lh*.8,fs*.16); ctx.fill(); ctx.fillStyle=L.princ; } else ctx.fillStyle=lightP?'#1A100A':L.clair; ctx.fillText(w.t,x,y); }
+      var vis=ln.ws.filter(function(it){ return an!=='pop'||it.w.said; }); if(!vis.length) return;
+      var lightP=lum(L.princ)>.55;
+      if(st==='etiquette_couleur'){ var px=fs*.38, wv=ln.w; if(an==='pop'){ wv=0; ln.ws.forEach(function(it,k){ if(it.w.said) wv+=(k?sp:0)+it.m+(it.w.k?fs*.14:0); }); } ctx.fillStyle=L.princ; rr(ctx,x-px,y-lh*.48,wv+px*2,lh*.96,fs*.22); ctx.fill(); }
+      ln.ws.forEach(function(it){ var w=it.w; if(an==='pop'&&!w.said){ x+=it.m+sp+(w.k?fs*.14:0); return; }
+        ctx.font=fontOf(w); var sc=1, al=1;
+        if(an==='pop'){ var a=Math.min(1,Math.max(0,(t-w.s)/.12)); sc=.55+.45*(1-Math.pow(1-a,3)); al=a<1?.4+.6*a:1; }
+        if(an==='mot'&&w.now&&st!=='etiquette_couleur'){ sc=1.08; }
+        ctx.save(); ctx.globalAlpha=al; ctx.translate(x+it.m/2,y); ctx.scale(sc,sc); var xx=-it.m/2;
+        var hot=(an==='mot'&&w.now);
+        if(st==='etiquette_couleur'){ if(w.k||hot){ ctx.fillStyle=lightP?'#1A100A':L.clair; rr(ctx,xx-fs*.12,-lh*.4,it.m+fs*.24,lh*.8,fs*.16); ctx.fill(); ctx.fillStyle=L.princ; } else ctx.fillStyle=lightP?'#1A100A':L.clair; ctx.fillText(w.t,xx,0); }
         else { ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=fs*.28; ctx.shadowOffsetY=fs*.05;
-          if(st==='blanc_gras'){ ctx.lineJoin='round'; ctx.lineWidth=fs*.14; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.strokeText(w.t,x,y); }
-          ctx.fillStyle=w.k?A:'#fff'; ctx.fillText(w.t,x,y); ctx.shadowColor='transparent'; }
-        x+=it.m+sp+(w.k?fs*.14:0); }); });
+          if(st==='blanc_gras'){ ctx.lineJoin='round'; ctx.lineWidth=fs*.14; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.strokeText(w.t,xx,0); }
+          ctx.fillStyle=(w.k||hot)?A:'#fff'; if(hot&&!w.k&&lum(A)<.12) ctx.fillStyle=L.clair; ctx.fillText(w.t,xx,0); }
+        ctx.restore(); x+=it.m+sp+(w.k?fs*.14:0); }); });
+    ctx.restore(); }
+  function drawZones(ctx,Wd,H){ if(!P.zones||P.exporting||P.fmt!=='9:16') return; ctx.save();
+    ctx.fillStyle='rgba(18,15,12,.55)'; ctx.fillRect(0,0,Wd,H*SAFE.top); ctx.fillRect(0,H*SAFE.bot,Wd,H*(1-SAFE.bot)); ctx.fillRect(Wd*SAFE.right,H*SAFE.top,Wd*(1-SAFE.right),H*(SAFE.bot-SAFE.top));
+    ctx.setLineDash([Wd*.015,Wd*.012]); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=Math.max(1,Wd*.003); ctx.strokeRect(Wd*SAFE.left,H*SAFE.top,Wd*(SAFE.right-SAFE.left),H*(SAFE.bot-SAFE.top)); ctx.setLineDash([]);
+    ctx.fillStyle='#fff'; ctx.font='600 '+Math.round(Wd*.032)+'px Archivo,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(T('Haut caché dans le fil Instagram','Top hidden in the Instagram feed'),Wd/2,H*SAFE.top/2); ctx.fillText(T('Légende, pseudo et musique d\'Instagram','Instagram caption, username and audio'),Wd/2,H*(SAFE.bot+1)/2);
+    ctx.save(); ctx.translate(Wd*(SAFE.right+1)/2,H*(SAFE.top+SAFE.bot)/2); ctx.rotate(Math.PI/2); ctx.fillText(T('Boutons j\'aime · commenter · partager','Like · comment · share buttons'),0,0); ctx.restore();
     ctx.restore(); }
   function drawHook(ctx,Wd,H,o){ if(!P.hook.on||!P.hook.text||o>=HOOK_D) return; var L=P.look, a=Math.min(1,o/.2,(HOOK_D-o)/.3), sc=.86+.14*Math.min(1,o/.25);
-    ctx.save(); ctx.globalAlpha=Math.max(0,a); ctx.textAlign='center'; ctx.textBaseline='middle'; var y=H*(P.fmt==='9:16'?.17:.15);
+    ctx.save(); ctx.globalAlpha=Math.max(0,a); ctx.textAlign='center'; ctx.textBaseline='middle'; var y=H*(P.fmt==='9:16'?.225:.15);
     if(P.hook.st==='pill'){ var fs=Wd*.064; ctx.font='400 '+Math.round(fs)+'px "'+L.titre+'"'; var ls=wrapWords(ctx,P.hook.text.split(/\s+/).map(function(w){return {t:w};}),Wd*.74,function(){return ctx.font;}), lh=fs*1.32;
       ctx.translate(Wd/2,y); ctx.scale(sc,sc); ctx.rotate(-.02);
       ls.forEach(function(ln,i){ var yy=(i-(ls.length-1)/2)*lh, w=ln.w+fs*.9; ctx.fillStyle=accent(L); rr(ctx,-w/2,yy-lh*.47,w,lh*.94,fs*.25); ctx.fill(); ctx.fillStyle=onAcc(L); ctx.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),0,yy+fs*.04); }); }
@@ -3083,7 +3107,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       l2.forEach(function(ln,i){ ctx.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),0,(i-(l2.length-1)/2)*f2*1.1); }); }
     ctx.restore(); }
   function drawBar(ctx,Wd,H,o){ if(!P.bar) return; var cd=contentDur()||1, p=Math.min(1,o/cd); ctx.fillStyle='rgba(255,255,255,.22)'; ctx.fillRect(0,0,Wd,H*.008); ctx.fillStyle=accent(P.look); ctx.fillRect(0,0,Wd*p,H*.008); }
-  function drawLogo(ctx,Wd){ if(!P.look.logoOn||!logoImg) return; var s=Wd*.13, r=logoImg.width/logoImg.height, w=r>=1?s:s*r, h=r>=1?s/r:s; ctx.globalAlpha=.95; ctx.drawImage(logoImg,Wd*.06,Wd*.07,w,h); ctx.globalAlpha=1; }
+  function drawLogo(ctx,Wd){ if(!P.look.logoOn||!logoImg) return; var s=Wd*.13, r=logoImg.width/logoImg.height, w=r>=1?s:s*r, h=r>=1?s/r:s; ctx.globalAlpha=.95; ctx.drawImage(logoImg,Wd*.06,P.fmt==='9:16'?cv.height*.165:Wd*.07,w,h); ctx.globalAlpha=1; }
   function drawEnd(ctx,Wd,H,te){ var L=P.look, a=Math.min(1,te/.35), pop=Math.min(1,te/.4), bg=lum(L.princ)>.55?'#120F0C':L.princ, fg=lum(L.princ)>.55?L.princ:L.clair;
     ctx.save(); ctx.globalAlpha=.92*a; ctx.fillStyle=bg; ctx.fillRect(0,0,Wd,H); ctx.globalAlpha=a;
     var y=H*.42; if(logoImg){ var s=Wd*.3, r=logoImg.width/logoImg.height, w=r>=1?s:s*r, h=r>=1?s/r:s; ctx.drawImage(logoImg,(Wd-w)/2,y-h-Wd*.08,w,h); }
@@ -3096,7 +3120,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function frame(){ var Wd=cv.width, H=cv.height, v=cur(), o=outTime(); drawVideo(cx,Wd,H,v);
     if(P.phase==='end'){ drawEnd(cx,Wd,H,o-contentDur()); }
     else { drawLogo(cx,Wd); drawCaption(cx,Wd,H,v.currentTime); drawHook(cx,Wd,H,o); drawBar(cx,Wd,H,o); }
-    if(!unlocked()) drawMark(cx,Wd,H); }
+    if(!unlocked()) drawMark(cx,Wd,H); drawZones(cx,Wd,H); }
 
   /* ---------- frise (timeline) ---------- */
   function drawTL(){ var c=document.getElementById('csTL'); if(!c||!P.dur) return; var r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1, Wd=Math.max(10,Math.round(r.width*dpr)), H=Math.round(86*dpr);
@@ -3168,11 +3192,17 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   /* ---------- export ---------- */
   var REC=null, recChunks=[], recMime='';
-  function pickMime(){ var L=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']; if(!window.MediaRecorder) return null; for(var i=0;i<L.length;i++){ try{ if(MediaRecorder.isTypeSupported(L[i])) return L[i]; }catch(_){} } return ''; }
+  var MP4=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.4D4028,mp4a.40.2','video/mp4;codecs=avc1.42E028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2'];
+  function pickMime(){ if(!window.MediaRecorder) return null; var ok=function(m){ try{ return MediaRecorder.isTypeSupported(m); }catch(_){ return false; } };
+    for(var i=0;i<MP4.length;i++) if(ok(MP4[i])) return MP4[i];
+    var safari=/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent); if(safari&&ok('video/mp4')) return 'video/mp4';
+    var W=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']; for(var k=0;k<W.length;k++) if(ok(W[k])) return W[k]; return ''; }
   function lockModal(what){ var m=document.createElement('div'); m.className='cs-modal'; m.innerHTML='<div class="box" role="dialog" aria-modal="true"><p class="cs-eyebrow">'+T('Aperçu gratuit','Free preview')+'</p><h2>'+T('Ton montage est <em>prêt.</em>','Your edit is <em>ready.</em>')+'</h2><p>'+esc(what||T('L\'essai te montre le résultat sur ta vidéo. Pour la télécharger sans filigrane, débloque Captl\'instant Studio : montage, sous-titres, couverture et transcription, sans limite.','The trial shows you the result on your video. To download it without the watermark, unlock Captl\'instant Studio: editing, subtitles, cover and transcript, unlimited.'))+'</p><div class="cs-acts"><a class="cs-btn" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer le studio','Unlock the studio')+(price()?' · '+esc(price()):'')+'</a><button type="button" class="cs-btn ghost" data-code>'+T('J\'ai un code','I have a code')+'</button><button type="button" class="cs-link" data-close>'+T('Plus tard','Later')+'</button></div></div>';
     m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-close]')) m.remove(); if(e.target.closest('[data-code]')){ m.remove(); go('compte'); } }); root.appendChild(m); }
-  async function doExport(){ if(!P.file) return; if(!unlocked()) return lockModal();
-    var mime=pickMime(); if(mime===null){ toast(T('Ce navigateur ne sait pas enregistrer de vidéo. Essaie Chrome ou Safari à jour.','This browser cannot record video. Try an up-to-date Chrome or Safari.')); return; }
+  function webmModal(){ var m=document.createElement('div'); m.className='cs-modal'; m.innerHTML='<div class="box" role="dialog" aria-modal="true"><p class="cs-eyebrow">'+T('Format vidéo','Video format')+'</p><h2>'+T('Ouvre le studio dans <em>Chrome ou Safari.</em>','Open the studio in <em>Chrome or Safari.</em>')+'</h2><p>'+T('Ce navigateur ne sait enregistrer qu\'en .webm, un format qu\'Instagram refuse souvent. Dans Chrome (ordinateur ou Android) ou Safari (iPhone, Mac), ta vidéo sort en .mp4, prête pour Instagram.','This browser can only record .webm, a format Instagram often rejects. In Chrome (desktop or Android) or Safari (iPhone, Mac), your video comes out as .mp4, ready for Instagram.')+'</p><div class="cs-acts"><button type="button" class="cs-btn" data-close>'+T('Compris','Got it')+'</button><button type="button" class="cs-link" data-force>'+T('Exporter quand même en .webm','Export as .webm anyway')+'</button></div></div>';
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-close]')) m.remove(); if(e.target.closest('[data-force]')){ m.remove(); doExport(true); } }); root.appendChild(m); }
+  async function doExport(force){ if(!P.file) return; if(!unlocked()) return lockModal();
+    var mime=pickMime(); if(mime!==null&&!/mp4/.test(mime)&&!force) return webmModal(); if(mime===null){ toast(T('Ce navigateur ne sait pas enregistrer de vidéo. Essaie Chrome ou Safari à jour.','This browser cannot record video. Try an up-to-date Chrome or Safari.')); return; }
     pause(); audioGraph(); await fontsReady(); sizeCanvas(true); P.exporting=true; recMime=mime; refreshExp();
     seekOut(0); await new Promise(function(r){ setTimeout(r,450); });
     var st=cv.captureStream(30), tr=st.getVideoTracks(); if(dest) tr=tr.concat(dest.stream.getAudioTracks());
@@ -3211,7 +3241,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(!P.typed) return topbar()+'<section class="cs-one wide"><p class="cs-eyebrow">'+T('Étape 2 sur 3','Step 2 of 3')+'</p><h1>'+T('C\'est quel <em>type</em> de vidéo ?','What <em>kind</em> of video is it?')+'</h1><p class="lede">'+T('On règle les sous-titres, l\'accroche et la fin pour toi. Tu pourras changer après.','We set the subtitles, hook and ending for you. You can change it later.')+'</p><div class="cs-types">'+typeCards()+'</div><div class="cs-after"><div class="cs-wait" id="csWait">'+waitMsg()+'</div><button type="button" class="cs-link" data-skiptype>'+T('Passer cette étape','Skip this step')+'</button></div></section>';
     var TY=TYPES(), d=FMT[P.fmt];
     return topbar()+'<div class="ce"><div class="ce-top"><span class="ce-name" title="'+esc(P.name)+'">'+esc(P.name)+'</span><span class="ce-sep"></span><select id="csType" aria-label="'+T('Type de vidéo','Type of video')+'">'+Object.keys(TY).map(function(k){return '<option value="'+k+'"'+(P.type===k?' selected':'')+'>'+esc(TY[k].n)+'</option>';}).join('')+'</select>'+segBtns('fmt',P.fmt,[['9:16','9:16'],['4:5','4:5'],['1:1','1:1']])+'<span class="ce-sp"></span><button type="button" class="cs-btn ghost sm" data-new>'+T('Autre vidéo','Another video')+'</button><button type="button" class="cs-btn" data-export'+(P.st==='audio'?' disabled':'')+'>'+(unlocked()?T('Exporter','Export'):T('Exporter','Export')+' 🔒')+' <span class="k">'+d[0]+'×'+d[1]+'</span></button></div>'+
-      '<div class="ce-main"><div class="ce-stage"><div class="ce-frame" id="csFrame" style="aspect-ratio:'+d[0]+'/'+d[1]+'"></div><div class="ce-ctrl"><button type="button" class="ce-play" id="csPlay">▶</button><input type="range" id="csSeek" min="0" max="1000" value="0" aria-label="'+T('Position','Position')+'"><span class="ce-time" id="csTime"></span></div></div>'+
+      '<div class="ce-main"><div class="ce-stage"><div class="ce-frame" id="csFrame" style="aspect-ratio:'+d[0]+'/'+d[1]+'"></div><div class="ce-ctrl"><button type="button" class="ce-play" id="csPlay">▶</button><input type="range" id="csSeek" min="0" max="1000" value="0" aria-label="'+T('Position','Position')+'"><span class="ce-time" id="csTime"></span></div>'+(P.fmt==='9:16'?'<button type="button" class="ce-zone" data-zones aria-pressed="'+!!P.zones+'">'+T('Zones Instagram','Instagram safe zones')+'</button>':'')+'</div>'+
       '<div class="cs-box ce-insp"><div class="ce-tabs" role="tablist">'+[['subs',T('Texte','Text')],['style',T('Style','Style')],['hook',T('Accroche','Hook')],['cuts',T('Coupes','Cuts')],['frame',T('Cadre','Frame')],['music',T('Musique','Music')],['end',T('Fin','Ending')]].map(function(t){ return '<button type="button" class="ce-tab" role="tab" data-tab="'+t[0]+'" aria-selected="'+(P.tab===t[0])+'"><i></i>'+t[1]+'</button>'; }).join('')+'</div><div class="ce-pb" id="csPB">'+panel()+'</div><div class="ce-exp" id="csExp">'+expBar()+'</div></div></div>'+
       '<div class="ce-tl"><canvas id="csTL" aria-label="'+T('Frise de la vidéo','Video timeline')+'"></canvas><div class="ce-leg"><span><b style="background:var(--lime)"></b>'+T('gardé','kept')+'</span><span><b style="background:repeating-linear-gradient(135deg,#ECE4DA 0 3px,#D8CDBF 3px 4px)"></b>'+T('blanc coupé : clique pour le remettre','cut silence: click to put back')+'</span><span><b style="border:1px dashed var(--lime)"></b>'+T('remis : clique pour recouper','put back: click to cut again')+'</span><span><b style="background:rgba(194,71,58,.35)"></b>'+T('phrase retirée','removed line')+'</span></div></div></div>'; }
   function waitMsg(){ var m=stMsg(); if(!m) return '<i class="ok"></i>'+T('Ta vidéo est prête.','Your video is ready.'); return '<i></i>'+esc(m); }
@@ -3227,6 +3257,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       return h; }
     if(P.tab==='style'){ var L2=styles(); return '<div class="cs-f"><label for="csSty">'+T('Ton style','Your style')+'</label><select id="csSty"><option value="def"'+(String(L.sid)==='def'?' selected':'')+'>Captl\'instant</option>'+L2.map(function(s){return '<option value="'+esc(s.id)+'"'+(String(s.id)===String(L.sid)?' selected':'')+'>'+esc(s.nom)+'</option>';}).join('')+'</select><small><a href="#studio" data-p="cfg">'+T('Créer un nouveau style dans le configurateur →','Create a new style in the configurator →')+'</a></small></div>'+
       '<div class="cs-f"><span class="lab">'+T('Sous-titres','Subtitles')+'</span>'+segBtns('kw',L.kw,[['blanc_gras',T('Gras contour','Bold outline')],['clair_italique',T('Mot en italique','Italic word')],['etiquette_couleur',T('Étiquette','Label')]])+'</div>'+
+      '<div class="cs-f"><span class="lab">'+T('Animation','Animation')+'</span>'+segBtns('anim',L.anim||'mot',[['mot',T('Mot par mot','Word by word')],['pop',T('Apparition','Pop-in')],['bloc',T('Phrase entière','Whole line')]])+'<small>'+T('« Mot par mot » allume chaque mot au moment où tu le dis : c\'est le style qui retient le plus l\'attention.','“Word by word” lights up each word as you say it: the style that holds attention best.')+'</small></div>'+
       '<div class="cs-f"><span class="lab">'+T('Position','Position')+'</span>'+segBtns('pos',L.pos,[['haut',T('Haut','Top')],['milieu',T('Milieu','Middle')],['bas',T('Bas','Bottom')]])+'</div>'+
       '<div class="cs-2"><div class="cs-f"><label for="csPr">'+T('Couleur principale','Main colour')+'</label><input type="color" id="csPr" value="'+esc(L.princ)+'"></div><div class="cs-f"><label for="csCl">'+T('Couleur claire','Light colour')+'</label><input type="color" id="csCl" value="'+esc(L.clair)+'"></div></div>'+
       '<div class="cs-2"><div class="cs-f"><label for="csFt">'+T('Police des titres','Title font')+'</label><select id="csFt">'+FONTS.map(function(f){return '<option'+(f===L.titre?' selected':'')+'>'+f+'</option>';}).join('')+'</select></div><div class="cs-f"><label for="csFs">'+T('Police des sous-titres','Subtitle font')+'</label><select id="csFs">'+FONTS.map(function(f){return '<option'+(f===L.sub?' selected':'')+'>'+f+'</option>';}).join('')+'</select></div></div>'+
@@ -3247,7 +3278,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function couverture(){ var h=topbar()+'<h1>'+T('Ta <em>couverture.</em>','Your <em>cover.</em>')+'</h1><p class="lede">'+T('Choisis l\'image, écris ton titre : ta miniature est prête pour ta grille Instagram.','Pick the frame, write your title: your thumbnail is ready for your Instagram grid.')+'</p>';
     if(!P.file) return h+'<div style="margin-top:24px;max-width:720px">'+drop('csDropC')+'</div>';
     if(COV.title==='') COV.title=P.hook.text||(P.caps[0]?P.caps[0].words.map(function(w){return w.w;}).join(' '):'');
-    return h+'<div class="cs-cov" style="margin-top:24px"><div class="ce-frame" style="aspect-ratio:9/16;max-width:340px"><canvas id="csCov" width="1080" height="1920"></canvas></div><div class="cs-box"><div class="cs-f"><label for="csCt">'+T('Image de la vidéo','Video frame')+'</label><input type="range" id="csCt" min="0" max="1000" value="'+Math.round((COV.t==null?.3:COV.t)*1000)+'"></div><div class="cs-f"><label for="csCti">'+T('Titre','Title')+'</label><input type="text" id="csCti" value="'+esc(COV.title)+'" maxlength="60"></div><div class="cs-f"><span class="lab">'+T('Mise en page','Layout')+'</span>'+segBtns('lay',COV.lay,[['pill',T('Étiquette','Label')],['bas',T('Grand titre en bas','Big title bottom')],['haut',T('En haut','Top')]])+'</div><button type="button" class="cs-btn" data-cov>'+T('Télécharger la couverture','Download the cover')+(unlocked()?'':' 🔒')+'</button></div></div>'; }
+    return h+'<div class="cs-cov" style="margin-top:24px"><div><div class="ce-frame cs-gridg" style="aspect-ratio:9/16;max-width:340px"><canvas id="csCov" width="1080" height="1920"></canvas><i aria-hidden="true"></i></div><p class="cs-gridn">'+T('Le cadre pointillé = ce qui s\'affiche sur ta grille de profil Instagram. Garde ton titre dedans.','The dotted frame = what shows on your Instagram profile grid. Keep your title inside it.')+'</p></div><div class="cs-box"><div class="cs-f"><label for="csCt">'+T('Image de la vidéo','Video frame')+'</label><input type="range" id="csCt" min="0" max="1000" value="'+Math.round((COV.t==null?.3:COV.t)*1000)+'"></div><div class="cs-f"><label for="csCti">'+T('Titre','Title')+'</label><input type="text" id="csCti" value="'+esc(COV.title)+'" maxlength="60"></div><div class="cs-f"><span class="lab">'+T('Mise en page','Layout')+'</span>'+segBtns('lay',COV.lay,[['pill',T('Étiquette','Label')],['bas',T('Grand titre en bas','Big title bottom')],['haut',T('En haut','Top')]])+'</div><button type="button" class="cs-btn" data-cov>'+T('Télécharger la couverture','Download the cover')+(unlocked()?'':' 🔒')+'</button></div></div>'; }
   function drawCover(){ var c=document.getElementById('csCov'); if(!c) return; var g=c.getContext('2d'), Wd=1080, H=1920, L=P.look; drawVideo(g,Wd,H,P.vc);
     var t=(COV.title||'').trim(); if(t){ g.save(); g.textAlign='center'; g.textBaseline='middle';
       if(COV.lay==='bas'){ var gr=g.createLinearGradient(0,H*.5,0,H); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.75)'); g.fillStyle=gr; g.fillRect(0,H*.5,Wd,H*.5); g.font='400 120px "'+L.titre+'"'; var ls=wrapWords(g,t.split(/\s+/).map(function(w){return {t:w};}),Wd*.84,function(){return g.font;}); g.fillStyle='#fff'; ls.forEach(function(ln,i){ g.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),Wd/2,H*.78-(ls.length-1-i)*132); }); }
@@ -3311,9 +3342,10 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(t.closest('[data-skiptype]')){ P.typed=true; draw(); return; }
     var ty=t.closest('[data-type]'); if(ty){ applyType(ty.dataset.type); if(page==='montage'&&!P.typed){ P.typed=true; draw(); return; } root.querySelectorAll('.cs-type').forEach(function(x){ x.setAttribute('aria-pressed',String(x===ty)); }); toast(TYPES()[P.type].n+' · '+T('réglages appliqués','settings applied')); return; }
     if(t.closest('[data-new]')){ pickFile(); return; }
+    var zb=t.closest('[data-zones]'); if(zb){ P.zones=!P.zones; zb.setAttribute('aria-pressed',String(P.zones)); if(P.zones) toast(T('Garde ton texte dans le cadre pointillé.','Keep your text inside the dotted frame.')); return; }
     var tb=t.closest('[data-tab]'); if(tb){ P.tab=tb.dataset.tab; root.querySelectorAll('.ce-tab').forEach(function(x){ x.setAttribute('aria-selected',String(x===tb)); }); $('#csPB').innerHTML=panel(); return; }
     var sg=t.closest('.cs-seg button'); if(sg){ var name=sg.parentNode.dataset.seg, v=sg.dataset.v; root.querySelectorAll('.cs-seg[data-seg="'+name+'"] button').forEach(function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); });
-      if(name==='kw'||name==='pos'){ P.look[name]=v; fontsReady(); }
+      if(name==='kw'||name==='pos'||name==='anim'){ P.look[name]=v; fontsReady(); }
       else if(name==='level'){ var o=outTime(); P.level=v; P.keep=computeKeep(); seekOut(Math.min(o,contentDur())); $('#csPB').innerHTML=panel(); updTime(); }
       else if(name==='lang'){ P.lang=v; if(P.file&&confirm(T('Réécrire les sous-titres dans cette langue ?','Rewrite the subtitles in this language?'))){ var f=P.file; loadFile(f); } }
       else if(name==='hs'){ P.hook.st=v; }
@@ -3332,7 +3364,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     var d=t.closest('[data-dl]'); if(d){ if(!unlocked()) return lockModal(T('La transcription s\'affiche gratuitement. Pour télécharger le .srt et le .txt, débloque Captl\'instant Studio.','The transcript shows for free. To download the .srt and .txt, unlock Captl\'instant Studio.')); if(d.dataset.dl==='srt') dl(P.name+'.srt',srt(P.keep.length>1)); else dl(P.name+'.txt',plain()); return; }
     if(t.closest('[data-cov]')){ if(!unlocked()) return lockModal(T('Ta couverture est prête à l\'écran. Pour la télécharger sans filigrane, débloque Captl\'instant Studio.','Your cover is ready on screen. To download it without the watermark, unlock Captl\'instant Studio.')); var c3=document.getElementById('csCov'); c3.toBlob(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=P.name+'-couverture.png'; document.body.appendChild(a); a.click(); a.remove(); },'image/png'); return; }
     if(t.closest('[data-ptgo]')){ startPrompt(); return; }
-    var u=t.closest('[data-use]'); if(u){ store('csStyle',u.dataset.use); var keepT=P.look; P.look=lookFrom(activeStyle()); P.look.kw=keepT.kw; P.look.pos=keepT.pos; P.look.size=keepT.size; P.look.upper=keepT.upper; ensureLogo(); draw(); toast(T('Style appliqué à tes montages.','Style applied to your edits.')); return; }
+    var u=t.closest('[data-use]'); if(u){ store('csStyle',u.dataset.use); var keepT=P.look; P.look=lookFrom(activeStyle()); P.look.kw=keepT.kw; P.look.anim=keepT.anim; P.look.pos=keepT.pos; P.look.size=keepT.size; P.look.upper=keepT.upper; ensureLogo(); draw(); toast(T('Style appliqué à tes montages.','Style applied to your edits.')); return; }
     var dd=t.closest('[data-del]'); if(dd){ var L=styles(), k=L.findIndex(function(x){return String(x.id)===dd.dataset.del;}); if(k>=0&&confirm(T('Supprimer le style « '+L[k].nom+' » ?','Delete the style “'+L[k].nom+'”?'))){ L.splice(k,1); store('kitStyles',L); draw(); } return; }
     if(t.closest('#csCodeGo')) checkCode();
   });
@@ -3350,7 +3382,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     switch(t.id){
       case 'csSeek': t._drag=false; break;
       case 'csType': applyType(t.value); toast(TYPES()[P.type].n+' · '+T('réglages appliqués','settings applied')); draw(); break;
-      case 'csSty': store('csStyle',t.value); var k=P.look; P.look=lookFrom(activeStyle()); P.look.kw=k.kw; P.look.pos=k.pos; P.look.size=k.size; P.look.upper=k.upper; ensureLogo(); fontsReady(); $('#csPB').innerHTML=panel(); break;
+      case 'csSty': store('csStyle',t.value); var k=P.look; P.look=lookFrom(activeStyle()); P.look.kw=k.kw; P.look.anim=k.anim; P.look.pos=k.pos; P.look.size=k.size; P.look.upper=k.upper; ensureLogo(); fontsReady(); $('#csPB').innerHTML=panel(); break;
       case 'csFt': L.titre=t.value; fontsReady(); break; case 'csFs': L.sub=t.value; fontsReady(); break;
       case 'csUp': L.upper=t.checked; break; case 'csLg': L.logoOn=t.checked; break;
       case 'csHo': P.hook.on=t.checked; break; case 'csBar': P.bar=t.checked; break;
