@@ -927,6 +927,22 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
 .cs-one .lede{margin-left:auto;margin-right:auto}
 .cs-one .cs-drop{margin-top:clamp(28px,5vh,44px)}
 .cs-alt{margin:22px 0 0;color:var(--dim);font-size:14.5px}
+.ch h1{margin:6px 0 12px}.ch .lede{margin:0 auto}
+.ch-pr{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}.ch-pr em{border-bottom:2px dotted transparent}.ch-pr:hover em{border-bottom-color:var(--acc2)}
+.ch-ask{margin:0 auto 14px;display:grid;gap:8px;max-width:420px}.ch-ask label{font-weight:600;font-size:15px}.ch-ask div{display:flex;gap:8px}.ch-ask input{flex:1}
+.ch-res{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;text-align:left;margin-top:clamp(28px,5vh,44px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.ch-th{height:200px;border-radius:14px;overflow:hidden;background:#120F0C}.ch-th canvas{width:100%;height:100%;object-fit:cover;display:block}
+.ch-rb{display:grid;gap:10px;min-width:0;justify-items:start}.ch-rb small{font:500 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.ch-nm{display:flex;align-items:center;gap:10px;width:100%;border:1px dashed var(--line2);border-radius:12px;padding:2px 12px 2px 2px;cursor:text;transition:border-color .15s}
+.ch-nm:hover,.ch-nm:focus-within{border-color:var(--acc2);border-style:solid}
+.ch-nm input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;outline:none;font:800 clamp(19px,2vw,24px)/1.2 var(--disp);letter-spacing:-.01em;padding:8px 10px;color:var(--ink)}
+.ch-nm span{font-size:12.5px;font-weight:600;color:var(--acc);white-space:nowrap}
+.ch-meta{margin:0;color:var(--dim);font-size:13.5px}.ch-go{margin-top:4px}
+.ch-new{display:inline-block;margin-top:16px;font-weight:600;font-size:14.5px;color:var(--acc);cursor:pointer;border-bottom:1.5px solid transparent}.ch-new:hover{border-bottom-color:var(--acc2)}
+.ch-more{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,7vh,64px);padding-top:22px;border-top:1px solid var(--line)}
+.ch-more button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font:500 14px/1 'Archivo',sans-serif;color:var(--dim);cursor:pointer}
+.ch-more button:hover{color:var(--ink);border-color:var(--acc2)}.ch-more svg{width:16px;height:16px;color:var(--acc)}.ch-more b{background:var(--tint);color:var(--acc);border-radius:999px;padding:3px 7px;font-size:12px}
+@media (max-width:640px){.ch-res{grid-template-columns:84px 1fr;gap:14px;align-items:start;padding:14px}.ch-th{height:150px}.ch-nm span{font-size:0}.ch-nm span:first-letter{font-size:14px}}
 .cs-resume{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;margin-top:32px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);transition:border-color .15s}
 .cs-resume:hover{border-color:var(--acc2)}
 .cs-resume .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--acc);display:grid;place-items:center}
@@ -2943,7 +2959,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     descriptions:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
     styles:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
     compte:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
-  function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';}
+  function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||IC.montage)+'</svg>';}
 
   /* ---------- types de contenu : réglages prêts à l'emploi ---------- */
   function TYPES(){ return {
@@ -3295,11 +3311,22 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function topbar(){ return '<div class="cs-bar"><div style="display:flex;align-items:center;gap:12px"><button type="button" class="cs-burger" data-burger aria-label="Menu">☰</button><span class="cs-crumb">Studio / <b>'+esc(CRUMB())+'</b></span></div>'+(unlocked()?'':'<div class="cs-trial"><span class="cs-pill">'+T('ESSAI · aperçu gratuit','TRIAL · free preview')+'</span></div>')+'</div>'; }
   function typeCards(){ var TY=TYPES(); return Object.keys(TY).map(function(k){ var t=TY[k], y=TYPE_POS[t.pos]; return '<button type="button" class="cs-type" data-type="'+k+'" aria-pressed="'+(P.type===k)+'"><span class="ph">'+(t.hook?'<s></s>':'')+'<i style="top:'+y+'%'+(t.kw==='etiquette_couleur'?';height:9%':'')+'"></i></span><span class="tx"><b>'+esc(t.n)+'</b><small>'+esc(t.d)+'</small></span></button>'; }).join(''); }
   function drop(id,big){ return '<label class="cs-drop'+(big?'':' sm')+'" id="'+id+'"><input type="file" accept="video/*" hidden><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8.5 12 4l5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h3>'+T('Glisse ta vidéo ici','Drop your video here')+'</h3><p>'+T('ou clique pour la choisir · MP4, MOV, WEBM','or click to pick it · MP4, MOV, WEBM')+'</p><span class="safe">'+T('Ta vidéo reste sur ton appareil','Your video stays on your device')+'</span></label>'; }
-  function home(){ var s=activeStyle(), nm=s&&s.id!=='def'?s.nom:'';
+  function home(){ var pr=store('csPrenom')||'', h=new Date().getHours(), hi=(h>=18||h<5)?T('Bonsoir','Good evening'):T('Bonjour','Hello');
     var date=new Date().toLocaleDateString(EN()?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'});
-    return topbar()+'<section class="cs-one"><p class="cs-eyebrow">'+esc(date)+'</p><h1>'+(nm?esc(nm)+', '+T('on monte <em>quoi</em> aujourd\'hui ?','what are we <em>editing</em> today?'):T('On monte <em>quoi</em> aujourd\'hui ?','What are we <em>editing</em> today?'))+'</h1><p class="lede">'+T('Glisse ta vidéo brute. Le studio fait le premier montage pour toi.','Drop your raw video. The studio makes the first edit for you.')+'</p>'+
-      (P.file?'<button type="button" class="cs-resume" data-p="montage"><span class="ic">'+ico('montage')+'</span><span class="tx"><small>'+T('Montage en cours','Edit in progress')+'</small><b>'+esc(P.name)+'</b></span><em>'+T('Reprendre','Resume')+' →</em></button>':'')+
-      drop('csDrop',true)+'<p class="cs-alt">'+T('Pas encore filmé ?','Not filmed yet?')+' <button type="button" class="cs-link" data-p="prompteur">'+T('Ouvre le prompteur','Open the teleprompter')+'</button></p></section>'; }
+    var hasI=typeof ideas==='function', todo=hasI?ideas().filter(function(x){ return !x.done; }):[], hasV=typeof loadVids==='function';
+    if(hasV&&VLIST===null) loadVids();
+    var nv=hasV&&VLIST?VLIST.length:0;
+    var sub=P.file?T('Ton montage t\'attend.','Your edit is waiting.'):T('Glisse ta vidéo brute, le studio fait le premier montage pour toi.','Drop your raw video, the studio makes the first edit for you.');
+    var head='<p class="cs-eyebrow">'+esc(date)+'</p>'+(pr?'<h1>'+hi+' <button type="button" class="ch-pr" data-hname title="'+T('Changer mon prénom','Change my name')+'"><em>'+esc(pr)+'</em></button></h1>':'<h1>'+hi+' <em>!</em></h1><div class="ch-ask"><label for="csPrn">'+T('Comment tu t\'appelles ?','What\'s your first name?')+'</label><div><input type="text" id="csPrn" maxlength="24" placeholder="'+T('Ton prénom','Your first name')+'"><button type="button" class="cs-btn sm" data-hsave>'+T('C\'est moi','That\'s me')+'</button></div></div>')+'<p class="lede">'+esc(sub)+'</p>';
+    var main=P.file?'<div class="ch-res"><div class="ch-th" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="270" height="480"></canvas></div><div class="ch-rb"><small>'+T('Montage en cours','Edit in progress')+'</small>'+
+      '<label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label>'+
+      '<p class="ch-meta">'+esc((TYPES()[P.type]||{}).n||'')+' · '+P.fmt+(contentDur()?' · '+Math.round(contentDur())+' s':'')+'</p><button type="button" class="cs-btn ch-go" data-p="montage">'+T('Reprendre le montage','Resume editing')+' →</button></div></div>'+
+      '<label class="ch-new"><input type="file" accept="video/*" hidden id="csNewH">+ '+T('Nouveau montage','New edit')+'</label>':drop('csDrop',true);
+    var more=[];
+    if(hasI) more.push('<button type="button" data-p="idees">'+ico('idees')+T('Mes idées','My ideas')+(todo.length?' <b>'+todo.length+'</b>':'')+'</button>');
+    if(hasV) more.push('<button type="button" data-p="videos">'+ico('videos')+T('Mes vidéos','My videos')+(nv?' <b>'+nv+'</b>':'')+'</button>');
+    more.push('<button type="button" data-p="prompteur">'+ico('prompteur')+T('Prompteur','Teleprompter')+'</button>');
+    return topbar()+'<div class="cs-one ch">'+head+main+'<div class="ch-more">'+more.join('')+'</div></div>'; }
   function montage(){
     if(!P.file) return topbar()+'<section class="cs-one"><p class="cs-eyebrow">'+T('Étape 1 sur 3','Step 1 of 3')+'</p><h1>'+T('Ta <em>vidéo.</em>','Your <em>video.</em>')+'</h1><p class="lede">'+T('Importe ta vidéo brute. Le studio fait le premier montage tout seul.','Import your raw video. The studio makes the first edit on its own.')+'</p>'+drop('csDrop',true)+'</section>';
     if(!P.typed) return topbar()+'<section class="cs-one wide"><p class="cs-eyebrow">'+T('Étape 2 sur 3','Step 2 of 3')+'</p><h1>'+T('C\'est quel <em>type</em> de vidéo ?','What <em>kind</em> of video is it?')+'</h1><p class="lede">'+T('On règle les sous-titres, l\'accroche et la fin pour toi. Tu pourras changer après.','We set the subtitles, hook and ending for you. You can change it later.')+'</p><div class="cs-types">'+typeCards()+'</div><div class="cs-after"><div class="cs-wait" id="csWait">'+waitMsg()+'</div><button type="button" class="cs-link" data-skiptype>'+T('Passer cette étape','Skip this step')+'</button></div></section>';
@@ -3371,6 +3398,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     var f=$('#csFrame'); if(f){ f.appendChild(cv); var ov=document.createElement('div'); ov.id='csOv'; f.appendChild(ov); refreshOv(); updCtl(); }
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
     if(page==='couverture'&&P.file) setCovTime();
+    var nh=$('#csNewH'); if(nh) nh.addEventListener('change',function(){ if(nh.files[0]) loadFile(nh.files[0]); });
+    if(page==='home'&&P.file){ var th=$('#csResTh'); if(th){ th.width=cv.width/4; th.height=cv.height/4; try{ th.getContext('2d').drawImage(cv,0,0,th.width,th.height); }catch(_){} } }
     wireDrops(); ensureLogo(); fontsReady(); }
   function go(p){ if(p==='cfg'){ try{ sessionStorage.setItem('goCfg','1'); }catch(_){} location.hash='#kit'; return; } if(page==='montage'&&p!=='montage') pause(); page=p; draw(); window.scrollTo({top:0}); }
   function refreshOv(){ var o=$('#csOv'); if(!o) return;
@@ -3422,6 +3451,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(t.closest('[data-resetcuts]')){ P.restore=[]; P.cutR=[]; P.keep=computeKeep(); afterEdit(0); return; }
     if(t.closest('[data-export]')){ doExport(); return; }
     if(t.closest('[data-cancel]')){ cancelExport(); return; }
+    if(t.closest('[data-hsave]')){ var pn=(($('#csPrn')||{}).value||'').trim(); if(!pn){ toast(T('Écris ton prénom','Type your first name')); return; } store('csPrenom',pn.charAt(0).toUpperCase()+pn.slice(1)); draw(); return; }
+    if(t.closest('[data-hname]')){ var np=prompt(T('Ton prénom :','Your first name:'),store('csPrenom')||''); if(np!=null){ np=np.trim(); store('csPrenom',np?np.charAt(0).toUpperCase()+np.slice(1):''); draw(); } return; }
     if(t.closest('[data-autoframe]')){ autoFrame(); return; }
     var mv=t.closest('[data-musvol]'); if(mv){ P.musVol=+mv.dataset.musvol; $('#csPB').innerHTML=panel(); toast(T('Volume de la musique : ','Music volume: ')+Math.round(P.musVol*100)+' %'); return; }
     if(t.closest('[data-recenter]')){ P.zoom=1; P.offX=.5; P.offY=.5; $('#csPB').innerHTML=panel(); return; }
@@ -3457,7 +3488,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       case 'csMon': P.musOn=t.checked; musSync(P.playing); break;
       case 'csEo': P.end.on=t.checked; if(!P.end.on&&P.phase==='end') seekOut(contentDur()-.1); updTime(); break;
       case 'csPcam': PT.cam=t.checked; break; case 'csPmi': PT.mirror=t.checked; break; } });
-  root.addEventListener('keydown',function(e){ if(e.target.id==='csCode'&&e.key==='Enter'){ e.preventDefault(); checkCode(); } });
+  root.addEventListener('keydown',function(e){ if(e.target.id==='csCode'&&e.key==='Enter'){ e.preventDefault(); checkCode(); } if(e.key==='Enter'&&e.target.id==='csPrn'){ e.preventDefault(); var hb=root.querySelector('[data-hsave]'); if(hb) hb.click(); } if(e.key==='Enter'&&e.target.id==='csNm'){ e.preventDefault(); e.target.blur(); } });
   document.addEventListener('keydown',function(e){ if(root.hidden||page!=='montage'||!P.file) return; var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT')) return; if(e.key===' '){ e.preventDefault(); P.playing?pause():play(); } });
   window.addEventListener('resize',function(){ try{ drawTL(); }catch(_){} });
   async function checkCode(){ var inp=$('#csCode'), msg=$('#csCodeMsg'); var v=(inp.value||'').toUpperCase().replace(/[^A-Z0-9-]/g,''); var m=v.match(/^CAPT-?([A-Z0-9]{5})$/); if(m) v='CAPT-'+m[1];
