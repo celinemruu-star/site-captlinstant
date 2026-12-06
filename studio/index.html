@@ -1383,6 +1383,44 @@ body.sl-on footer{background:#17120E;color:#F3EAD9;border-top:0}
 .sl-faq summary::after{content:"+";width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F1EBE3;color:var(--sacc);font:400 20px/1 'Archivo',sans-serif}
 .sl-faq details[open] summary::after{content:"+";transform:rotate(45deg)}
 .sl-faq details p{padding:0;font-size:15.5px;color:var(--sdim)}
+/* hero : démo « coupe des blancs » */
+.sd-card{background:#fff;border:1px solid var(--sline);border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(26,20,16,.35)}
+.sd-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--sline);font-size:13px}
+.sd-logo{width:24px;height:24px;border-radius:8px;background:var(--sacc2);color:var(--sdark);display:grid;place-items:center;font:italic 500 15px/1 'Newsreader',serif}
+.sd-top b{font-weight:600;margin-right:auto}
+.sd-st{font:500 11px/1 'JetBrains Mono',monospace;color:var(--sacc);letter-spacing:.04em}
+.sd-body{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);padding:clamp(16px,2vw,22px);background:#F7F2EC;align-items:center}
+.sd-phone{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#17120E;box-shadow:0 22px 40px -20px rgba(26,20,16,.55)}
+.sd-phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sd-badge{position:absolute;left:10px;top:10px;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(23,18,14,.72);color:#fff;border-radius:999px;padding:6px 9px;transition:background .3s}
+.sd-badge.ok{background:var(--sacc)}
+.sd-side{display:grid;gap:18px;min-width:0}
+.sd-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sd-steps li{display:flex;align-items:center;gap:11px;font-size:clamp(14px,1.25vw,16px);font-weight:600;color:#B8ABA0;transition:color .3s}
+.sd-steps li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #D8CCBF;position:relative;transition:all .3s}
+.sd-steps li.on{color:var(--sink)}
+.sd-steps li.on i{border-color:var(--sacc);box-shadow:0 0 0 4px rgba(185,92,64,.14);animation:sdPulse 1s ease-in-out infinite}
+.sd-steps li.ok{color:var(--sink)}
+.sd-steps li.ok i{background:var(--sacc);border-color:var(--sacc);animation:none;box-shadow:none}
+.sd-steps li.ok i:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes sdPulse{50%{box-shadow:0 0 0 7px rgba(185,92,64,.06)}}
+.sd-count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--sline);border-radius:14px;padding:12px 14px}
+.sd-count span{font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--smut)}
+.sd-count b{font:800 26px/1 'Archivo',sans-serif;letter-spacing:-.02em}
+.sd-count em{font:italic 500 16px/1 'Newsreader',serif;color:var(--sacc)}
+.sd-tl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:14px 18px 16px}
+.sd-lab{font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--smut)}
+.sd-track{position:relative;display:flex;height:34px;gap:2px}
+.sd-track b{position:relative;display:block;height:100%;border-radius:6px;background:var(--sacc2);flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .8s cubic-bezier(.6,0,.2,1),margin .8s,background .3s,opacity .5s}
+.sd-track b.sp{background:linear-gradient(180deg,#E08A70,#C96C50)}
+.sd-track b.bl{background:repeating-linear-gradient(135deg,#ECE4DA 0 5px,#DDD2C5 5px 7px)}
+.sd-track b.bl.hit{background:repeating-linear-gradient(135deg,#F6D3CC 0 5px,#EDB8AD 5px 7px);box-shadow:inset 0 0 0 1.5px #C2473A}
+.sd-track b.bl.hit:after{content:"blanc";position:absolute;inset:0;display:grid;place-items:center;font:600 10px/1 'JetBrains Mono',monospace;color:#9E2F24;white-space:nowrap}
+.sd-track b.bl.gone{flex-grow:0!important;margin:0 -1px;opacity:0}
+.sd-head{position:absolute;top:-5px;bottom:-5px;width:2px;border-radius:2px;background:var(--sink);left:0;z-index:2;opacity:0;transition:opacity .3s}
+.sd-head.on{opacity:1}
+@media (max-width:900px){.sd-body{grid-template-columns:minmax(120px,160px) minmax(0,1fr)}}
+@media (max-width:520px){.sd-body{grid-template-columns:1fr}.sd-phone{max-width:220px;margin:0 auto;width:100%}.sd-tl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1431,29 +1469,24 @@ body.sl-on footer{background:#17120E;color:#F3EAD9;border-top:0}
     </div>
     <p class="sl-note">Essai gratuit sur votre propre vidéo · Paiement unique, sans abonnement · Rien à installer</p>
   </div>
-  <div class="sl-demo" aria-label="Démonstration du Studio">
-    <div class="sl-app">
-      <div class="sl-rail"><i class="mk">c</i><span class="on"></span><span></span><span></span><span></span><span></span></div>
-      <div class="sl-pane">
-        <div class="sl-top"><b>conference-bar.mov</b><span class="sl-chip">Tuto / astuce</span><span class="sl-chip on">9:16</span><span class="sl-exp">Exporter</span></div>
-        <div class="sl-stage">
-          <div class="sl-phone">
-            <video crossorigin="anonymous" id="slVid" src="https://captlinstant.fr/rc-clip.mp4" muted autoplay loop playsinline preload="auto"></video>
-            <div class="sl-cap" id="slCap" aria-hidden="true"></div>
-          </div>
-          <div class="sl-side">
-            <p class="sl-lab">Sous-titres</p>
-            <div class="sl-seg"><span class="on">Mot par mot</span><span>Apparition</span></div>
-            <p class="sl-lab">Couper les blancs</p>
-            <div class="sl-seg"><span>Léger</span><span class="on">Rythmé</span></div>
-            <p class="sl-lab">Fin de vidéo</p>
-            <div class="sl-end"><i></i>Écran de fin à votre logo</div>
-          </div>
+  <div class="sl-demo sd" aria-label="Démonstration : le Studio coupe tout seul les blancs d'une vraie vidéo">
+    <div class="sd-card">
+      <div class="sd-top"><span class="sd-logo">c</span><b>Captl'instant Studio</b><span class="sd-st" id="sdSt">Analyse de ta vidéo…</span></div>
+      <div class="sd-body">
+        <div class="sd-phone"><video crossorigin="anonymous" id="sdVid" src="https://captlinstant.fr/img/demo-studio.mp4" muted playsinline preload="auto"></video><span class="sd-badge" id="sdBadge">Vidéo brute</span></div>
+        <div class="sd-side">
+          <ol class="sd-steps" id="sdSteps">
+            <li><i></i>Il écoute ta vidéo</li>
+            <li><i></i>Il repère les blancs</li>
+            <li><i></i>Il les coupe pour toi</li>
+            <li><i></i>Ta vidéo est prête, plus rythmée</li>
+          </ol>
+          <div class="sd-count"><span>Durée</span><b id="sdDur">23 s</b><em id="sdGain"></em></div>
         </div>
-        <div class="sl-tl" id="slTl"><i id="slHead"></i></div>
       </div>
+      <div class="sd-tl"><span class="sd-lab">Ta vidéo</span><div class="sd-track" id="sdTrack"><i class="sd-head" id="sdHead"></i></div></div>
     </div>
-    <p class="sl-cap-n">Exemple de rendu : sous-titres animés mot par mot, au moment où ils sont dits.</p>
+    <p class="sl-cap-n">Une vraie vidéo brute de Céline, filmée au téléphone : le Studio a retiré les blancs tout seul.</p>
   </div>
 </header>
 
@@ -3954,6 +3987,40 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(head&&v.duration) head.style.left=(t/v.duration*100)+'%';
     requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
+})();
+
+// Studio : démo « coupe des blancs » dans le hero (vraie vidéo, vrais blancs repérés)
+(function(){
+  var v=document.getElementById('sdVid'), tr=document.getElementById('sdTrack'), hd=document.getElementById('sdHead'), steps=document.getElementById('sdSteps'), st=document.getElementById('sdSt'), badge=document.getElementById('sdBadge'), dur=document.getElementById('sdDur'), gain=document.getElementById('sdGain');
+  if(!v||!tr) return;
+  var D=23.27, CUT=[[0,.58],[1.06,1.95],[5.37,7.43],[10.08,11.79],[14.12,15.43],[21.31,21.55],[22.24,23.27]];
+  var cutT=CUT.reduce(function(a,c){ return a+c[1]-c[0]; },0), FIN=D-cutT, segs=[], t0=0, B=[];
+  CUT.forEach(function(c){ if(c[0]>t0) segs.push([t0,c[0],0]); segs.push([c[0],c[1],1]); t0=c[1]; }); if(t0<D) segs.push([t0,D,0]);
+  segs.forEach(function(s){ var b=document.createElement('b'); b.className=s[2]?'bl':'sp'; b.style.flexGrow=(s[1]-s[0]).toFixed(2); tr.insertBefore(b,hd); B.push(b); });
+  var LI=steps.querySelectorAll('li'), timers=[], raf=0, mode='idle', reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stepTo(n){ for(var i=0;i<LI.length;i++){ LI[i].className=i<n?'ok':(i===n?'on':''); } }
+  function later(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function count(from,to,ms){ var a=performance.now(); (function k(){ var p=Math.min(1,(performance.now()-a)/ms); dur.textContent=Math.round(from+(to-from)*p)+' s'; if(p<1) requestAnimationFrame(k); })(); }
+  function inCut(t){ for(var i=0;i<CUT.length;i++){ if(t>=CUT[i][0]-.01&&t<CUT[i][1]) return CUT[i]; } return null; }
+  function editedPos(t){ var p=0; for(var i=0;i<segs.length;i++){ var s=segs[i]; if(s[2]) continue; if(t>=s[1]) p+=s[1]-s[0]; else if(t>s[0]) p+=t-s[0]; } return p/FIN; }
+  function tick(){ var t=v.currentTime||0;
+    if(mode==='scan'){ hd.style.left=(Math.min(1,(performance.now()-scanA)/2200)*100)+'%'; }
+    if(mode==='play'){ var c=inCut(t); if(c){ if(c[1]>=D-.05){ v.pause(); end(); } else v.currentTime=c[1]; } hd.style.left=(editedPos(v.currentTime)*100)+'%'; }
+    raf=requestAnimationFrame(tick); }
+  var scanA=0;
+  function reset(){ timers.forEach(clearTimeout); timers=[]; mode='idle'; B.forEach(function(b){ b.classList.remove('hit','gone'); }); stepTo(-1); hd.classList.remove('on'); hd.style.left='0%'; dur.textContent=Math.round(D)+' s'; gain.textContent=''; badge.textContent='Vidéo brute'; badge.classList.remove('ok'); st.textContent='Analyse de ta vidéo…'; try{ v.currentTime=2.3; }catch(_){} }
+  function run(){ reset();
+    later(400,function(){ stepTo(0); mode='scan'; scanA=performance.now(); hd.classList.add('on'); });
+    later(2700,function(){ stepTo(1); mode='idle'; hd.classList.remove('on'); st.textContent='Blancs repérés : '+CUT.length; var k=0; B.forEach(function(b){ if(b.classList.contains('bl')){ (function(bb,d){ later(d,function(){ bb.classList.add('hit'); }); })(b,k*170); k++; } }); });
+    later(4700,function(){ stepTo(2); st.textContent='Coupe en cours…'; B.forEach(function(b){ if(b.classList.contains('bl')) b.classList.add('gone'); }); count(D,FIN,900); gain.textContent='−'+Math.round(cutT)+' s de blancs'; });
+    later(6000,function(){ stepTo(4); for(var i=0;i<LI.length;i++) LI[i].className='ok'; st.textContent='Montage prêt'; badge.textContent='Montée par le Studio'; badge.classList.add('ok'); mode='play'; hd.classList.add('on'); try{ v.currentTime=CUT[0][1]; }catch(_){} var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
+  }
+  function end(){ mode='idle'; later(2200,run); }
+  function finalState(){ stepTo(4); for(var i=0;i<LI.length;i++) LI[i].className='ok'; B.forEach(function(b){ if(b.classList.contains('bl')) b.classList.add('gone'); }); dur.textContent=Math.round(FIN)+' s'; gain.textContent='−'+Math.round(cutT)+' s de blancs'; badge.textContent='Montée par le Studio'; badge.classList.add('ok'); st.textContent='Montage prêt'; }
+  if(reduce){ finalState(); v.controls=true; return; }
+  var started=false;
+  function start(){ if(started) return; started=true; raf=requestAnimationFrame(tick); run(); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(); }); },{threshold:.3}).observe(tr); } else start();
 })();
 </script>
 </body>
