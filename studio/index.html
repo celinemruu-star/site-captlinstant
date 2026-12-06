@@ -853,6 +853,33 @@
 </style>
 <script>/* aperçu privé du Kit Site Web : ajouter ?apercu à l'adresse */if(/[?&]apercu\b/.test(location.search))document.documentElement.classList.add('ks-prev');</script><style>/* Kit Site Web : pas encore en ligne, seul le bloc « bientôt » est visible (sauf avec ?apercu) */html:not(.ks-prev) #kitsite .wrap>:not(.ks-offer){display:none!important}html:not(.ks-prev) #sitefaq,html:not(.ks-prev) #ksFinal{display:none!important}html:not(.ks-prev) #kitsite{padding-bottom:72px}</style>
 <style id="cs-css">
+
+/* mes idées / mes vidéos */
+.cs-iadd{max-width:860px;margin:0 0 18px}
+.cs-igen{max-width:860px}
+.cs-igrow{display:flex;gap:10px;flex-wrap:wrap}.cs-igrow input{flex:1;min-width:220px}
+.cs-gl{display:grid;gap:8px;margin-top:16px}
+.cs-gi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,#fff)}
+.cs-gi .tag,.cs-irow .tag{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:6px;padding:5px 7px;background:var(--acc)}
+.cs-gi b{font-size:14.5px;font-weight:600}
+.cs-gi .cs-btn[disabled]{opacity:.55;cursor:default}
+.cs-irow{display:flex;justify-content:space-between;align-items:center}
+.cs-heart{border:1px solid var(--line2);background:var(--card);border-radius:999px;width:34px;height:34px;font-size:17px;line-height:1;color:var(--acc);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s}
+.cs-heart:hover{transform:scale(1.08)}
+.cs-heart[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cs-idea.done{opacity:.6}.cs-idea.done h3{text-decoration:line-through}
+.cs-inote{margin:0;font-size:13.5px;color:var(--dim)}
+.cs-iig{font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}.cs-iig:hover{text-decoration:underline}
+.cs-link.mut{color:var(--mut)}
+.cs-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.cs-vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);min-width:0}
+.cs-vfr{position:relative;border-radius:12px;overflow:hidden;background:#120F0C}
+.cs-vfr video{width:100%;height:100%;object-fit:cover;display:block}
+.cs-vfr .cs-heart.on-v{position:absolute;top:8px;right:8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cs-vid b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-vid small{font:500 11px/1.4 var(--mono);color:var(--mut)}
+.cs-vid .cs-acts{margin-top:4px}
+
 /* ===== Captl'instant Studio (#studio) · DA claire Captl'instant ===== */
 body.cs-on{background:#FBF8F3}
 body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn{display:none!important}
@@ -1016,6 +1043,13 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
 .cs-f small{color:var(--mut);font-size:12.5px;line-height:1.45}
 .cs-f small a{color:var(--acc)}
 .cs-seg{display:flex;flex-wrap:wrap;gap:6px}
+.cs-auto{display:grid;gap:6px;margin:0 0 14px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.cs-auto .cs-btn{justify-self:start}.cs-auto .cs-btn[disabled]{opacity:.6;cursor:wait}.cs-auto small{color:var(--mut);font-size:12.5px;line-height:1.45}
+.cs-mus{display:grid;gap:4px;margin:0 0 12px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.cs-mus .lab{margin:0 0 2px}.cs-mus b{font-size:15px}.cs-mus span{font-size:12.5px;color:var(--mut)}.cs-mus p{margin:4px 0 0;font-size:13px;line-height:1.45}.cs-mus .kw i{font-style:normal;font-weight:600}.cs-mus .cs-btn{justify-self:start;margin-top:8px}
+.cs-trend{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.cs-trend summary{cursor:pointer;font-weight:600;font-size:14px;padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px}.cs-trend summary::after{content:'▾';width:auto;height:auto;background:none;color:var(--mut);font-size:13px;transform:none}.cs-trend[open] summary::after{content:'▴';transform:none}.cs-trend ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.45}
+.cs-trend .fine{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.45}.cs-trend .cs-acts{display:flex;flex-wrap:wrap;gap:6px}.cs-trend a.cs-btn{text-decoration:none}
 .cs-seg button{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:9px 13px;font:500 13.5px/1 'Archivo',sans-serif;cursor:pointer;color:var(--ink)}
 .cs-seg button:hover{border-color:var(--ink)}
 .cs-seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
@@ -3074,7 +3108,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function fmt1(t){ t=Math.max(0,t||0); return fmt(t)+'.'+Math.floor((t%1)*10); }
   function toast(m){ var d=document.createElement('div'); d.className='cs-toast'; d.setAttribute('role','status'); d.textContent=m; root.appendChild(d); setTimeout(function(){d.remove();},2800); }
   function onb(i,v){ var d=store('csOnb')||[]; if(v===undefined) return !!d[i]; d[i]=v; store('csOnb',d); }
-  var IC={strategie:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  var IC={idees:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',videos:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',strategie:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     montage:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/>',
     prompteur:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/>',
     transcription:'<path d="M4 6h16M4 11h16M4 16h10M4 21h7"/>',
@@ -3096,13 +3130,36 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     evenement:{n:T('Mariage / événement','Wedding / event'),d:T('élégant · sans coupe · titre','elegant · no cuts · title'),kw:'clair_italique',pos:'bas',up:false,size:1,lvl:'off',an:'bloc',hook:1,hs:'grand',bar:0,mc:24,mw:6,cta:T('Réserve ta date','Book your date'),btn:T('Me contacter','Contact me')},
     libre:{n:T('Autre / libre','Other / free'),d:T('réglages par défaut','default settings'),kw:'blanc_gras',pos:'bas',up:false,size:1,lvl:'normale',an:'mot',hook:0,hs:'pill',bar:0,mc:22,mw:5,cta:T('Abonne-toi','Follow me'),btn:T("S'abonner",'Follow')} }; }
   var TYPE_POS={bas:76,milieu:46,haut:14};
+  function MUS(){ return {
+    conseil:{m:T('Lo-fi ou pop douce, sans paroles','Lo-fi or soft pop, no lyrics'),b:'80–100 BPM',v:.1,k:'lofi · chill · aesthetic',w:T('Ta voix est le cœur de la vidéo : la musique doit presque disparaître dessous.','Your voice is the heart of the video: the music should almost disappear under it.')},
+    tuto:{m:T('Pop ou électro entraînante','Upbeat pop or electro'),b:'110–128 BPM',v:.14,k:'upbeat · energetic · tutorial',w:T('Un rythme qui avance donne envie de suivre les étapes jusqu\'au bout.','A driving beat keeps people following every step.')},
+    story:{m:T('Acoustique, piano doux ou guitare','Acoustic, soft piano or guitar'),b:'70–95 BPM',v:.12,k:'acoustic · storytelling · emotional',w:T('Une ambiance douce laisse la place à ton histoire.','A soft mood leaves room for your story.')},
+    promo:{m:T('Énergique, avec un « drop » au début','Energetic, with an early drop'),b:'120–130 BPM',v:.18,k:'hype · fashion · upbeat',w:T('Cale le drop sur la 1re seconde ou sur la révélation de l\'offre.','Put the drop on the first second or on the offer reveal.')},
+    interview:{m:T('Ambiance très discrète, ou pas de musique','Very subtle ambient, or no music'),b:'60–90 BPM',v:.06,k:'ambient · podcast · soft',w:T('En interview, la parole prime : si la musique gêne, enlève-la.','In interviews, speech comes first: if music gets in the way, drop it.')},
+    citation:{m:T('Piano ou musique cinématique qui monte','Piano or rising cinematic music'),b:'60–90 BPM',v:.22,k:'piano · cinematic · motivation',w:T('Ici, la musique porte l\'émotion : elle peut être plus présente.','Here music carries the emotion: it can be louder.')},
+    evenement:{m:T('Cordes, piano, romantique','Strings, piano, romantic'),b:'70–100 BPM',v:.3,k:'wedding · romantic · cinematic',w:T('Coupe tes plans sur les temps forts de la musique.','Cut your shots on the strong beats.')},
+    libre:{m:T('Choisis selon l\'émotion voulue','Choose by the emotion you want'),b:'—',v:.12,k:'trending · aesthetic · vibe',w:T('Douce pour parler, rythmée pour montrer, émouvante pour inspirer.','Soft to talk, upbeat to show, moving to inspire.')} }; }
+  function musicTips(){ var TY=TYPES(), k=MUS()[P.type]?P.type:'libre', m=MUS()[k];
+    return '<div class="cs-mus"><p class="lab">'+T('Musique conseillée','Recommended music')+' · '+esc((TY[k]||TY.libre).n)+'</p><b>'+esc(m.m)+'</b><span>'+m.b+' · '+T('volume conseillé','suggested volume')+' '+Math.round(m.v*100)+' %</span><p>'+esc(m.w)+'</p><p class="kw">'+T('À taper dans la recherche audio d\'Instagram :','Type into Instagram\'s audio search:')+' <i>'+esc(m.k)+'</i></p><button type="button" class="cs-btn ghost sm" data-musvol="'+m.v+'">'+T('Appliquer le volume conseillé','Apply suggested volume')+'</button></div>'+
+      '<details class="cs-trend"><summary>🔥 '+T('Utiliser un son tendance Instagram','Use a trending Instagram sound')+'</summary><ol>'+
+      '<li>'+T('Exporte ta vidéo <b>sans musique</b> (décoche « Activée » ci-dessous).','Export your video <b>without music</b> (untick “On” below).')+'</li>'+
+      '<li>'+T('Dans Instagram, crée ton Reel et touche <b>Ajouter de l\'audio</b> : l\'onglet des tendances s\'affiche en premier.','In Instagram, create your Reel and tap <b>Add audio</b>: trending sounds come first.')+'</li>'+
+      '<li>'+T('Une petite <b>flèche ↗</b> à côté du nom d\'un son = il est en train de monter. Touche le nom du son pour voir combien de Reels l\'utilisent, puis « Enregistrer l\'audio ».','A small <b>↗ arrow</b> next to a sound = it\'s rising. Tap the sound name to see how many Reels use it, then “Save audio”.')+'</li>'+
+      '<li>'+T('Compte professionnel : Tableau de bord professionnel → Audio tendance (selon les pays).','Professional account: Professional dashboard → Trending audio (depends on country).')+'</li>'+
+      '<li>'+T('Baisse le son à 10–20 % sous ta voix. Un son qui monte vaut mieux qu\'un son déjà partout.','Keep it at 10–20% under your voice. A rising sound beats one that\'s already everywhere.')+'</li></ol>'+
+      '<p class="fine">'+T('Les comptes Entreprise n\'ont souvent accès qu\'aux musiques libres de droits. Un compte Créateur a plus de choix. N\'importe pas une chanson connue dans le Studio : ajoute-la dans Instagram, qui gère les droits.','Business accounts often only get royalty-free music; Creator accounts get more. Don\'t import a famous song into the Studio: add it in Instagram, which handles the rights.')+'</p>'+
+      '<p class="lab" style="margin-top:12px">'+T('Voir les tendances du moment','See what\'s trending now')+'</p><div class="cs-acts">'+
+      '<a class="cs-btn ghost sm" href="https://tokchart.com/fr/musique-tiktok" target="_blank" rel="noopener">'+T('Sons qui montent en France','Rising sounds in France')+' ↗</a>'+
+      '<a class="cs-btn ghost sm" href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/fr" target="_blank" rel="noopener">TikTok Creative Center ↗</a>'+
+      '<a class="cs-btn ghost sm" href="https://metricool.com/trending-instagram-songs/" target="_blank" rel="noopener">'+T('Tops Instagram de la semaine','This week\'s Instagram tops')+' ↗</a></div>'+
+      '<p class="fine">'+T('Les tendances changent chaque semaine : ces pages sont mises à jour en continu. Les sons qui marchent sur TikTok arrivent souvent sur Instagram quelques jours après.','Trends change every week; these pages update continuously. Sounds that work on TikTok often reach Instagram a few days later.')+'</p></details>'; }
   var TIPS=function(){ return [T('Les 3 premières secondes décident de tout : commence par ta phrase la plus forte.','The first 3 seconds decide everything: open with your strongest line.'),T('Filme face à une fenêtre : la lumière du jour est le meilleur projecteur gratuit.','Film facing a window: daylight is the best free light.'),T('Regarde l\'objectif, pas l\'écran : tu parles directement à la personne.','Look at the lens, not the screen: you\'re talking straight to the viewer.'),T('Une vidéo = une idée. Si tu en as trois, fais-en trois vidéos.','One video = one idea. If you have three, make three videos.'),T('Finis toujours par une action claire : s\'abonner, enregistrer, réserver.','Always end with one clear action: follow, save, book.'),T('Le son compte plus que l\'image : un micro-cravate à 15 € change tout.','Sound matters more than image: a €15 lav mic changes everything.'),T('Tu as raté une phrase ? Recommence-la sans couper : le studio enlèvera la mauvaise prise.','Fluffed a line? Just say it again: the studio removes the bad take.'),T('Poste à la même heure plusieurs fois par semaine : la régularité bat la perfection.','Post at the same time several times a week: consistency beats perfection.')]; };
 
   /* ---------- styles ---------- */
   function styles(){ return store('kitStyles')||[]; }
   function activeStyle(){ var id=store('csStyle'), L=styles(); for(var i=0;i<L.length;i++) if(String(L[i].id)===String(id)) return L[i]; if(id==='def') return DEF; return L[0]||DEF; }
   function lum(h){ h=String(h||'#000').replace('#',''); if(h.length===3) h=h.replace(/./g,'$&$&'); var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255; return .2126*r+.7152*g+.0722*b; }
-  function lookFrom(s){ return {sid:s.id,princ:s.princ||DEF.princ,clair:s.clair||DEF.clair,titre:s.titre||DEF.titre,sub:s.sub||DEF.sub,logo:s.logo||null,kw:'blanc_gras',pos:'bas',anim:'mot',size:1,upper:false,logoOn:!!s.logo}; }
+  function lookFrom(s){ return {sid:s.id,princ:s.princ||DEF.princ,clair:s.clair||DEF.clair,titre:s.titre||DEF.titre,sub:s.sub||DEF.sub,logo:s.logo||null,kw:'blanc_gras',hi:'oui',pos:'bas',anim:'mot',size:1,upper:false,logoOn:!!s.logo}; }
   function accent(L){ return lum(L.princ)>0.22?L.princ:L.clair; }
   function onAcc(L){ return lum(accent(L))>.55?'#1A100A':'#FFFFFF'; }
 
@@ -3166,6 +3223,32 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function gaps(){ var g=[], t=0; P.keep.forEach(function(k){ if(k[0]-t>.05) g.push([t,k[0]]); t=k[1]; }); if(P.dur-t>.05) g.push([t,P.dur]); return g; }
 
   /* ---------- transcription (Whisper dans le navigateur) ---------- */
+  /* ---------- recadrage automatique (détection du visage, dans le navigateur) ---------- */
+  var MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14', MPM='https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite', fdet=null, rfBusy=false;
+  function faceDet(){ if(window.__csFaceMock) return Promise.resolve(window.__csFaceMock); if(fdet) return fdet;
+    fdet=import(MPV+'/vision_bundle.mjs').then(function(m){ return m.FilesetResolver.forVisionTasks(MPV+'/wasm').then(function(fs){ return m.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:MPM},runningMode:'IMAGE',minDetectionConfidence:.45}); }); });
+    fdet.catch(function(){ fdet=null; }); return fdet; }
+  function seekTo(v,t){ return new Promise(function(res){ var done=false, f=function(){ if(done) return; done=true; v.removeEventListener('seeked',f); res(); }; v.addEventListener('seeked',f); v.currentTime=t; setTimeout(f,2500); }); }
+  function med(a){ var b=a.slice().sort(function(x,y){return x-y;}); return b.length?b[Math.floor(b.length/2)]:null; }
+  function autoFrame(){ if(rfBusy||!P.url) return; rfBusy=true; var bt=$('[data-autoframe]'); if(bt){ bt.disabled=true; bt.textContent=T('Analyse de ta vidéo…','Analysing your video…'); }
+    var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=P.url; var cvs=document.createElement('canvas'), g=cvs.getContext('2d'), F=[];
+    var end=function(msg){ rfBusy=false; v.removeAttribute('src'); try{ v.load(); }catch(_){} var pb=$('#csPB'); if(pb&&P.tab==='frame') pb.innerHTML=panel(); draw(); if(msg) toast(msg); };
+    new Promise(function(res,rej){ if(v.readyState>=1) res(); v.onloadedmetadata=res; v.onerror=rej; setTimeout(res,4000); })
+    .then(function(){ return faceDet(); })
+    .then(function(det){ var vw=v.videoWidth, vh=v.videoHeight; if(!vw) throw new Error('video'); var k=Math.min(1,640/Math.max(vw,vh)); cvs.width=Math.round(vw*k); cvs.height=Math.round(vh*k);
+      var d=v.duration&&isFinite(v.duration)?v.duration:5, n=8, chain=Promise.resolve();
+      for(var i=0;i<n;i++) (function(i){ chain=chain.then(function(){ return seekTo(v,d*(i+.5)/n); }).then(function(){ g.drawImage(v,0,0,cvs.width,cvs.height); var r=det.detect(cvs), best=null;
+        ((r&&r.detections)||[]).forEach(function(x){ var b=x.boundingBox; if(b&&(!best||b.width*b.height>best.width*best.height)) best=b; });
+        if(best) F.push({cx:(best.originX+best.width/2)/cvs.width, cy:(best.originY+best.height/2)/cvs.height, fh:best.height/cvs.height}); }); })(i);
+      return chain.then(function(){ return [vw,vh]; }); })
+    .then(function(sz){ if(!F.length){ P.zoom=1; P.offX=.5; P.offY=.5; end(T('Je n\'ai pas trouvé de visage : cadre centré. Ajuste-le à la main si besoin.','No face found: frame centred. Adjust it by hand if needed.')); return; }
+      var vw=sz[0], vh=sz[1], Wd=cv.width, H=cv.height, s0=Math.max(Wd/vw,H/vh), cx=med(F.map(function(f){return f.cx;})), cy=med(F.map(function(f){return f.cy;})), fh=med(F.map(function(f){return f.fh;}));
+      var tf=P.fmt==='9:16'?.2:.26, z=Math.max(1,Math.min(1.8,tf*H/(fh*vh*s0))); z=Math.round(z*50)/50;
+      var w=vw*s0*z, h=vh*s0*z, ty=H*(P.fmt==='9:16'?.38:.42);
+      var ox=Math.abs(Wd-w)<1?.5:(Wd/2-cx*w)/(Wd-w), oy=Math.abs(H-h)<1?.5:(ty-cy*h)/(H-h);
+      P.zoom=z; P.offX=Math.max(0,Math.min(1,ox)); P.offY=Math.max(0,Math.min(1,oy));
+      end(T('Cadre ajusté sur ton visage ✨','Frame fitted to your face ✨')); })
+    .catch(function(e){ end(T('Le recadrage automatique n\'a pas pu se charger. Vérifie ta connexion et réessaie.','Auto reframe could not load. Check your connection and try again.')); }); }
   var W=null, wJob=null;
   function worker(){ if(W) return W;
     var code="import {pipeline,env} from '"+TJS+"';env.allowLocalModels=false;let asr=null;const tot={};"+
@@ -3216,11 +3299,12 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function capY(pos,H){ if(P.fmt==='9:16') return {haut:H*.25,milieu:H*.5,bas:H*.665}[pos]||H*.665; return {haut:H*.22,milieu:H*.5,bas:H*.76}[pos]||H*.76; }
   function drawCaption(ctx,Wd,H,t){
     var c=null; for(var i=0;i<P.caps.length;i++){ var q=P.caps[i]; if(t>=q.s&&t<q.e){ c=q; break; } } if(!c||!c.words.length) return;
-    var L=P.look, A=accent(L), fs=Wd*.072*L.size, st=L.kw, up=L.upper||st==='blanc_gras', an=L.anim||'mot';
+    var L=P.look, A=accent(L), fs=Wd*.072*L.size, st=L.kw, up=L.upper||st==='blanc_gras', an=L.anim||'mot', noHi=L.hi==='non';
+    if(st==='aucun') return; if(st==='simple') fs*=.88;
     var pop=an==='bloc'?1-.12*Math.max(0,1-(t-c.s)/.12):1;
     var cur=-1; c.words.forEach(function(w,k){ if(w.s<=t+.02) cur=k; });
-    var items=c.words.map(function(w,k){ return {t:up?w.w.toUpperCase():w.w,k:w.k,i:k,s:w.s,said:k<=cur,now:k===cur}; });
-    function fontOf(w){ if(st==='clair_italique'&&w.k) return 'italic 600 '+Math.round(fs*1.18)+'px "'+L.titre+'"'; return (st==='blanc_gras'?'800 ':'700 ')+Math.round(fs)+'px "'+L.sub+'"'; }
+    var items=c.words.map(function(w,k){ return {t:up?w.w.toUpperCase():w.w,k:noHi?false:w.k,i:k,s:w.s,said:k<=cur,now:k===cur}; });
+    function fontOf(w){ if(st==='clair_italique'&&w.k) return 'italic 600 '+Math.round(fs*1.18)+'px "'+L.titre+'"'; return (st==='blanc_gras'?'800 ':st==='simple'?'600 ':'700 ')+Math.round(fs)+'px "'+L.sub+'"'; }
     ctx.save(); ctx.font=fontOf({}); var maxW=Wd*(P.fmt==='9:16'?.76:.82), lines=wrapWords(ctx,items,maxW,fontOf), lh=fs*1.28;
     var y0=capY(L.pos,H)-(lines.length-1)*lh/2; if(P.fmt==='9:16'){ var yb=y0+(lines.length-.5)*lh; if(yb>H*SAFE.bot) y0-=yb-H*SAFE.bot; }
     var cxm=P.fmt==='9:16'?Wd*(SAFE.left+SAFE.right)/2:Wd/2;
@@ -3232,9 +3316,9 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       ln.ws.forEach(function(it){ var w=it.w; if(an==='pop'&&!w.said){ x+=it.m+sp+(w.k?fs*.14:0); return; }
         ctx.font=fontOf(w); var sc=1, al=1;
         if(an==='pop'){ var a=Math.min(1,Math.max(0,(t-w.s)/.12)); sc=.55+.45*(1-Math.pow(1-a,3)); al=a<1?.4+.6*a:1; }
-        if(an==='mot'&&w.now&&st!=='etiquette_couleur'){ sc=1.08; }
+        if(an==='mot'&&w.now&&st!=='etiquette_couleur'&&st!=='simple'){ sc=1.08; }
         ctx.save(); ctx.globalAlpha=al; ctx.translate(x+it.m/2,y); ctx.scale(sc,sc); var xx=-it.m/2;
-        var hot=(an==='mot'&&w.now);
+        var hot=(an==='mot'&&w.now&&!noHi);
         if(st==='etiquette_couleur'){ if(w.k||hot){ ctx.fillStyle=lightP?'#1A100A':L.clair; rr(ctx,xx-fs*.12,-lh*.4,it.m+fs*.24,lh*.8,fs*.16); ctx.fill(); ctx.fillStyle=L.princ; } else ctx.fillStyle=lightP?'#1A100A':L.clair; ctx.fillText(w.t,xx,0); }
         else { ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=fs*.28; ctx.shadowOffsetY=fs*.05;
           if(st==='blanc_gras'){ ctx.lineJoin='round'; ctx.lineWidth=fs*.14; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.strokeText(w.t,xx,0); }
@@ -3253,6 +3337,9 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(P.hook.st==='pill'){ var fs=Wd*.064; ctx.font='400 '+Math.round(fs)+'px "'+L.titre+'"'; var ls=wrapWords(ctx,P.hook.text.split(/\s+/).map(function(w){return {t:w};}),Wd*.74,function(){return ctx.font;}), lh=fs*1.32;
       ctx.translate(Wd/2,y); ctx.scale(sc,sc); ctx.rotate(-.02);
       ls.forEach(function(ln,i){ var yy=(i-(ls.length-1)/2)*lh, w=ln.w+fs*.9; ctx.fillStyle=accent(L); rr(ctx,-w/2,yy-lh*.47,w,lh*.94,fs*.25); ctx.fill(); ctx.fillStyle=onAcc(L); ctx.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),0,yy+fs*.04); }); }
+    else if(P.hook.st==='simple'){ var f3=Wd*.062; ctx.font='600 '+Math.round(f3)+'px "'+L.sub+'"'; var l3=wrapWords(ctx,P.hook.text.split(/\s+/).map(function(w){return {t:w};}),Wd*.8,function(){return ctx.font;});
+      ctx.translate(Wd/2,y); ctx.scale(sc,sc); ctx.shadowColor='rgba(0,0,0,.65)'; ctx.shadowBlur=f3*.3; ctx.shadowOffsetY=f3*.04; ctx.fillStyle='#fff';
+      l3.forEach(function(ln,i){ ctx.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),0,(i-(l3.length-1)/2)*f3*1.22); }); }
     else { var f2=Wd*.088; ctx.font='400 '+Math.round(f2)+'px "'+L.titre+'"'; var l2=wrapWords(ctx,P.hook.text.split(/\s+/).map(function(w){return {t:w};}),Wd*.84,function(){return ctx.font;});
       ctx.translate(Wd/2,y); ctx.scale(sc,sc); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=f2*.35; ctx.fillStyle='#fff';
       l2.forEach(function(ln,i){ ctx.fillText(ln.ws.map(function(x){return x.w.t;}).join(' '),0,(i-(l2.length-1)/2)*f2*1.1); }); }
@@ -3360,7 +3447,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     try{ REC=new MediaRecorder(new MediaStream(tr),mime?{mimeType:mime,videoBitsPerSecond:9e6,audioBitsPerSecond:160000}:{videoBitsPerSecond:9e6}); }catch(e){ REC=new MediaRecorder(new MediaStream(tr)); }
     recChunks=[]; REC.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); };
     REC.onstop=function(){ var type=(REC.mimeType||recMime||'video/webm').split(';')[0], blob=new Blob(recChunks,{type:type}), ext=/mp4/.test(type)?'mp4':'webm';
-      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(P.name||'video')+'-studio-'+P.fmt.replace(':','x')+'.'+ext; document.body.appendChild(a); a.click(); a.remove();
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(P.name||'video')+'-studio-'+P.fmt.replace(':','x')+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); try{ saveVid(blob,a.download); }catch(_){}
       sizeCanvas(false); P.exporting=false; if(monGain) monGain.gain.value=1; onb(2,true); refreshExp(); toast(T('Ta vidéo est téléchargée.','Your video is downloaded.')); };
     if(monGain) monGain.gain.value=0; REC.start(500); play(); }
   function stopExport(){ try{ if(REC&&REC.state!=='inactive') setTimeout(function(){ REC.stop(); },250); }catch(_){} }
@@ -3375,8 +3462,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   /* ---------- pages ---------- */
   var page='home';
-  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['strategie',T('Ma stratégie','My strategy')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')]]; };
-  var CRUMB=function(){ return {strategie:T('Ma stratégie','My strategy'),home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account')}[page]; };
+  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['strategie',T('Ma stratégie','My strategy')],['idees',T('Mes idées','My ideas')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['videos',T('Mes vidéos','My videos')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')]]; };
+  var CRUMB=function(){ return {strategie:T('Ma stratégie','My strategy'),home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),idees:T('Mes idées','My ideas'),videos:T('Mes vidéos','My videos'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account')}[page]; };
   function rail(){ return '<aside class="cs-rail" id="csRail"><a class="cs-logo" href="#studio" data-p="home"><span class="mk">c</span><span><b>Captl<em>\'instant</em></b><small>STUDIO</small></span></a>'+NAV().map(function(x){ if(x[0]==='sec') return '<div class="cs-sec">'+x[1]+'</div>'; return '<button type="button" class="cs-nav" data-p="'+x[0]+'"'+(page===x[0]?' aria-current="page"':'')+'>'+ico(x[0])+'<span>'+x[1]+'</span>'+(x[2]?'<span class="soon">'+T('bientôt','soon')+'</span>':'')+'</button>'; }).join('')+
     '<div class="cs-railfoot">'+(unlocked()?'<div class="cs-stat on"><i></i>'+T('Studio débloqué','Studio unlocked')+'</div>':'<div class="cs-stat"><i></i>'+T('Version d\'essai','Trial version')+'</div><a class="cs-btn sm" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a>')+'<a class="cs-back" href="#">← '+T('Retour au site','Back to the site')+'</a></div></aside>'; }
   function topbar(){ return '<div class="cs-bar"><div style="display:flex;align-items:center;gap:12px"><button type="button" class="cs-burger" data-burger aria-label="Menu">☰</button><span class="cs-crumb">Studio / <b>'+esc(CRUMB())+'</b></span></div>'+(unlocked()?'':'<div class="cs-trial"><span class="cs-pill">'+T('ESSAI · aperçu gratuit','TRIAL · free preview')+'</span></div>')+'</div>'; }
@@ -3407,19 +3494,20 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       if(P.st==='err'||P.st==='nosound') h+='<button type="button" class="cs-btn ghost sm" data-addcap style="margin-top:10px">'+T('+ Ajouter un sous-titre à cet endroit','+ Add a subtitle here')+'</button>';
       return h; }
     if(P.tab==='style'){ var L2=styles(); return '<div class="cs-f"><label for="csSty">'+T('Ton style','Your style')+'</label><select id="csSty"><option value="def"'+(String(L.sid)==='def'?' selected':'')+'>Captl\'instant</option>'+L2.map(function(s){return '<option value="'+esc(s.id)+'"'+(String(s.id)===String(L.sid)?' selected':'')+'>'+esc(s.nom)+'</option>';}).join('')+'</select><small><a href="#studio" data-p="cfg">'+T('Créer un nouveau style dans le configurateur →','Create a new style in the configurator →')+'</a></small></div>'+
-      '<div class="cs-f"><span class="lab">'+T('Sous-titres','Subtitles')+'</span>'+segBtns('kw',L.kw,[['blanc_gras',T('Gras contour','Bold outline')],['clair_italique',T('Mot en italique','Italic word')],['etiquette_couleur',T('Étiquette','Label')]])+'</div>'+
+      '<div class="cs-f"><span class="lab">'+T('Sous-titres','Subtitles')+'</span>'+segBtns('kw',L.kw,[['simple',T('Simples','Simple')],['blanc_gras',T('Gras contour','Bold outline')],['clair_italique',T('Mot en italique','Italic word')],['etiquette_couleur',T('Étiquette','Label')],['aucun',T('Aucun sous-titre','No subtitles')]])+(L.kw==='aucun'?'<small>'+T('Pas de sous-titres sur la vidéo. Tu peux quand même retirer des phrases dans l\'onglet Sous-titres.','No subtitles on the video. You can still remove lines in the Subtitles tab.')+'</small>':'')+'</div>'+
+      (L.kw==='aucun'?'':'<div class="cs-f"><span class="lab">'+T('Mot mis en avant','Highlighted word')+'</span>'+segBtns('hi',L.hi||'oui',[['oui',T('Oui, en couleur','Yes, in colour')],['non',T('Aucun','None')]])+'<small>'+T('« Aucun » : tous les mots restent de la même couleur, sans mot en avant.','“None”: every word stays the same colour, nothing highlighted.')+'</small></div>')+
       '<div class="cs-f"><span class="lab">'+T('Animation','Animation')+'</span>'+segBtns('anim',L.anim||'mot',[['mot',T('Mot par mot','Word by word')],['pop',T('Apparition','Pop-in')],['bloc',T('Phrase entière','Whole line')]])+'<small>'+T('« Mot par mot » allume chaque mot au moment où tu le dis : c\'est le style qui retient le plus l\'attention.','“Word by word” lights up each word as you say it: the style that holds attention best.')+'</small></div>'+
       '<div class="cs-f"><span class="lab">'+T('Position','Position')+'</span>'+segBtns('pos',L.pos,[['haut',T('Haut','Top')],['milieu',T('Milieu','Middle')],['bas',T('Bas','Bottom')]])+'</div>'+
       '<div class="cs-2"><div class="cs-f"><label for="csPr">'+T('Couleur principale','Main colour')+'</label><input type="color" id="csPr" value="'+esc(L.princ)+'"></div><div class="cs-f"><label for="csCl">'+T('Couleur claire','Light colour')+'</label><input type="color" id="csCl" value="'+esc(L.clair)+'"></div></div>'+
       '<div class="cs-2"><div class="cs-f"><label for="csFt">'+T('Police des titres','Title font')+'</label><select id="csFt">'+FONTS.map(function(f){return '<option'+(f===L.titre?' selected':'')+'>'+f+'</option>';}).join('')+'</select></div><div class="cs-f"><label for="csFs">'+T('Police des sous-titres','Subtitle font')+'</label><select id="csFs">'+FONTS.map(function(f){return '<option'+(f===L.sub?' selected':'')+'>'+f+'</option>';}).join('')+'</select></div></div>'+
       '<div class="cs-f"><label for="csSz">'+T('Taille','Size')+'</label><input type="range" id="csSz" min="0.7" max="1.5" step="0.05" value="'+L.size+'"></div>'+
       '<div class="cs-f"><label class="cs-sw"><input type="checkbox" id="csUp"'+(L.upper?' checked':'')+'> '+T('Tout en majuscules','All caps')+'</label>'+(L.logo?'<label class="cs-sw"><input type="checkbox" id="csLg"'+(L.logoOn?' checked':'')+'> '+T('Mon logo en haut à gauche','My logo top left')+'</label>':'')+'</div>'; }
-    if(P.tab==='hook') return '<p class="cs-note">'+T('L\'accroche s\'affiche pendant les 3 premières secondes : c\'est elle qui retient les gens. Fais court et intrigant.','The hook shows for the first 3 seconds: it\'s what stops the scroll. Keep it short and intriguing.')+'</p><div class="cs-f"><label class="cs-sw"><input type="checkbox" id="csHo"'+(P.hook.on?' checked':'')+'> '+T('Afficher une accroche','Show a hook')+'</label></div><div class="cs-f"><label for="csHt">'+T('Texte de l\'accroche','Hook text')+'</label><input type="text" id="csHt" value="'+esc(P.hook.text)+'" maxlength="70" placeholder="'+T('ex. 3 erreurs qui ruinent tes vidéos','e.g. 3 mistakes ruining your videos')+'"><small>'+T('Idées : « Personne ne te dit ça… », « Arrête de faire ça », « 3 astuces pour… »','Ideas: “Nobody tells you this…”, “Stop doing this”, “3 tips to…”')+'</small></div><div class="cs-f"><span class="lab">'+T('Look','Look')+'</span>'+segBtns('hs',P.hook.st,[['pill',T('Étiquette couleur','Colour label')],['grand',T('Grand titre','Big title')]])+'</div><div class="cs-f"><label class="cs-sw"><input type="checkbox" id="csBar"'+(P.bar?' checked':'')+'> '+T('Barre de progression en haut (pousse à regarder jusqu\'au bout)','Progress bar on top (keeps people watching)')+'</label></div><button type="button" class="cs-btn ghost sm" data-seehook>'+T('Revoir le début','Replay the start')+'</button>';
+    if(P.tab==='hook') return '<p class="cs-note">'+T('L\'accroche s\'affiche pendant les 3 premières secondes : c\'est elle qui retient les gens. Fais court et intrigant.','The hook shows for the first 3 seconds: it\'s what stops the scroll. Keep it short and intriguing.')+'</p><div class="cs-f"><span class="lab">'+T('Look de l\'accroche','Hook look')+'</span>'+segBtns('hs',P.hook.on?P.hook.st:'none',[['none',T('Aucune','None')],['simple',T('Texte simple','Plain text')],['pill',T('Étiquette couleur','Colour label')],['grand',T('Grand titre','Big title')]])+'<small>'+T('« Aucune » : pas d\'accroche sur la vidéo.','“None”: no hook on the video.')+'</small></div>'+(P.hook.on?'<div class="cs-f"><label for="csHt">'+T('Texte de l\'accroche','Hook text')+'</label><input type="text" id="csHt" value="'+esc(P.hook.text)+'" maxlength="70" placeholder="'+T('ex. 3 erreurs qui ruinent tes vidéos','e.g. 3 mistakes ruining your videos')+'"><small>'+T('Idées : « Personne ne te dit ça… », « Arrête de faire ça », « 3 astuces pour… »','Ideas: “Nobody tells you this…”, “Stop doing this”, “3 tips to…”')+'</small></div>':'')+'<div class="cs-f"><label class="cs-sw"><input type="checkbox" id="csBar"'+(P.bar?' checked':'')+'> '+T('Barre de progression en haut (pousse à regarder jusqu\'au bout)','Progress bar on top (keeps people watching)')+'</label></div><button type="button" class="cs-btn ghost sm" data-seehook>'+T('Revoir le début','Replay the start')+'</button>';
     if(P.tab==='cuts'){ var cd=contentDur(), n=gaps().length; return '<div class="cs-stats"><span>'+T('Origine','Original')+'<b>'+fmt(P.dur)+'</b></span><span>'+T('Montée','Edited')+'<b>'+fmt(cd)+'</b></span><span>'+T('Gagné','Saved')+'<b>'+Math.max(0,Math.round((P.dur-cd)))+' s</b></span><span>'+T('Coupes','Cuts')+'<b>'+n+'</b></span></div>'+
       '<div class="cs-f"><span class="lab">'+T('Couper les blancs','Cut the silences')+'</span>'+segBtns('level',P.level,[['off',T('Aucun','None')],['douce',T('Léger','Light')],['normale',T('Normal','Normal')],['forte',T('Rythmé','Punchy')]])+'<small>'+T('« Rythmé » enlève aussi les respirations : parfait pour les Reels. Dans la frise en bas, clique sur une zone hachurée pour la remettre.','“Punchy” also removes breaths: perfect for Reels. In the timeline below, click a striped area to put it back.')+'</small></div>'+(P.rms?'':'<p class="cs-note">'+T('Analyse du son en cours…','Analysing audio…')+'</p>')+(P.restore.length||P.cutR.length?'<button type="button" class="cs-btn ghost sm" data-resetcuts>'+T('Annuler mes retouches de coupes','Undo my cut tweaks')+'</button>':''); }
-    if(P.tab==='frame'){ var land=P.vw>P.vh; return '<p class="cs-note">'+(land?T('Ta vidéo est horizontale : choisis la partie à garder dans le cadre.','Your video is landscape: choose the part to keep in frame.'):T('Zoome un peu pour resserrer le cadre et donner du rythme.','Zoom in a little to tighten the frame and add energy.'))+'</p><div class="cs-f"><span class="lab">'+T('Format','Format')+'</span>'+segBtns('fmt',P.fmt,[['9:16','9:16 · Reels / TikTok'],['4:5','4:5 · '+T('Feed','Feed')],['1:1','1:1 · '+T('Carré','Square')]])+'</div>'+
+    if(P.tab==='frame'){ var land=P.vw>P.vh; return '<div class="cs-auto"><button type="button" class="cs-btn" data-autoframe'+(rfBusy?' disabled':'')+'>'+(rfBusy?T('Analyse de ta vidéo…','Analysing your video…'):'✨ '+T('Recadrer automatiquement','Auto reframe'))+'</button><small>'+T('L\'IA trouve ton visage et le place au bon endroit pour le format choisi. Tout se fait sur ton ordinateur.','AI finds your face and places it right for the chosen format. Everything runs on your computer.')+'</small></div><p class="cs-note">'+(land?T('Ta vidéo est horizontale : choisis la partie à garder dans le cadre.','Your video is landscape: choose the part to keep in frame.'):T('Zoome un peu pour resserrer le cadre et donner du rythme.','Zoom in a little to tighten the frame and add energy.'))+'</p><div class="cs-f"><span class="lab">'+T('Format','Format')+'</span>'+segBtns('fmt',P.fmt,[['9:16','9:16 · Reels / TikTok'],['4:5','4:5 · '+T('Feed','Feed')],['1:1','1:1 · '+T('Carré','Square')]])+'</div>'+
       '<div class="cs-f"><label for="csZm">'+T('Zoom','Zoom')+'</label><input type="range" id="csZm" min="1" max="2" step="0.02" value="'+P.zoom+'"></div><div class="cs-f"><label for="csOx">'+T('Gauche ↔ droite','Left ↔ right')+'</label><input type="range" id="csOx" min="0" max="1" step="0.01" value="'+P.offX+'"></div><div class="cs-f"><label for="csOy">'+T('Haut ↕ bas','Up ↕ down')+'</label><input type="range" id="csOy" min="0" max="1" step="0.01" value="'+P.offY+'"></div><button type="button" class="cs-btn ghost sm" data-recenter>'+T('Recentrer','Recentre')+'</button>'; }
-    if(P.tab==='music') return '<p class="cs-note">'+T('Ajoute une musique de fond : elle passe sous ta voix et baisse toute seule à la fin. Utilise une musique libre de droits.','Add background music: it sits under your voice and fades out at the end. Use royalty-free music.')+'</p><div class="cs-f"><span class="lab">'+T('Musique','Music')+'</span>'+(P.musName?'<div class="cs-acts"><span class="cs-pill">♪ '+esc(P.musName)+'</span><label class="cs-sw"><input type="checkbox" id="csMon"'+(P.musOn?' checked':'')+'> '+T('Activée','On')+'</label></div>':'')+'<label class="cs-btn ghost sm" style="justify-self:start">'+(P.musName?T('Changer de musique','Change music'):T('Choisir une musique (mp3, m4a…)','Choose music (mp3, m4a…)'))+'<input type="file" id="csMus" accept="audio/*" hidden></label></div><div class="cs-f"><label for="csMv">'+T('Volume de la musique','Music volume')+'</label><input type="range" id="csMv" min="0" max="0.6" step="0.01" value="'+P.musVol+'"></div>';
+    if(P.tab==='music') return musicTips()+'<p class="cs-note">'+T('Ajoute une musique de fond : elle passe sous ta voix et baisse toute seule à la fin. Utilise une musique libre de droits.','Add background music: it sits under your voice and fades out at the end. Use royalty-free music.')+'</p><div class="cs-f"><span class="lab">'+T('Musique','Music')+'</span>'+(P.musName?'<div class="cs-acts"><span class="cs-pill">♪ '+esc(P.musName)+'</span><label class="cs-sw"><input type="checkbox" id="csMon"'+(P.musOn?' checked':'')+'> '+T('Activée','On')+'</label></div>':'')+'<label class="cs-btn ghost sm" style="justify-self:start">'+(P.musName?T('Changer de musique','Change music'):T('Choisir une musique (mp3, m4a…)','Choose music (mp3, m4a…)'))+'<input type="file" id="csMus" accept="audio/*" hidden></label></div><div class="cs-f"><label for="csMv">'+T('Volume de la musique','Music volume')+'</label><input type="range" id="csMv" min="0" max="0.6" step="0.01" value="'+P.musVol+'"></div>';
     return '<div class="cs-f"><label class="cs-sw"><input type="checkbox" id="csEo"'+(P.end.on?' checked':'')+'> '+T('Ajouter l\'écran de fin','Add the end screen')+'</label><small>'+T('2,5 secondes à tes couleurs avec ton logo, pour transformer les vues en abonnés ou en clients.','2.5 seconds in your colours with your logo, to turn views into followers or clients.')+'</small></div>'+
       '<div class="cs-f"><label for="csEc">'+T('Phrase','Line')+'</label><input type="text" id="csEc" value="'+esc(P.end.cta)+'" maxlength="60"></div><div class="cs-f"><label for="csEb">'+T('Bouton','Button')+'</label><input type="text" id="csEb" value="'+esc(P.end.btn)+'" maxlength="24"></div><button type="button" class="cs-btn ghost sm" data-seeend>'+T('Voir la fin','See the ending')+'</button>'; }
   function transcriptionP(){ var h=topbar()+'<h1>'+T('Ta <em>transcription.</em>','Your <em>transcript.</em>')+'</h1><p class="lede">'+T('Le texte de ta vidéo, pour ta légende ou en sous-titres .srt pour YouTube et CapCut.','Your video\'s text, for your caption or as .srt subtitles for YouTube and CapCut.')+'</p>';
@@ -3450,6 +3538,86 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     return topbar()+'<h1>'+T('Mon <em>compte.</em>','My <em>account.</em>')+'</h1><p class="lede">'+T('Tu es en version d\'essai : tout est gratuit à l\'écran, le téléchargement se débloque avec ton code.','You are on the trial: everything is free on screen, downloads unlock with your code.')+'</p>'+
       '<div class="cs-row3" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px"><div class="cs-box"><p class="cs-eyebrow">'+T('J\'ai un code','I have a code')+'</p><p class="mut" style="margin:0 0 14px">'+T('Il est dans l\'e-mail reçu après ton achat.','It is in your purchase email.')+'</p><div class="cs-acts"><input type="text" id="csCode" placeholder="CAPT-XXXXX" autocomplete="off" spellcheck="false" style="max-width:220px;font-family:var(--mono)" aria-label="'+T('Code d\'accès','Access code')+'"><button type="button" class="cs-btn" id="csCodeGo">'+T('Débloquer','Unlock')+'</button></div><p class="mut" id="csCodeMsg" role="status" style="min-height:1.4em;margin:10px 0 0"></p></div>'+
       '<div class="cs-box"><p class="cs-eyebrow">'+T('Pas encore de code','No code yet')+'</p><p class="mut" style="margin:0 0 14px">'+T('Un seul paiement : montage, sous-titres, accroche, musique, couverture, transcription et prompteur. Sans abonnement.','One payment: editing, subtitles, hook, music, cover, transcript and teleprompter. No subscription.')+'</p><a class="cs-btn" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer le studio','Unlock the studio')+(price()?' · '+esc(price()):'')+'</a></div></div>'; }
+
+  /* ---------- Mes idées : idées de vidéos rangées par thème + générateur d'idées ---------- */
+  var ITH=['Conseils','Coulisses','Tendances','Inspiration','Perso'], IF='all', IGEN=[], ISUJ='', IOPEN=false;
+  function ideas(){ return store('csIdeas')||[]; }
+  function saveIdeas(L){ store('csIdeas',L); }
+  function themes(){ var L=ideas(), T0=ITH.slice(); L.forEach(function(x){ if(x.th&&T0.indexOf(x.th)<0) T0.push(x.th); }); return T0; }
+  function igUrl(u){ u=String(u||'').trim(); var m=u.match(/https?:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[A-Za-z0-9_-]+/i); return m?m[0].replace(/\/reels\//i,'/reel/'):''; }
+  var IGT=[['3 erreurs que tout le monde fait','tuto','Conseils'],['ce que personne ne te dit','conseil','Conseils'],['une journée avec moi en coulisses','story','Coulisses'],['avant / après','tuto','Conseils'],
+    ['mon avis honnête sur une tendance','conseil','Tendances'],['le conseil que j\'aurais aimé avoir plus tôt','conseil','Conseils'],['je teste une tendance du moment','story','Tendances'],['5 choses à savoir en 30 secondes','tuto','Conseils'],
+    ['la question qu\'on me pose le plus','conseil','Conseils'],['comment j\'ai commencé','story','Perso'],['POV, tu débutes','story','Tendances'],['mes 3 indispensables','tuto','Conseils'],
+    ['le mythe qu\'il faut arrêter de croire','conseil','Conseils'],['la phrase qui me motive','citation','Inspiration'],['les coulisses d\'un projet','story','Coulisses'],['ce que je referais (et ce que je ne referais jamais)','story','Perso'],
+    ['petit budget vs grand budget','tuto','Tendances'],['3 comptes qui m\'inspirent','conseil','Inspiration'],['ma routine en 30 secondes','story','Coulisses'],['ce qu\'on ne voit pas','story','Coulisses']];
+  function genIdeas(s){ s=String(s||'').trim()||T('mon domaine','my field'); var S=s.charAt(0).toUpperCase()+s.slice(1), pool=IGT.slice(), out=[];
+    while(out.length<8&&pool.length){ var k=Math.floor(Math.random()*pool.length), t=pool.splice(k,1)[0]; out.push({t:S+' : '+t[0],ty:t[1],th:t[2]}); } return out; }
+  function scriptIdea(x){ return [x.t, '→ '+T('Ta phrase d\'accroche (la plus forte)','Your hook line (the strongest)'), '→ '+T('Point 1','Point 1'), '→ '+T('Point 2','Point 2'), '→ '+T('Point 3','Point 3'), '→ '+T('Abonne-toi pour la suite','Follow for more')].join('\n'); }
+  function ideaCardM(x){ var TY=TYPES()[x.ty]||TYPES().libre;
+    return '<div class="cs-idea'+(x.done?' done':'')+'"><div class="cs-irow"><span class="tag">'+esc(x.th||T('Sans thème','No theme'))+'</span><button type="button" class="cs-heart" data-ifav="'+x.id+'" aria-pressed="'+!!x.fav+'" title="'+T('Favorite','Favourite')+'">'+(x.fav?'♥':'♡')+'</button></div><h3>'+esc(x.t)+'</h3>'+
+      (x.note?'<p class="cs-inote">'+esc(x.note)+'</p>':'')+(x.url?'<a class="cs-iig" href="'+esc(x.url)+'" target="_blank" rel="noopener">◎ '+T('Voir le Reel qui m\'inspire','See the Reel that inspires me')+' ↗</a>':'')+
+      '<small>'+T('Type dans le studio : ','Studio type: ')+esc(TY.n||'')+'</small><div class="cs-acts"><button type="button" class="cs-btn sm" data-ipt="'+x.id+'">'+T('Prompteur','Teleprompter')+'</button><button type="button" class="cs-btn ghost sm" data-imt="'+x.id+'">'+T('Monter','Edit')+'</button><button type="button" class="cs-link" data-idone="'+x.id+'">'+(x.done?T('↺ À refaire','↺ Not done'):T('✓ Fait','✓ Done'))+'</button><button type="button" class="cs-link mut" data-idel="'+x.id+'">'+T('Supprimer','Delete')+'</button></div></div>'; }
+  function ideesP(){ var L=ideas(), TH=themes(), s=strat();
+    var F=L.filter(function(x){ return IF==='all'||(IF==='fav'?x.fav:x.th===IF); }).slice().sort(function(a,b){ return (a.done-b.done)||(b.d-a.d); });
+    var cnt=function(th){ return L.filter(function(x){ return x.th===th; }).length; };
+    var h=topbar()+'<div class="cs-shead"><div><p class="cs-eyebrow">'+L.length+' '+T('idée'+(L.length>1?'s':''),'idea'+(L.length>1?'s':''))+'</p><h1>'+T('Mes <em>idées.</em>','My <em>ideas.</em>')+'</h1></div><button type="button" class="cs-btn" data-iopen>'+T('+ Nouvelle idée','+ New idea')+'</button></div>'+
+      '<p class="lede" style="margin:0 0 22px">'+T('Garde ici toutes tes idées de vidéos, rangées par thème. Quand tu es prête : prompteur pour filmer, puis montage.','Keep all your video ideas here, sorted by theme. When you\'re ready: teleprompter to film, then edit.')+'</p>';
+    if(IOPEN||!L.length) h+='<div class="cs-box cs-iadd"><div class="cs-f"><label for="csIt">'+T('Mon idée','My idea')+'</label><input type="text" id="csIt" maxlength="120" placeholder="'+T('ex. Mes 3 astuces pour un shooting réussi','e.g. My 3 tips for a great shoot')+'"></div>'+
+      '<div class="cs-2"><div class="cs-f"><label for="csIth">'+T('Thème','Theme')+'</label><input type="text" id="csIth" list="csIthL" placeholder="'+T('Choisis ou écris un thème','Pick or type a theme')+'" value="'+esc(IF!=='all'&&IF!=='fav'?IF:'')+'"><datalist id="csIthL">'+TH.map(function(t){return '<option value="'+esc(t)+'">';}).join('')+'</datalist></div>'+
+      '<div class="cs-f"><label for="csIu">'+T('Lien Instagram qui m\'inspire (facultatif)','Inspiring Instagram link (optional)')+'</label><input type="url" id="csIu" placeholder="https://www.instagram.com/reel/…"></div></div>'+
+      '<div class="cs-f"><label for="csIn">'+T('Note (facultatif)','Note (optional)')+'</label><input type="text" id="csIn" maxlength="200" placeholder="'+T('Ce qui m\'a plu, le format, la musique…','What I liked, the format, the music…')+'"></div>'+
+      '<div class="cs-acts"><button type="button" class="cs-btn" data-iadd>'+T('Ajouter l\'idée','Add idea')+'</button>'+(L.length?'<button type="button" class="cs-link" data-iclose>'+T('Fermer','Close')+'</button>':'')+'</div>'+
+      '<details class="cs-trend" style="margin:14px 0 0"><summary>'+T('Garder un Reel vu sur Instagram','Save a Reel seen on Instagram')+'</summary><ol><li>'+T('Sur le Reel, touche <b>Partager</b> (l\'avion en papier) puis <b>Copier le lien</b>.','On the Reel, tap <b>Share</b> (paper plane) then <b>Copy link</b>.')+'</li><li>'+T('Colle-le ici dans « Lien Instagram », ajoute ton idée et un thème.','Paste it here in “Instagram link”, add your idea and a theme.')+'</li></ol><p class="fine">'+T('Instagram ne permet à aucune appli de lire tes « Enregistrements » : le lien copié est le moyen le plus rapide de les ramener ici.','Instagram doesn\'t let any app read your “Saved” posts: copying the link is the quickest way to bring them here.')+'</p></details></div>';
+    h+='<section class="cs-box cs-igen"><div><p class="cs-eyebrow" style="margin:0 0 4px">✨ '+T('Trouver des idées','Find ideas')+'</p><p class="mut" style="margin:0 0 12px;font-size:14px">'+T('Écris ton sujet : je te propose des idées de vidéos qui marchent, prêtes à garder.','Type your topic: I\'ll suggest video ideas that work, ready to keep.')+'</p></div>'+
+      '<div class="cs-igrow"><input type="text" id="csIs" maxlength="40" value="'+esc(ISUJ||(s&&s.dom==='cuisine'?'cuisine':''))+'" placeholder="'+T('ex. mode, mannequinat, cuisine, mariage…','e.g. fashion, modelling, food, weddings…')+'"><button type="button" class="cs-btn" data-igen>'+(IGEN.length?T('Autres idées','More ideas'):T('Proposer des idées','Suggest ideas'))+'</button></div>'+
+      (IGEN.length?'<div class="cs-gl">'+IGEN.map(function(x,i){ var have=L.some(function(y){ return y.t===x.t; }); return '<div class="cs-gi"><span class="tag">'+esc(x.th)+'</span><b>'+esc(x.t)+'</b><button type="button" class="cs-btn '+(have?'ghost ':'')+'sm" data-ikeep="'+i+'"'+(have?' disabled':'')+'>'+(have?T('Gardée ✓','Kept ✓'):T('+ Garder','+ Keep'))+'</button></div>'; }).join('')+'</div>':'')+
+      (s?'<p class="mut" style="margin:12px 0 0;font-size:13px">'+T('Tu as aussi ','You also have ')+'<button type="button" class="cs-link" data-p="strategie">'+T('les idées de ta stratégie','your strategy ideas')+'</button>.</p>':'')+'</section>';
+    if(L.length){ h+='<div class="cs-sub" role="tablist" style="margin-top:26px">'+[['all',T('Toutes','All')+' ('+L.length+')'],['fav','♥ '+T('Favorites','Favourites')]].concat(TH.filter(function(t){ return cnt(t); }).map(function(t){ return [t,t+' ('+cnt(t)+')']; })).map(function(t){ return '<button type="button" role="tab" data-if="'+esc(t[0])+'" aria-selected="'+(IF===t[0])+'">'+esc(t[1])+'</button>'; }).join('')+'</div>';
+      h+=F.length?'<div class="cs-ideas">'+F.map(ideaCardM).join('')+'</div>':'<p class="mut">'+T('Aucune idée ici pour l\'instant.','No ideas here yet.')+'</p>'; }
+    return h; }
+
+  /* ---------- Mes vidéos : les vidéos exportées, gardées dans ce navigateur ---------- */
+  var VDB=null, VLIST=null, VF='all', VURL={};
+  function vdb(){ if(VDB) return VDB; VDB=new Promise(function(res,rej){ try{ var r=indexedDB.open('captlStudio',1); r.onupgradeneeded=function(){ r.result.createObjectStore('videos',{keyPath:'id'}); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); VDB.catch(function(){ VDB=null; }); return VDB; }
+  function vtx(mode,fn){ return vdb().then(function(db){ return new Promise(function(res,rej){ var tx=db.transaction('videos',mode), st=tx.objectStore('videos'), out=fn(st); tx.oncomplete=function(){ res(out&&out.result!==undefined?out.result:out); }; tx.onerror=function(){ rej(tx.error); }; }); }); }
+  function loadVids(){ return vtx('readonly',function(st){ return st.getAll(); }).then(function(L){ VLIST=(L||[]).sort(function(a,b){ return b.d-a.d; }); if(page==='videos') draw(); }).catch(function(){ VLIST=[]; if(page==='videos') draw(); }); }
+  function saveVid(blob,name){ var x={id:'v'+Date.now(),name:name,d:Date.now(),fmt:P.fmt,ty:P.type,size:blob.size,fav:false,blob:blob};
+    vtx('readwrite',function(st){ st.put(x); }).then(function(){ VLIST=null; toast(T('Gardée aussi dans « Mes vidéos » ♡','Also saved in “My videos” ♡')); }).catch(function(){}); }
+  function vurl(x){ if(!VURL[x.id]) VURL[x.id]=URL.createObjectURL(x.blob); return VURL[x.id]; }
+  function videosP(){ if(VLIST===null){ loadVids(); return topbar()+'<h1>'+T('Mes <em>vidéos.</em>','My <em>videos.</em>')+'</h1><p class="lede">'+T('Chargement…','Loading…')+'</p>'; }
+    var L=VLIST.filter(function(x){ return VF==='all'||x.fav; }), n=VLIST.length, nf=VLIST.filter(function(x){ return x.fav; }).length;
+    var h=topbar()+'<div class="cs-shead"><div><p class="cs-eyebrow">'+n+' '+T('vidéo'+(n>1?'s':''),'video'+(n>1?'s':''))+'</p><h1>'+T('Mes <em>vidéos.</em>','My <em>videos.</em>')+'</h1></div><button type="button" class="cs-btn" data-p="montage">'+T('+ Monter une vidéo','+ Edit a video')+'</button></div>'+
+      '<p class="lede" style="margin:0 0 22px">'+T('Chaque vidéo que tu exportes est gardée ici, sur cet ordinateur. Mets un cœur à tes préférées.','Every video you export is kept here, on this computer. Heart your favourites.')+'</p>';
+    if(!n) return h+'<div class="cs-box" style="max-width:640px"><p style="margin:0">'+T('Pas encore de vidéo. Exporte ton premier montage : il apparaîtra ici.','No video yet. Export your first edit: it will show up here.')+'</p></div>';
+    h+='<div class="cs-sub" role="tablist"><button type="button" role="tab" data-vf="all" aria-selected="'+(VF==='all')+'">'+T('Toutes','All')+' ('+n+')</button><button type="button" role="tab" data-vf="fav" aria-selected="'+(VF==='fav')+'">♥ '+T('Favorites','Favourites')+' ('+nf+')</button></div>';
+    if(!L.length) return h+'<p class="mut">'+T('Mets un cœur ♡ sur une vidéo pour la retrouver ici.','Heart ♡ a video to find it here.')+'</p>';
+    return h+'<div class="cs-vids">'+L.map(function(x){ var TY=TYPES()[x.ty]||{}, dt=new Date(x.d);
+      return '<div class="cs-vid"><div class="cs-vfr" style="aspect-ratio:'+String(x.fmt||'9:16').replace(':','/')+'"><video crossorigin="anonymous" src="'+vurl(x)+'#t=0.5" preload="metadata" playsinline controls></video><button type="button" class="cs-heart on-v" data-vfav="'+x.id+'" aria-pressed="'+!!x.fav+'">'+(x.fav?'♥':'♡')+'</button></div>'+
+        '<b title="'+esc(x.name)+'">'+esc(x.name)+'</b><small>'+dt.toLocaleDateString()+' · '+esc(TY.n||'')+' · '+(x.size/1048576).toFixed(1)+' Mo</small><div class="cs-acts"><a class="cs-btn ghost sm" href="'+vurl(x)+'" download="'+esc(x.name)+'">'+T('Télécharger','Download')+'</a><button type="button" class="cs-link mut" data-vdel="'+x.id+'">'+T('Supprimer','Delete')+'</button></div></div>'; }).join('')+'</div>'; }
+
+  function ivClick(t){ var b;
+    if(t.closest('[data-iopen]')){ IOPEN=true; draw(); var f=$('#csIt'); if(f) f.focus(); return true; }
+    if(t.closest('[data-iclose]')){ IOPEN=false; draw(); return true; }
+    if(t.closest('[data-iadd]')){ var ti=(($('#csIt')||{}).value||'').trim(), th=(($('#csIth')||{}).value||'').trim(), ur=(($('#csIu')||{}).value||'').trim(), no=(($('#csIn')||{}).value||'').trim(), ig=igUrl(ur);
+      if(ur&&!ig){ toast(T('Ce lien ne ressemble pas à un lien Instagram (instagram.com/reel/…).','This doesn\'t look like an Instagram link (instagram.com/reel/…).')); return true; }
+      if(!ti){ if(ig) ti=T('Refaire ce Reel à ma façon','Remake this Reel my way'); else { toast(T('Écris ton idée','Write your idea')); return true; } }
+      var L=ideas(); L.push({id:'i'+Date.now(),t:ti,th:th||T('Inspiration','Inspiration'),url:ig,note:no,ty:ig?'libre':'conseil',fav:false,done:false,d:Date.now()}); saveIdeas(L); IOPEN=false; draw(); toast(T('Idée gardée','Idea saved')); return true; }
+    if(t.closest('[data-igen]')){ ISUJ=(($('#csIs')||{}).value||'').trim(); IGEN=genIdeas(ISUJ); draw(); return true; }
+    if((b=t.closest('[data-ikeep]'))){ var g=IGEN[+b.dataset.ikeep]; if(!g) return true; var L2=ideas(); L2.push({id:'i'+Date.now(),t:g.t,th:g.th,url:'',note:'',ty:g.ty,fav:false,done:false,d:Date.now()}); saveIdeas(L2); draw(); toast(T('Rangée dans « ','Filed under “')+g.th+T(' »','”')); return true; }
+    if((b=t.closest('[data-if]'))){ IF=b.dataset.if; draw(); return true; }
+    var upd=function(id,fn){ var L3=ideas(), x=L3.filter(function(y){ return y.id===id; })[0]; if(x){ fn(x,L3); saveIdeas(L3.filter(function(y){ return !y._del; })); } return x; };
+    if((b=t.closest('[data-ifav]'))){ upd(b.dataset.ifav,function(x){ x.fav=!x.fav; }); draw(); return true; }
+    if((b=t.closest('[data-idone]'))){ upd(b.dataset.idone,function(x){ x.done=!x.done; }); draw(); return true; }
+    if((b=t.closest('[data-idel]'))){ if(!confirm(T('Supprimer cette idée ?','Delete this idea?'))) return true; upd(b.dataset.idel,function(x){ x._del=true; }); draw(); return true; }
+    if((b=t.closest('[data-ipt]'))||(b=t.closest('[data-imt]'))){ var pt=!!b.dataset.ipt, x2=ideas().filter(function(y){ return y.id===(b.dataset.ipt||b.dataset.imt); })[0]; if(!x2) return true;
+      var ty=TYPES()[x2.ty]?x2.ty:'conseil'; P.type=ty; store('csType',ty); P.fromIdea=true;
+      if(pt){ PT.txt=scriptIdea(x2); store('csPrompt',PT.txt); PT.idea=x2.t; go('prompteur'); } else { if(P.file){ applyType(ty); P.typed=true; } go('montage'); }
+      toast(TYPES()[ty].n+' · '+T('réglages prêts pour cette idée','settings ready for this idea')); return true; }
+    if((b=t.closest('[data-vf]'))){ VF=b.dataset.vf; draw(); return true; }
+    if((b=t.closest('[data-vfav]'))){ var id=b.dataset.vfav, v=(VLIST||[]).filter(function(y){ return y.id===id; })[0]; if(v){ v.fav=!v.fav; vtx('readwrite',function(st){ st.put(v); }); draw(); } return true; }
+    if((b=t.closest('[data-vdel]'))){ if(!confirm(T('Supprimer cette vidéo de « Mes vidéos » ? (le fichier déjà téléchargé reste sur ton ordinateur)','Delete this video from “My videos”? (the downloaded file stays on your computer)'))) return true; var id2=b.dataset.vdel;
+      vtx('readwrite',function(st){ st.delete(id2); }).then(function(){ if(VURL[id2]){ URL.revokeObjectURL(VURL[id2]); delete VURL[id2]; } VLIST=(VLIST||[]).filter(function(y){ return y.id!==id2; }); draw(); }); return true; }
+    return false; }
 
   /* ---------- Ma stratégie : guide par domaine + questionnaire ---------- */
   var WA='33606416839';
@@ -3597,7 +3765,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       toast(TYPES()[x.ty].n+' · '+T('réglages prêts pour cette idée','settings ready for this idea')); return true; }
     return false; }
   function draw(){
-    var body={strategie:strategieP,home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,compte:compte}[page]||home;
+    var body={strategie:strategieP,home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,idees:ideesP,videos:videosP,compte:compte}[page]||home;
     root.innerHTML='<div class="cs-app">'+rail()+'<main class="cs-main">'+body()+'</main></div>';
     var f=$('#csFrame'); if(f){ f.appendChild(cv); var ov=document.createElement('div'); ov.id='csOv'; f.appendChild(ov); refreshOv(); updCtl(); }
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
@@ -3635,6 +3803,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   root.addEventListener('click',function(e){ var t=e.target;
     if(t.closest('[data-burger]')){ $('#csRail').classList.toggle('open'); return; }
     if(stratClick(t)) return;
+    if(ivClick(t)) return;
     var p=t.closest('[data-p]'); if(p){ e.preventDefault(); go(p.dataset.p); return; }
     if(t.closest('[data-skiptype]')){ P.typed=true; draw(); return; }
     var ty=t.closest('[data-type]'); if(ty){ applyType(ty.dataset.type); if(page==='montage'&&!P.typed){ P.typed=true; draw(); return; } root.querySelectorAll('.cs-type').forEach(function(x){ x.setAttribute('aria-pressed',String(x===ty)); }); toast(TYPES()[P.type].n+' · '+T('réglages appliqués','settings applied')); return; }
@@ -3642,10 +3811,10 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     var zb=t.closest('[data-zones]'); if(zb){ P.zones=!P.zones; zb.setAttribute('aria-pressed',String(P.zones)); if(P.zones) toast(T('Garde ton texte dans le cadre pointillé.','Keep your text inside the dotted frame.')); return; }
     var tb=t.closest('[data-tab]'); if(tb){ P.tab=tb.dataset.tab; root.querySelectorAll('.ce-tab').forEach(function(x){ x.setAttribute('aria-selected',String(x===tb)); }); $('#csPB').innerHTML=panel(); return; }
     var sg=t.closest('.cs-seg button'); if(sg){ var name=sg.parentNode.dataset.seg, v=sg.dataset.v; root.querySelectorAll('.cs-seg[data-seg="'+name+'"] button').forEach(function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); });
-      if(name==='kw'||name==='pos'||name==='anim'){ P.look[name]=v; fontsReady(); }
+      if(name==='kw'||name==='pos'||name==='anim'||name==='hi'){ P.look[name]=v; fontsReady(); if(name==='kw') $('#csPB').innerHTML=panel(); }
       else if(name==='level'){ var o=outTime(); P.level=v; P.keep=computeKeep(); seekOut(Math.min(o,contentDur())); $('#csPB').innerHTML=panel(); updTime(); }
       else if(name==='lang'){ P.lang=v; if(P.file&&confirm(T('Réécrire les sous-titres dans cette langue ?','Rewrite the subtitles in this language?'))){ var f=P.file; loadFile(f); } }
-      else if(name==='hs'){ P.hook.st=v; }
+      else if(name==='hs'){ if(v==='none') P.hook.on=false; else { P.hook.on=true; P.hook.st=v; if(!P.hook.text) autoHook(); } $('#csPB').innerHTML=panel(); draw(); }
       else if(name==='fmt'){ P.fmt=v; sizeCanvas(false); draw(); }
       else if(name==='lay'){ COV.lay=v; drawCover(); } return; }
     if(t.closest('#csPlay')){ P.playing?pause():play(); return; }
@@ -3654,6 +3823,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(t.closest('[data-resetcuts]')){ P.restore=[]; P.cutR=[]; P.keep=computeKeep(); afterEdit(0); return; }
     if(t.closest('[data-export]')){ doExport(); return; }
     if(t.closest('[data-cancel]')){ cancelExport(); return; }
+    if(t.closest('[data-autoframe]')){ autoFrame(); return; }
+    var mv=t.closest('[data-musvol]'); if(mv){ P.musVol=+mv.dataset.musvol; $('#csPB').innerHTML=panel(); toast(T('Volume de la musique : ','Music volume: ')+Math.round(P.musVol*100)+' %'); return; }
     if(t.closest('[data-recenter]')){ P.zoom=1; P.offX=.5; P.offY=.5; $('#csPB').innerHTML=panel(); return; }
     if(t.closest('[data-seeend]')){ P.end.on=true; seekOut(contentDur()); play(); return; }
     if(t.closest('[data-seehook]')){ seekOut(0); play(); return; }
@@ -3661,7 +3832,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     var d=t.closest('[data-dl]'); if(d){ if(!unlocked()) return lockModal(T('La transcription s\'affiche gratuitement. Pour télécharger le .srt et le .txt, débloque Captl\'instant Studio.','The transcript shows for free. To download the .srt and .txt, unlock Captl\'instant Studio.')); if(d.dataset.dl==='srt') dl(P.name+'.srt',srt(P.keep.length>1)); else dl(P.name+'.txt',plain()); return; }
     if(t.closest('[data-cov]')){ if(!unlocked()) return lockModal(T('Ta couverture est prête à l\'écran. Pour la télécharger sans filigrane, débloque Captl\'instant Studio.','Your cover is ready on screen. To download it without the watermark, unlock Captl\'instant Studio.')); var c3=document.getElementById('csCov'); c3.toBlob(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=P.name+'-couverture.png'; document.body.appendChild(a); a.click(); a.remove(); },'image/png'); return; }
     if(t.closest('[data-ptgo]')){ startPrompt(); return; }
-    var u=t.closest('[data-use]'); if(u){ store('csStyle',u.dataset.use); var keepT=P.look; P.look=lookFrom(activeStyle()); P.look.kw=keepT.kw; P.look.anim=keepT.anim; P.look.pos=keepT.pos; P.look.size=keepT.size; P.look.upper=keepT.upper; ensureLogo(); draw(); toast(T('Style appliqué à tes montages.','Style applied to your edits.')); return; }
+    var u=t.closest('[data-use]'); if(u){ store('csStyle',u.dataset.use); var keepT=P.look; P.look=lookFrom(activeStyle()); P.look.kw=keepT.kw; P.look.hi=keepT.hi; P.look.anim=keepT.anim; P.look.pos=keepT.pos; P.look.size=keepT.size; P.look.upper=keepT.upper; ensureLogo(); draw(); toast(T('Style appliqué à tes montages.','Style applied to your edits.')); return; }
     var dd=t.closest('[data-del]'); if(dd){ var L=styles(), k=L.findIndex(function(x){return String(x.id)===dd.dataset.del;}); if(k>=0&&confirm(T('Supprimer le style « '+L[k].nom+' » ?','Delete the style “'+L[k].nom+'”?'))){ L.splice(k,1); store('kitStyles',L); draw(); } return; }
     if(t.closest('#csCodeGo')) checkCode();
   });
@@ -3679,7 +3850,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     switch(t.id){
       case 'csSeek': t._drag=false; break;
       case 'csType': applyType(t.value); toast(TYPES()[P.type].n+' · '+T('réglages appliqués','settings applied')); draw(); break;
-      case 'csSty': store('csStyle',t.value); var k=P.look; P.look=lookFrom(activeStyle()); P.look.kw=k.kw; P.look.anim=k.anim; P.look.pos=k.pos; P.look.size=k.size; P.look.upper=k.upper; ensureLogo(); fontsReady(); $('#csPB').innerHTML=panel(); break;
+      case 'csSty': store('csStyle',t.value); var k=P.look; P.look=lookFrom(activeStyle()); P.look.kw=k.kw; P.look.hi=k.hi; P.look.anim=k.anim; P.look.pos=k.pos; P.look.size=k.size; P.look.upper=k.upper; ensureLogo(); fontsReady(); $('#csPB').innerHTML=panel(); break;
       case 'csFt': L.titre=t.value; fontsReady(); break; case 'csFs': L.sub=t.value; fontsReady(); break;
       case 'csUp': L.upper=t.checked; break; case 'csLg': L.logoOn=t.checked; break;
       case 'csHo': P.hook.on=t.checked; break; case 'csBar': P.bar=t.checked; break;
