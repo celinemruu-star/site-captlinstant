@@ -3367,26 +3367,33 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     if(hasV&&VLIST===null) loadVids();
     var nv=hasV&&VLIST?VLIST.length:0;
     var d1=!!store('csStyle')||!!store('csStyleOk'), d2=!!P.file, d3=nv>0||!!store('csExported'), nd=(d1?1:0)+(d2?1:0)+(d3?1:0), cur=!d1?0:!d2?1:!d3?2:-1;
-    var head='<div class="hk-head"><div><p class="hk-date">'+esc(date)+'</p><h1>'+T('Bienvenue dans ton <em>studio</em>','Welcome to your <em>studio</em>')+(pr?', <button type="button" class="ch-pr" data-hname title="'+T('Changer mon prénom','Change my name')+'">'+esc(pr)+'</button>':'')+' !</h1></div><button type="button" class="hk-go" data-p="montage">'+T('Montage','Editor')+'<span>→</span></button></div>';
     var ask=pr?'':'<div class="hk-ask"><label for="csPrn">'+T('Comment tu t\'appelles ?','What\'s your first name?')+'</label><input type="text" id="csPrn" maxlength="24" placeholder="'+T('Ton prénom','Your first name')+'"><button type="button" class="cs-btn sm" data-hsave>'+T('C\'est moi','That\'s me')+'</button></div>';
-    var trial=unlocked()?'':'<div class="hk-trial"><p><b>'+T('Essai gratuit','Free trial')+'</b> · '+T('tu vois le résultat sur ta vidéo, l\'export se débloque à l\'achat.','you see the result on your video, export unlocks on purchase.')+'</p><a class="hk-dark" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a></div>';
-    var ring='<div class="hk-ring" style="--p:'+(nd/3*100)+'"><span>'+nd+'/3</span></div>';
-    var stp=[[T('Choisis ton style','Pick your style'),d1],[T('Importe ta vidéo','Import your video'),d2],[T('Exporte ton montage','Export your edit'),d3]];
-    var steps='<div class="hk-steps">'+stp.map(function(x,k){ return '<div class="hk-st'+(x[1]?' ok':'')+(k===cur?' on':'')+'"><i>'+(x[1]?'✓':(k+1))+'</i><span>'+x[0]+'</span></div>'; }).join('')+'</div>';
-    var panel='';
-    if(cur===0) panel='<div class="hk-ill"><span class="d"></span><span class="d w"></span><div class="hk-ph"><em>'+T('ta vidéo','your video')+'</em></div></div><div class="hk-tx"><h3>'+T('Choisis ton style','Pick your style')+'</h3><p>'+T('Tes couleurs, tes polices et ton logo : le studio les applique à chaque vidéo. Crée-le dans le configurateur, ou garde le style Captl\'instant pour commencer.','Your colours, fonts and logo: the studio applies them to every video. Create it in the configurator, or keep the Captl\'instant style to start.')+'</p><div class="hk-acts"><button type="button" class="hk-dark" data-p="cfg">'+T('Créer mon style','Create my style')+' <span>→</span></button><button type="button" class="hk-light" data-hstyle>'+T('Garder le style Captl\'instant','Keep the Captl\'instant style')+'</button></div></div>';
-    else if(cur===1) panel='<div class="hk-ill"><span class="d"></span><span class="d w"></span><div class="hk-ph up"><b>↑</b></div></div><div class="hk-tx"><h3>'+T('Importe ta vidéo','Import your video')+'</h3><p>'+T('Ta vidéo brute, filmée au téléphone. Elle reste sur ton appareil : le studio fait le premier montage pour toi.','Your raw video, filmed on your phone. It stays on your device: the studio makes the first edit for you.')+'</p><div class="hk-acts"><label class="hk-dark cs-drop hk-drop"><input type="file" accept="video/*" hidden>'+T('Choisir ma vidéo','Choose my video')+' <span>→</span></label><button type="button" class="hk-light" data-p="prompteur">'+T('Pas encore filmé ? Le prompteur','Not filmed yet? Teleprompter')+'</button></div></div>';
-    else if(cur===2) panel='<div class="hk-ill"><div class="ch-th" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="270" height="480"></canvas></div></div><div class="hk-tx"><h3>'+T('Exporte ton montage','Export your edit')+'</h3>'+
-      '<label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label><p>'+esc((TYPES()[P.type]||{}).n||'')+' · '+P.fmt+(contentDur()?' · '+Math.round(contentDur())+' s':'')+'</p><div class="hk-acts"><button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button></div></div>';
-    var start=cur<0?'':'<section class="hk-start"><div class="hk-top">'+ring+'<div><h2>'+T('Bien <em>démarrer</em>','Get <em>started</em>')+'</h2><p>'+T('Trois étapes, et ta première vidéo est prête.','Three steps, and your first video is ready.')+'</p></div></div>'+steps+'<div class="hk-panel">'+panel+'</div></section>';
-    var big=P.file&&cur<0?'<div class="hk-big"><div><p class="hk-k">'+T('Montage en cours','Edit in progress')+'</p><label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label><div class="hk-acts"><button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button><label class="hk-light hk-drop cs-drop"><input type="file" accept="video/*" hidden>+ '+T('Nouveau montage','New edit')+'</label></div></div><div class="ch-th hk-bth" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="270" height="480"></canvas></div></div>':
-      '<div class="hk-big"><div><p class="hk-k">'+T('Le montage','Editing')+'</p><h2 class="hk-bt">'+T('Monte ta prochaine vidéo <em>en quelques minutes.</em>','Edit your next video <em>in minutes.</em>')+'</h2><p class="hk-bp">'+T('Tu glisses ta vidéo brute : le studio coupe les blancs, ajoute les sous-titres mot par mot et l\'accroche, puis tu exportes pour Instagram.','Drop your raw video: the studio cuts the silences, adds word-by-word subtitles and the hook, then you export for Instagram.')+'</p><div class="hk-acts"><button type="button" class="hk-light" data-p="montage">'+T('Ouvrir Montage','Open Editor')+' <span class="o">→</span></button><button type="button" class="cs-link" data-p="styles">'+T('Mes styles','My styles')+'</button></div></div><div class="hk-mock"><div class="hk-pill">'+'✓ '+T('Blancs coupés','Silences cut')+'</div><div class="hk-tag">'+T('Mon astuce du jour','My tip of the day')+'</div></div></div>';
-    var tile=function(k,c,t,d){ return '<button type="button" class="hk-tile '+c+'" data-p="'+k+'"><span class="ic">'+ico(k)+'</span><b>'+t+'</b><small>'+d+'</small></button>'; };
-    var tiles=tile('prompteur','t1',T('Prompteur','Teleprompter'),T('Ton texte défile pendant que tu filmes.','Your script scrolls while you film.'))+
-      (hasI?tile('idees','t2',T('Mes idées','My ideas')+(todo.length?' · '+todo.length:''),T('Trouve et range tes idées de vidéos.','Find and sort your video ideas.')):tile('transcription','t2',T('Transcription','Transcript'),T('Le texte de ta vidéo, en .txt ou .srt.','Your video as text, .txt or .srt.')))+
-      tile('couverture','t3',T('Couverture','Cover'),T('La miniature de ton Reel, à tes couleurs.','Your Reel thumbnail, in your colours.'))+
-      (hasV?tile('videos','t4',T('Mes vidéos','My videos')+(nv?' · '+nv:''),T('Tes montages exportés, avec tes favoris.','Your exported edits, with favourites.')):tile('transcription','t4',T('Transcription','Transcript'),T('Le texte de ta vidéo, en .txt ou .srt.','Your video as text, .txt or .srt.')));
-    return '<div class="hk-tb">'+topbar()+'</div><div class="hk">'+head+ask+trial+start+'<div class="hk-grid">'+big+'<div class="hk-tiles">'+tiles+'</div></div></div>'; }
+    var head='<div class="hk-head"><div class="hk-hl"><p class="hk-date">'+esc(date)+'</p><h1>'+T('Bienvenue dans ton <em>studio</em>','Welcome to your <em>studio</em>')+(pr?', <button type="button" class="ch-pr" data-hname title="'+T('Changer mon prénom','Change my name')+'">'+esc(pr)+'</button>':'')+' !</h1></div><button type="button" class="hk-go" data-p="montage">'+T('Montage','Editor')+'<span>→</span></button></div>';
+    var sub=(ask||!unlocked())?'<div class="hk-sub">'+(unlocked()?'':'<div class="hk-trial"><p><b>'+T('Essai gratuit','Free trial')+'</b> · '+T('l\'export se débloque avec l\'abonnement','export unlocks with the subscription')+'</p><a class="hk-dark" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a></div>')+ask+'</div>':'';
+    var S=[
+      [T('Choisis ton style','Pick your style'),T('Tes couleurs, ta police et ton logo, appliqués à chaque vidéo.','Your colours, font and logo, applied to every video.'),d1,
+        '<button type="button" class="hk-dark" data-p="cfg">'+T('Créer mon style','Create my style')+' <span>→</span></button><button type="button" class="hk-light" data-hstyle>'+T('Garder Captl\'instant','Keep Captl\'instant')+'</button>'],
+      [T('Importe ta vidéo','Import your video'),T('Filmée au téléphone. Elle reste sur ton appareil.','Filmed on your phone. It stays on your device.'),d2,
+        '<label class="hk-dark cs-drop hk-drop"><input type="file" accept="video/*" hidden>'+T('Choisir ma vidéo','Choose my video')+' <span>→</span></label><button type="button" class="hk-light" data-p="prompteur">'+T('Le prompteur','Teleprompter')+'</button>'],
+      [T('Exporte ton Reel','Export your Reel'),T('Blancs coupés, sous-titres posés : tu vérifies et tu télécharges.','Silences cut, subtitles placed: you check and download.'),d3,
+        '<button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button>']];
+    var list='<ol class="hk-list">'+S.map(function(x,k){ return '<li class="hk-li'+(x[2]?' ok':'')+(k===cur?' on':'')+'" style="--d:'+(k*90+250)+'ms"><i>'+(x[2]?'✓':(k+1))+'</i><div><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(k===cur?'<div class="hk-acts">'+x[3]+'</div>':'')+'</div></li>'; }).join('')+'</ol>';
+    var demo='<div class="hk-demo" aria-hidden="true"><div class="hk-phone"><div class="hk-scr">'+
+        '<div class="ph ph1"><span class="sw a"></span><span class="sw b"></span><span class="sw c"></span><b class="ttl">'+T('Ton style','Your style')+'</b></div>'+
+        '<div class="ph ph2"><span class="up">↑</span><span class="bar"><i></i></span><small>'+T('Import…','Importing…')+'</small></div>'+
+        '<div class="ph ph3"><span class="pill">✓ '+T('Blancs coupés','Silences cut')+'</span><span class="cap"><em>'+T('ta','your')+'</em> <em>'+T('vidéo','video')+'</em> <em>'+T('est','is')+'</em> <em>'+T('prête','ready')+'</em></span><span class="exp">'+T('Exporter','Export')+' ✓</span></div>'+
+      '</div></div><div class="hk-dots"><span>1</span><span>2</span><span>3</span></div></div>';
+    var main;
+    if(cur>=0) main='<section class="hk-how"><div class="hk-hhead"><div><h2>'+T('Ta première vidéo <em>en 3 étapes</em>','Your first video <em>in 3 steps</em>')+'</h2><p>'+T('Environ 5 minutes, rien à installer.','About 5 minutes, nothing to install.')+'</p></div><div class="hk-ring" style="--p:'+(nd/3*100)+'"><span>'+nd+'/3</span></div></div><div class="hk-body">'+list+demo+'</div></section>';
+    else main='<section class="hk-how hk-done"><div class="hk-hhead"><div><h2>'+(P.file?T('Ton montage <em>en cours</em>','Your edit <em>in progress</em>'):T('Prête pour <em>la prochaine ?</em>','Ready for <em>the next one?</em>'))+'</h2><p>'+T('Tu connais la route : importe, vérifie, exporte.','You know the way: import, check, export.')+'</p></div><div class="hk-ring" style="--p:100"><span>3/3</span></div></div><div class="hk-body">'+
+      '<div class="hk-resume">'+(P.file?'<label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label>':'')+'<div class="hk-acts">'+(P.file?'<button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button>':'')+'<label class="'+(P.file?'hk-light':'hk-dark')+' hk-drop cs-drop"><input type="file" accept="video/*" hidden>+ '+T('Nouveau montage','New edit')+(P.file?'':' <span>→</span>')+'</label></div></div>'+
+      (P.file?'<div class="hk-demo"><div class="ch-th hk-bth" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="270" height="480"></canvas></div></div>':demo)+'</div></section>';
+    var tile=function(k,c,t,d,n){ return '<button type="button" class="hk-tile '+c+'" data-p="'+k+'" style="--d:'+(n*80+350)+'ms"><span class="ic">'+ico(k)+'</span><b>'+t+'</b><small>'+d+'</small></button>'; };
+    var tiles=tile('prompteur','t1',T('Prompteur','Teleprompter'),T('Ton texte défile pendant que tu filmes.','Your script scrolls while you film.'),0)+
+      (hasI?tile('idees','t2',T('Mes idées','My ideas')+(todo.length?' · '+todo.length:''),T('Trouve et range tes idées de vidéos.','Find and sort your video ideas.'),1):tile('transcription','t2',T('Transcription','Transcript'),T('Le texte de ta vidéo, en .txt ou .srt.','Your video as text, .txt or .srt.'),1))+
+      tile('couverture','t3',T('Couverture','Cover'),T('La miniature de ton Reel, à tes couleurs.','Your Reel thumbnail, in your colours.'),2)+
+      (hasV?tile('videos','t4',T('Mes vidéos','My videos')+(nv?' · '+nv:''),T('Tes montages exportés, avec tes favoris.','Your exported edits, with favourites.'),3):tile('styles','t4',T('Mes styles','My styles'),T('Tes couleurs, polices et logos enregistrés.','Your saved colours, fonts and logos.'),3));
+    return '<div class="hk-tb">'+topbar()+'</div><div class="hk hk2'+(sub?'':' nosub')+'">'+head+sub+'<div class="hk-main">'+main+'<div class="hk-tiles">'+tiles+'</div></div></div>'; }
   function montage(){
     if(!P.file) return topbar()+'<section class="cs-one"><p class="cs-eyebrow">'+T('Étape 1 sur 3','Step 1 of 3')+'</p><h1>'+T('Ta <em>vidéo.</em>','Your <em>video.</em>')+'</h1><p class="lede">'+T('Importe ta vidéo brute. Le studio fait le premier montage tout seul.','Import your raw video. The studio makes the first edit on its own.')+'</p>'+drop('csDrop',true)+'</section>';
     if(!P.typed) return topbar()+'<section class="cs-one wide"><p class="cs-eyebrow">'+T('Étape 2 sur 3','Step 2 of 3')+'</p><h1>'+T('C\'est quel <em>type</em> de vidéo ?','What <em>kind</em> of video is it?')+'</h1><p class="lede">'+T('On règle les sous-titres, l\'accroche et la fin pour toi. Tu pourras changer après.','We set the subtitles, hook and ending for you. You can change it later.')+'</p><div class="cs-types">'+typeCards()+'</div><div class="cs-after"><div class="cs-wait" id="csWait">'+waitMsg()+'</div><button type="button" class="cs-link" data-skiptype>'+T('Passer cette étape','Skip this step')+'</button></div></section>';
@@ -3479,7 +3486,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   function draw(){
     var body={home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,compte:compte,parrainage:parrainP}[page]||home;
-    root.innerHTML='<div class="cs-app">'+rail()+'<main class="cs-main">'+body()+'</main></div>';
+    root.innerHTML='<div class="cs-app">'+rail()+'<main class="cs-main'+(page==='home'?' is-home':'')+'">'+body()+'</main></div>';
     var f=$('#csFrame'); if(f){ f.appendChild(cv); var ov=document.createElement('div'); ov.id='csOv'; f.appendChild(ov); refreshOv(); updCtl(); }
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
     if(page==='couverture'&&P.file) setCovTime();
@@ -3595,6 +3602,155 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   onView();
 })();
 </script>
+<style>
+/* ===== Accueil du Studio : une seule page, sans défilement, animée ===== */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes hkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hkRing{from{--p:0}}
+.hk2>*,.hk2 .hk-how,.hk2 .hk-tile,.hk2 .hk-li{animation:hkIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.hk2 .hk-head{--d:0ms}.hk2 .hk-how{--d:120ms}
+.hk2 .hk-ring{animation:hkRing 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+.hk2{max-width:1320px;gap:18px}
+.hk2 .hk-head{align-items:flex-end}
+.hk2 .hk-head h1{font-size:clamp(28px,3vw,46px);line-height:1.04}
+.hk2 .hk-date{margin:0 0 4px;font-size:14px}
+.hk2 .hk-ask{margin-top:10px}
+.hk2 .hk-hr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hk2 .hk-trial{padding:6px 6px 6px 18px}
+.hk2 .hk-trial p{font-size:14px}
+.hk2 .hk-trial .hk-dark{padding:10px 18px}
+.hk2 .hk-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;min-height:0}
+.hk2 .hk-how{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,2.2vw,30px);display:grid;grid-template-rows:auto 1fr;gap:16px;box-shadow:var(--sh);min-height:0}
+.hk2 .hk-hhead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hk2 .hk-hhead h2{font-size:clamp(22px,2.1vw,30px);line-height:1.1}
+.hk2 .hk-hhead p{margin:6px 0 0;color:var(--dim);font-size:15px}
+.hk2 .hk-ring{width:74px;height:74px}
+.hk2 .hk-ring span{width:60px;height:60px;font-size:16px}
+.hk2 .hk-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(14px,2vw,28px);align-items:center;min-height:0}
+.hk2 .hk-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hk2 .hk-li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:12px 14px;border-radius:18px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.hk2 .hk-li i{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #E6DCD1;display:grid;place-items:center;font:800 15px/1 var(--disp);font-style:normal;color:var(--ink)}
+.hk2 .hk-li b{font-size:16.5px}
+.hk2 .hk-li p{margin:3px 0 0;color:var(--dim);font-size:14px;line-height:1.45}
+.hk2 .hk-li.ok{opacity:.62}
+.hk2 .hk-li.ok i{background:var(--acc);border-color:var(--acc);color:#fff}
+.hk2 .hk-li.on{background:#fff;border-color:var(--line);box-shadow:0 10px 30px -18px rgba(26,20,16,.35)}
+.hk2 .hk-li.on i{border-color:var(--ink);box-shadow:0 0 0 0 rgba(201,108,80,.45);animation:hkPulse 2.2s ease-out infinite}
+@keyframes hkPulse{0%{box-shadow:0 0 0 0 rgba(201,108,80,.45)}70%{box-shadow:0 0 0 12px rgba(201,108,80,0)}100%{box-shadow:0 0 0 0 rgba(201,108,80,0)}}
+.hk2 .hk-li .hk-acts{margin-top:12px;gap:10px}
+.hk2 .hk-li .hk-dark{padding:6px 6px 6px 18px;font-size:14px}
+.hk2 .hk-li .hk-dark span{width:30px;height:30px;font-size:15px}
+.hk2 .hk-li .hk-light{padding:10px 16px;font-size:14px}
+/* démo animée : le téléphone rejoue les 3 étapes */
+.hk2 .hk-demo{display:grid;justify-items:center;gap:12px;min-height:0}
+.hk2 .hk-phone{height:clamp(200px,36vh,330px);aspect-ratio:9/17;border-radius:28px;border:7px solid #2A1C17;background:#2A1C17;box-shadow:0 30px 50px -25px rgba(26,20,16,.6);transform:rotate(2.5deg);animation:hkFloat 6s ease-in-out infinite}
+@keyframes hkFloat{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(1deg) translateY(-6px)}}
+.hk2 .hk-scr{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:linear-gradient(180deg,#5A3A2E,#2A1C17)}
+.hk2 .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;opacity:0;animation:hkPh 9s infinite}
+.hk2 .ph1{animation-delay:0s;background:linear-gradient(180deg,#F6E4DA,#E9C2B1)}
+.hk2 .ph2{animation-delay:3s;background:linear-gradient(180deg,#3A2A24,#1E1512)}
+.hk2 .ph3{animation-delay:6s;background:linear-gradient(180deg,#C98C77,#6E4336)}
+@keyframes hkPh{0%{opacity:0;transform:scale(1.04)}4%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.hk2 .ph1 .sw{width:34px;height:34px;border-radius:50%;display:inline-block;margin:0 3px;animation:hkPop 9s infinite}
+.hk2 .ph1 .sw.a{background:#1A100A}.hk2 .ph1 .sw.b{background:var(--acc);animation-delay:.15s}.hk2 .ph1 .sw.c{background:#fff;animation-delay:.3s}
+.hk2 .ph1{grid-template-columns:repeat(3,auto);grid-template-rows:auto auto}
+.hk2 .ph1 .ttl{grid-column:1/-1;font:italic 600 20px/1 var(--serif);color:#1A100A}
+@keyframes hkPop{0%,4%{transform:scale(0)}10%{transform:scale(1.15)}14%,100%{transform:scale(1)}}
+.hk2 .ph2 .up{width:46px;height:46px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:22px;animation:hkUp 1.2s ease-in-out infinite}
+@keyframes hkUp{50%{transform:translateY(-6px)}}
+.hk2 .ph2 .bar{width:62%;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.hk2 .ph2 .bar i{display:block;height:100%;width:0;background:var(--acc);animation:hkBar 9s infinite;animation-delay:3s}
+@keyframes hkBar{0%{width:0}28%,100%{width:100%}}
+.hk2 .ph2 small{color:#fff;opacity:.7;font-size:12px}
+.hk2 .ph3{align-content:space-between;padding:14px 10px}
+.hk2 .ph3 .pill{background:#fff;border-radius:10px;padding:6px 10px;font:600 11px/1.2 var(--disp);color:var(--ink)}
+.hk2 .ph3 .cap{text-align:center;font:800 18px/1.2 var(--disp);color:#fff}
+.hk2 .ph3 .cap em{font-style:normal;display:inline-block;opacity:0;animation:hkWord 9s infinite;animation-delay:6.4s}
+.hk2 .ph3 .cap em:nth-child(2){animation-delay:6.7s}.hk2 .ph3 .cap em:nth-child(3){animation-delay:7s}.hk2 .ph3 .cap em:nth-child(4){animation-delay:7.3s;color:#FFE1D4;font-family:var(--serif);font-style:italic}
+@keyframes hkWord{0%{opacity:0;transform:translateY(6px);filter:blur(3px)}3%,25%{opacity:1;transform:none;filter:none}30%,100%{opacity:0}}
+.hk2 .ph3 .exp{background:#1A100A;color:#fff;border-radius:999px;padding:7px 14px;font:600 12px/1 var(--disp)}
+.hk2 .hk-dots{display:flex;gap:8px}
+.hk2 .hk-dots span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--disp);background:#EFE6DC;color:var(--dim);animation:hkDot 9s infinite}
+.hk2 .hk-dots span:nth-child(2){animation-delay:3s}.hk2 .hk-dots span:nth-child(3){animation-delay:6s}
+@keyframes hkDot{0%,30%{background:var(--acc);color:#fff}36%,100%{background:#EFE6DC;color:var(--dim)}}
+.hk2 .hk-resume{display:grid;gap:16px;justify-items:start}
+.hk2 .hk-bth{height:clamp(180px,32vh,300px)}
+/* tuiles */
+.hk2 .hk-tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+.hk2 .hk-tile{min-height:0;padding:18px;border-radius:24px;gap:6px;transition:transform .2s,box-shadow .2s}
+.hk2 .hk-tile:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(26,20,16,.45)}
+.hk2 .hk-tile .ic{width:40px;height:40px;margin-bottom:6px;transition:transform .3s}
+.hk2 .hk-tile:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.hk2 .hk-tile b{font-size:17px}
+.hk2 .hk-tile small{font-size:13.5px}
+/* ordinateur : tout tient dans l'écran, pas de défilement */
+@media (min-width:861px) and (min-height:600px){
+  .cs-main.is-home{height:100vh;overflow:hidden;padding-top:clamp(16px,3vh,28px);padding-bottom:clamp(16px,3vh,28px);display:flex;flex-direction:column}
+  .cs-main.is-home .hk2{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr);width:100%}
+  .cs-main.is-home .hk-main{min-height:0}
+  .cs-main.is-home .hk-how{overflow:hidden}
+}
+@media (max-width:860px){
+  .hk2 .hk-main,.hk2 .hk-body{grid-template-columns:1fr}
+  .hk2 .hk-demo{display:none}
+}
+.hk2 .hk-head{flex-wrap:nowrap}
+.hk2 .hk-hl{flex:1;min-width:0}
+.hk2 .hk-hr{flex-wrap:nowrap;flex:none}
+.hk2 .hk-ask{flex-wrap:nowrap;gap:8px}
+.hk2 .hk-ask label{font-size:14px;white-space:nowrap}
+.hk2 .hk-ask input{width:170px;padding:8px 12px}
+.hk2 .hk-li .hk-acts{flex-wrap:wrap}
+.hk2 .hk-li,.hk2 .hk-li>div{min-width:0}
+.hk2 .hk-demo{padding:6px 10px}
+.hk2 .hk-body{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:1180px){.hk2 .hk-trial p{display:none}.hk2 .hk-trial{padding:6px}}
+@media (max-height:820px) and (min-width:861px){
+  .hk2 .hk-li:not(.on) p{display:none}
+  .hk2 .hk-li{padding:9px 12px}
+  .hk2 .hk-list{gap:6px}
+  .hk2 .hk-how{padding:18px 22px;gap:12px}
+  .hk2 .hk-hhead p{display:none}
+  .hk2 .hk-ring{width:62px;height:62px}.hk2 .hk-ring span{width:50px;height:50px;font-size:14px}
+  .hk2{gap:14px}
+}
+@media (max-width:860px){.hk2 .hk-head{flex-wrap:wrap}.hk2 .hk-hr{flex-wrap:wrap}.hk2 .hk-ask{flex-wrap:wrap}}
+.hk2 .hk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hk2 .hk-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk2 .hk-sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hk2 .hk-sub .hk-ask{margin:0}
+.hk2 .hk-hl{flex:1;min-width:0}
+.hk2 .hk-li .hk-dark,.hk2 .hk-li .hk-light{white-space:nowrap}
+.hk2 .hk-phone{height:min(34vh,320px)}
+@media (max-height:820px) and (min-width:861px){.hk2 .hk-phone{height:min(29vh,260px)}.hk2 .hk-dots{display:none}}
+@media (max-width:1280px) and (min-width:861px){.hk2 .hk-main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.hk2 .hk-body{grid-template-columns:minmax(0,1fr) auto}.hk2 .hk-li .hk-acts{flex-wrap:wrap}}
+.cs-main.is-home .hk2{grid-template-rows:auto minmax(0,1fr)}
+@media (min-width:861px) and (min-height:600px){.cs-main.is-home .hk2:not(.nosub){grid-template-rows:auto auto minmax(0,1fr)}}
+.hk2 .hk-scr{container-type:size}
+.hk2 .ph1 .sw{width:17cqw;height:17cqw;margin:0 1.5cqw}
+.hk2 .ph1 .ttl{font-size:13cqw}
+.hk2 .ph2 .up{width:30cqw;height:30cqw;font-size:14cqw;border-radius:9cqw}
+.hk2 .ph2 small{font-size:8cqw}
+.hk2 .ph3{padding:8cqw 6cqw}
+.hk2 .ph3 .pill{font-size:7cqw;padding:3cqw 5cqw}
+.hk2 .ph3 .cap{font-size:12cqw}
+.hk2 .ph3 .exp{font-size:7.5cqw;padding:4cqw 8cqw}
+@media (max-width:860px){
+  .hk2 .hk-head{flex-wrap:wrap;align-items:flex-start}
+  .hk2 .hk-head h1{white-space:normal;font-size:30px}
+  .hk2 .hk-go{font-size:15px;padding:6px 6px 6px 18px}.hk2 .hk-go span{width:32px;height:32px}
+  .hk2 .hk-li .hk-acts{flex-wrap:wrap}
+  .hk2 .hk-li .hk-dark,.hk2 .hk-li .hk-light{white-space:normal}
+  .hk2 .hk-hhead h2{font-size:22px}
+  .hk2 .hk-sub{gap:10px}
+  .hk2 .hk-main,.hk2 .hk-body{grid-template-columns:1fr}
+  .hk2 .hk-demo{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hk2 *,.hk2{animation:none!important}
+  .hk2 .ph1{opacity:1}
+}
+</style>
 <script>
 /* Parrainage : garde le code du lien ?parrain=... et l'envoie a Stripe (client_reference_id) au moment du paiement */
 (function(){
