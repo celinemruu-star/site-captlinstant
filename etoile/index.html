@@ -3000,7 +3000,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function fmt1(t){ t=Math.max(0,t||0); return fmt(t)+'.'+Math.floor((t%1)*10); }
   function toast(m){ var d=document.createElement('div'); d.className='cs-toast'; d.setAttribute('role','status'); d.textContent=m; root.appendChild(d); setTimeout(function(){d.remove();},2800); }
   function onb(i,v){ var d=store('csOnb')||[]; if(v===undefined) return !!d[i]; d[i]=v; store('csOnb',d); }
-  var IC={home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  var IC={videos:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     montage:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/>',
     prompteur:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/>',
     transcription:'<path d="M4 6h16M4 11h16M4 16h10M4 21h7"/>',
@@ -3339,7 +3339,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     try{ REC=new MediaRecorder(new MediaStream(tr),mime?{mimeType:mime,videoBitsPerSecond:9e6,audioBitsPerSecond:160000}:{videoBitsPerSecond:9e6}); }catch(e){ REC=new MediaRecorder(new MediaStream(tr)); }
     recChunks=[]; REC.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); };
     REC.onstop=function(){ var type=(REC.mimeType||recMime||'video/webm').split(';')[0], blob=new Blob(recChunks,{type:type}), ext=/mp4/.test(type)?'mp4':'webm';
-      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(String(P.name||'').replace(/[\\/:*?"<>|]+/g,'-').trim()||'video')+'-studio-'+P.fmt.replace(':','x')+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); try{ store('csExported',1); }catch(_){}
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(String(P.name||'').replace(/[\\/:*?"<>|]+/g,'-').trim()||'video')+'-studio-'+P.fmt.replace(':','x')+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); try{ store('csExported',1); }catch(_){} try{ saveVid(blob,a.download); }catch(_){}
       sizeCanvas(false); P.exporting=false; if(monGain) monGain.gain.value=1; onb(2,true); refreshExp(); toast(T('Ta vidéo est téléchargée.','Your video is downloaded.')); };
     if(monGain) monGain.gain.value=0; REC.start(500); play(); }
   function stopExport(){ try{ if(REC&&REC.state!=='inactive') setTimeout(function(){ REC.stop(); },250); }catch(_){} }
@@ -3354,8 +3354,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   /* ---------- pages ---------- */
   var page='home';
-  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')],['parrainage',T('Parrainage','Referral')]]; };
-  var CRUMB=function(){ return {home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account'),parrainage:T('Parrainage','Referral')}[page]; };
+  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['videos',T('Mes vidéos','My videos')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')],['parrainage',T('Parrainage','Referral')]]; };
+  var CRUMB=function(){ return {home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),videos:T('Mes vidéos','My videos'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account'),parrainage:T('Parrainage','Referral')}[page]; };
   function rail(){ return '<aside class="cs-rail" id="csRail"><a class="cs-logo" href="#studio" data-p="home"><span class="mk">c</span><span><b>Capt <em>Studio</em></b></span></a>'+NAV().map(function(x){ if(x[0]==='sec') return '<div class="cs-sec">'+x[1]+'</div>'; return '<button type="button" class="cs-nav" data-p="'+x[0]+'"'+(page===x[0]?' aria-current="page"':'')+'>'+ico(x[0])+'<span>'+x[1]+'</span>'+(x[2]?'<span class="soon">'+T('bientôt','soon')+'</span>':'')+'</button>'; }).join('')+
     '<div class="cs-railfoot">'+(unlocked()?'<div class="cs-stat on"><i></i>'+T('Studio débloqué','Studio unlocked')+'</div>':'<div class="cs-stat"><i></i>'+T('Version d\'essai','Trial version')+'</div><a class="cs-btn sm" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a>')+'<a class="cs-back" href="#">← '+T('Retour au site','Back to the site')+'</a></div></aside>'; }
   function topbar(){ return '<div class="cs-bar"><div style="display:flex;align-items:center;gap:12px"><button type="button" class="cs-burger" data-burger aria-label="Menu">☰</button><span class="cs-crumb">Studio / <b>'+esc(CRUMB())+'</b></span></div>'+(unlocked()?'':'<div class="cs-trial"><span class="cs-pill">'+T('ESSAI · aperçu gratuit','TRIAL · free preview')+'</span></div>')+'</div>'; }
@@ -3392,7 +3392,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     var tiles=tile('prompteur','t1',T('Prompteur','Teleprompter'),T('Ton texte défile pendant que tu filmes.','Your script scrolls while you film.'),0)+
       (hasI?tile('idees','t2',T('Mes idées','My ideas')+(todo.length?' · '+todo.length:''),T('Trouve et range tes idées de vidéos.','Find and sort your video ideas.'),1):tile('transcription','t2',T('Transcription','Transcript'),T('Le texte de ta vidéo, en .txt ou .srt.','Your video as text, .txt or .srt.'),1))+
       tile('couverture','t3',T('Couverture','Cover'),T('La miniature de ton Reel, à tes couleurs.','Your Reel thumbnail, in your colours.'),2)+
-      (hasV?tile('videos','t4',T('Mes vidéos','My videos')+(nv?' · '+nv:''),T('Tes montages exportés, avec tes favoris.','Your exported edits, with favourites.'),3):tile('styles','t4',T('Mes styles','My styles'),T('Tes couleurs, polices et logos enregistrés.','Your saved colours, fonts and logos.'),3));
+      (hasV?tile('videos','t4',T('Mes vidéos','My videos')+(nv?' · '+nv:''),(function(){ var nt=(VLIST||[]).filter(function(x){ return !x.posted; }).length; return !nv?T('Tes montages exportés, à poster ou déjà postés.','Your exported edits, to post or already posted.'):nt?nt+' '+T('à poster','to post'):T('Tout est posté ✓','All posted ✓'); })(),3):tile('styles','t4',T('Mes styles','My styles'),T('Tes couleurs, polices et logos enregistrés.','Your saved colours, fonts and logos.'),3));
     return '<div class="hk-tb">'+topbar()+'</div><div class="hk hk2'+(sub?'':' nosub')+'">'+head+sub+'<div class="hk-main">'+main+'<div class="hk-tiles">'+tiles+'</div></div></div>'; }
   function montage(){
     if(!P.file) return topbar()+'<section class="cs-one"><p class="cs-eyebrow">'+T('Étape 1 sur 3','Step 1 of 3')+'</p><h1>'+T('Ta <em>vidéo.</em>','Your <em>video.</em>')+'</h1><p class="lede">'+T('Importe ta vidéo brute. Le studio fait le premier montage tout seul.','Import your raw video. The studio makes the first edit on its own.')+'</p>'+drop('csDrop',true)+'</section>';
@@ -3454,6 +3454,39 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   function stylesP(){ var L=styles(), a=activeStyle(), all=[DEF].concat(L);
     return topbar()+'<div class="cs-hello"><div><h1>'+T('Mes <em>styles.</em>','My <em>styles.</em>')+'</h1><p class="lede">'+T('Un style par marque ou par client. Celui qui est surligné s\'applique à tes prochains montages.','One style per brand or client. The highlighted one applies to your next edits.')+'</p></div><button type="button" class="cs-btn" data-p="cfg">+ '+T('Créer un style','Create a style')+'</button></div>'+
       '<div class="cs-styles">'+all.map(function(s){ var on=String(s.id)===String(a.id); return '<div class="cs-sty'+(on?' on':'')+'"><div class="sw" style="background:'+esc(s.id==='def'?'#1B1712':s.princ)+';color:'+esc(s.id==='def'?'#E08A70':s.clair)+';font-family:\''+esc(s.titre)+'\',serif">'+(s.logo?'<img src="'+esc(s.logo)+'" alt="" style="max-height:70px;max-width:70%">':esc(s.nom))+'</div><div class="bd"><b>'+esc(s.nom)+'</b><span>'+esc(s.titre)+' · '+esc(s.sub)+'</span><div class="cs-acts">'+(on?'<span class="cs-pill lime">✓ '+T('Utilisé','In use')+'</span>':'<button type="button" class="cs-btn sm" data-use="'+esc(s.id)+'">'+T('Utiliser','Use')+'</button>')+(s.id!=='def'?'<button type="button" class="cs-link" data-del="'+esc(s.id)+'">'+T('Supprimer','Delete')+'</button>':'')+'</div></div></div>'; }).join('')+'</div>'; }
+  /* ---------- Mes vidéos : brouillon en cours + vidéos exportées (gardées dans ce navigateur), avec « Postée / À poster » ---------- */
+  var VDB=null, VLIST=null, VF='all', VURL={};
+  function vdb(){ if(VDB) return VDB; VDB=new Promise(function(res,rej){ try{ var r=indexedDB.open('captlStudio',1); r.onupgradeneeded=function(){ r.result.createObjectStore('videos',{keyPath:'id'}); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); VDB.catch(function(){ VDB=null; }); return VDB; }
+  function vtx(mode,fn){ return vdb().then(function(db){ return new Promise(function(res,rej){ var tx=db.transaction('videos',mode), st=tx.objectStore('videos'), out=fn(st); tx.oncomplete=function(){ res(out&&out.result!==undefined?out.result:out); }; tx.onerror=function(){ rej(tx.error); }; }); }); }
+  function loadVids(){ return vtx('readonly',function(st){ return st.getAll(); }).then(function(L){ VLIST=(L||[]).sort(function(a,b){ return b.d-a.d; }); if(page==='videos'||page==='home') draw(); }).catch(function(){ VLIST=[]; if(page==='videos') draw(); }); }
+  function saveVid(blob,name){ var x={id:'v'+Date.now(),name:name,d:Date.now(),fmt:P.fmt,ty:P.type,size:blob.size,fav:false,posted:false,blob:blob};
+    vtx('readwrite',function(st){ st.put(x); }).then(function(){ VLIST=null; toast(T('Gardée aussi dans « Mes vidéos »','Also saved in “My videos”')); }).catch(function(){}); }
+  function vurl(x){ if(!VURL[x.id]) VURL[x.id]=URL.createObjectURL(x.blob); return VURL[x.id]; }
+  function videosP(){ var hd=function(n){ return topbar()+'<div class="cs-shead"><div><p class="cs-eyebrow">'+n+'</p><h1>'+T('Mes <em>vidéos.</em>','My <em>videos.</em>')+'</h1></div><button type="button" class="cs-btn" data-p="montage">'+T('+ Monter une vidéo','+ Edit a video')+'</button></div>'; };
+    if(VLIST===null){ loadVids(); return hd('')+'<p class="lede">'+T('Chargement…','Loading…')+'</p>'; }
+    var n=VLIST.length, np=VLIST.filter(function(x){ return x.posted; }).length, nf=VLIST.filter(function(x){ return x.fav; }).length;
+    var L=VLIST.filter(function(x){ return VF==='all'||(VF==='todo'&&!x.posted)||(VF==='posted'&&x.posted)||(VF==='fav'&&x.fav); });
+    var h=hd(n+' '+T('vidéo'+(n>1?'s':''),'video'+(n>1?'s':''))+(n?' · '+np+' '+T('postée'+(np>1?'s':''),'posted'):''))+
+      '<p class="lede" style="margin:0 0 22px">'+T('Tes montages exportés sont gardés ici, sur cet ordinateur. Coche « Postée » quand ta vidéo est en ligne : tu sais toujours ce qu\'il te reste à publier.','Your exported edits are kept here, on this computer. Tick “Posted” once your video is live: you always know what\'s left to publish.')+'</p>';
+    if(P.file) h+='<div class="cs-draft"><span class="cs-dtag">'+T('Brouillon','Draft')+'</span><div class="cs-dtx"><b>'+esc(P.name||T('Montage en cours','Edit in progress'))+'</b><small>'+T('Pas encore exporté','Not exported yet')+(contentDur()?' · '+Math.round(contentDur())+' s':'')+'</small></div><button type="button" class="cs-btn" data-p="montage">'+T('Reprendre','Resume')+' →</button></div>';
+    if(!n) return h+'<div class="cs-box" style="max-width:640px"><p style="margin:0">'+T('Pas encore de vidéo exportée. Exporte ton premier montage : il apparaîtra ici.','No exported video yet. Export your first edit: it will show up here.')+'</p></div>';
+    var tab=function(k,l,c){ return '<button type="button" role="tab" data-vf="'+k+'" aria-selected="'+(VF===k)+'">'+l+' ('+c+')</button>'; };
+    h+='<div class="cs-sub" role="tablist">'+tab('all',T('Toutes','All'),n)+tab('todo',T('À poster','To post'),n-np)+tab('posted',T('Postées','Posted'),np)+tab('fav','♥ '+T('Favorites','Favourites'),nf)+'</div>';
+    if(!L.length) return h+'<p class="mut">'+({todo:T('Tout est posté, bravo !','Everything is posted, well done!'),posted:T('Aucune vidéo cochée « Postée » pour l\'instant.','No video ticked “Posted” yet.'),fav:T('Mets un cœur ♡ sur une vidéo pour la retrouver ici.','Heart ♡ a video to find it here.')}[VF]||'')+'</p>';
+    return h+'<div class="cs-vids">'+L.map(function(x){ var TY=TYPES()[x.ty]||{}, dt=new Date(x.d);
+      return '<div class="cs-vid'+(x.posted?' is-posted':'')+'"><div class="cs-vfr" style="aspect-ratio:'+String(x.fmt||'9:16').replace(':','/')+'"><video src="'+vurl(x)+'#t=0.5" preload="metadata" playsinline controls></video>'+(x.posted?'<span class="cs-vbadge">✓ '+T('Postée','Posted')+'</span>':'')+'<button type="button" class="cs-heart on-v" data-vfav="'+x.id+'" aria-pressed="'+!!x.fav+'" aria-label="'+T('Favorite','Favourite')+'">'+(x.fav?'♥':'♡')+'</button></div>'+
+        '<b title="'+esc(x.name)+'">'+esc(x.name)+'</b><small>'+dt.toLocaleDateString()+(TY.n?' · '+esc(TY.n):'')+' · '+(x.size/1048576).toFixed(1)+' Mo</small>'+
+        '<button type="button" class="cs-post" data-vpost="'+x.id+'" aria-pressed="'+!!x.posted+'"><i>'+(x.posted?'✓':'')+'</i>'+(x.posted?T('Postée','Posted')+(x.pd?' · '+new Date(x.pd).toLocaleDateString():''):T('À poster','To post'))+'</button>'+
+        '<div class="cs-acts"><a class="cs-btn ghost sm" href="'+vurl(x)+'" download="'+esc(x.name)+'">'+T('Télécharger','Download')+'</a><button type="button" class="cs-link mut" data-vdel="'+x.id+'">'+T('Supprimer','Delete')+'</button></div></div>'; }).join('')+'</div>'; }
+  function vClick(t){ var b;
+    if((b=t.closest('[data-vf]'))){ VF=b.dataset.vf; draw(); return true; }
+    var get=function(id){ return (VLIST||[]).filter(function(y){ return y.id===id; })[0]; };
+    if((b=t.closest('[data-vfav]'))){ var v=get(b.dataset.vfav); if(v){ v.fav=!v.fav; vtx('readwrite',function(st){ st.put(v); }); draw(); } return true; }
+    if((b=t.closest('[data-vpost]'))){ var w=get(b.dataset.vpost); if(w){ w.posted=!w.posted; w.pd=w.posted?Date.now():0; vtx('readwrite',function(st){ st.put(w); }); draw(); toast(w.posted?T('Bravo, une de plus en ligne !','Nice, one more live!'):T('Remise dans « À poster »','Back in “To post”')); } return true; }
+    if((b=t.closest('[data-vdel]'))){ if(!confirm(T('Supprimer cette vidéo de « Mes vidéos » ? (le fichier déjà téléchargé reste sur ton ordinateur)','Delete this video from “My videos”? (the downloaded file stays on your computer)'))) return true; var id2=b.dataset.vdel;
+      vtx('readwrite',function(st){ st.delete(id2); }).then(function(){ if(VURL[id2]){ URL.revokeObjectURL(VURL[id2]); delete VURL[id2]; } VLIST=(VLIST||[]).filter(function(y){ return y.id!==id2; }); draw(); }); return true; }
+    return false; }
+
   /* ---------- Parrainage : 2 amis abonnés avec ton lien = 1 mois offert ---------- */
   function refBase(){ return location.origin+location.pathname; }
   function myRef(){ return store('csMonParrain'); }
@@ -3485,7 +3518,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       '<div class="cs-box"><p class="cs-eyebrow">'+T('Pas encore de code','No code yet')+'</p><p class="mut" style="margin:0 0 14px">'+T('15 € par mois, sans engagement : montage, sous-titres, accroche, musique, couverture, transcription et prompteur. Tu résilies quand tu veux.','€15 a month, no commitment: editing, subtitles, hook, music, cover, transcript and teleprompter. Cancel anytime.')+'</p><a class="cs-btn" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer le studio','Unlock the studio')+(price()?' · '+esc(price()):'')+'</a></div></div>'; }
 
   function draw(){
-    var body={home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,compte:compte,parrainage:parrainP}[page]||home;
+    var body={home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,videos:videosP,compte:compte,parrainage:parrainP}[page]||home;
     root.innerHTML='<div class="cs-app">'+rail()+'<main class="cs-main'+(page==='home'?' is-home':'')+'">'+body()+'</main></div>';
     var f=$('#csFrame'); if(f){ f.appendChild(cv); var ov=document.createElement('div'); ov.id='csOv'; f.appendChild(ov); refreshOv(); updCtl(); }
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
@@ -3524,6 +3557,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   /* ---------- événements ---------- */
   root.addEventListener('click',function(e){ var t=e.target;
     if(t.closest('[data-burger]')){ $('#csRail').classList.toggle('open'); return; }
+    if(vClick(t)) return;
     if(t.closest('[data-ref-make]')){ refMake(); return; }
     if(t.closest('[data-ref-copy]')){ refCopy(); return; }
     if(t.closest('[data-ref-share]')){ var c=myRef(); if(c&&navigator.share) navigator.share({title:'Capt Studio',url:refLink(c)}).catch(function(){}); return; }
@@ -3750,6 +3784,36 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   .hk2 *,.hk2{animation:none!important}
   .hk2 .ph1{opacity:1}
 }
+</style>
+<style>
+/* ===== Mes vidéos ===== */
+.cs-shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.cs-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cs-sub button{border:0;background:none;font:500 14px/1 var(--disp);color:var(--dim);padding:10px 14px;border-radius:999px;cursor:pointer}
+.cs-sub button:hover{color:var(--ink);background:rgba(26,20,16,.05)}
+.cs-sub button[aria-selected=true]{background:var(--ink);color:#fff}
+.cs-heart{border:1px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;font-size:17px;line-height:1;color:var(--acc);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s}
+.cs-heart:hover{transform:scale(1.08)}
+.cs-heart[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cs-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.cs-vid{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);min-width:0;animation:hkIn .5s both}
+.cs-vfr{position:relative;border-radius:12px;overflow:hidden;background:#120F0C}
+.cs-vfr video{width:100%;height:100%;object-fit:cover;display:block}
+.cs-vfr .cs-heart.on-v{position:absolute;top:8px;right:8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cs-vbadge{position:absolute;top:8px;left:8px;background:#2F7D57;color:#fff;border-radius:999px;padding:5px 10px;font:700 11px/1 var(--disp)}
+.cs-vid b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-vid small{font:500 11px/1.4 var(--mono);color:var(--dim)}
+.cs-vid .cs-acts{margin-top:4px;display:flex;align-items:center;gap:10px}
+.cs-post{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px 6px 6px;font:600 13px/1 var(--disp);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.cs-post i{width:20px;height:20px;border-radius:50%;border:2px solid #D9CEC3;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;transition:all .2s}
+.cs-post:hover i{border-color:#2F7D57}
+.cs-post[aria-pressed=true]{background:#E7F3EC;border-color:#BFDCCB;color:#1F5E40}
+.cs-post[aria-pressed=true] i{background:#2F7D57;border-color:#2F7D57;animation:hkPop2 .35s}
+@keyframes hkPop2{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.cs-vid.is-posted .cs-vfr video{opacity:.85}
+.cs-draft{display:flex;align-items:center;gap:16px;background:#fff;border:1px dashed var(--acc);border-radius:18px;padding:14px 16px;margin:0 0 22px;max-width:720px}
+.cs-dtag{background:#F6E4DC;color:var(--acc);border-radius:999px;padding:6px 12px;font:700 12px/1 var(--disp)}
+.cs-dtx{flex:1;min-width:0;display:grid;gap:2px}.cs-dtx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs-dtx small{color:var(--dim);font-size:13px}
 </style>
 <script>
 /* Parrainage : garde le code du lien ?parrain=... et l'envoie a Stripe (client_reference_id) au moment du paiement */
