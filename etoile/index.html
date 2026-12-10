@@ -1143,6 +1143,7 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
 .ed-amb b{font-size:20px;font-weight:400;line-height:1.1}.ed-amb span{font-size:12px;color:var(--mut)}
 .ed-amb.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--tint)}
 @media (max-width:1100px){.ed{grid-template-columns:1fr}.ed-side{position:static;order:-1}.ed-ph2{max-width:420px}}
+.cs-sample{margin:14px 0 0;text-align:center;font-size:14px;color:var(--mut)}.cs-sample .cs-link{font-size:14px}
 .cs-sty .bd span{font:500 11px/1.4 var(--mono);color:var(--mut)}
 .cs-modal{position:fixed;inset:0;z-index:200;background:rgba(23,18,14,.45);display:grid;place-items:center;padding:20px;backdrop-filter:blur(6px)}
 .cs-modal .box{background:#fff;border-radius:24px;padding:32px;max-width:460px;width:100%;box-shadow:0 30px 80px -20px rgba(23,18,14,.45)}
@@ -2761,7 +2762,10 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
     '<div class="cs-railfoot">'+(unlocked()?'<div class="cs-stat on"><i></i>'+T('Studio débloqué','Studio unlocked')+'</div>':'<div class="cs-stat"><i></i>'+T('Version d\'essai','Trial version')+'</div><a class="cs-btn sm" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a>')+'<a class="cs-back" href="#">← '+T('Retour au site','Back to the site')+'</a></div></aside>'; }
   function topbar(){ return '<div class="cs-bar"><div style="display:flex;align-items:center;gap:12px"><button type="button" class="cs-burger" data-burger aria-label="Menu">☰</button><span class="cs-crumb">Studio / <b>'+esc(CRUMB())+'</b></span></div>'+(unlocked()?'':'<div class="cs-trial"><span class="cs-pill">'+T('ESSAI · aperçu gratuit','TRIAL · free preview')+'</span></div>')+'</div>'; }
   function typeCards(){ var TY=TYPES(); return Object.keys(TY).map(function(k){ var t=TY[k], y=TYPE_POS[t.pos]; return '<button type="button" class="cs-type" data-type="'+k+'" aria-pressed="'+(P.type===k)+'"><span class="ph">'+(t.hook?'<s></s>':'')+'<i style="top:'+y+'%'+(t.kw==='etiquette_couleur'?';height:9%':'')+'"></i></span><span class="tx"><b>'+esc(t.n)+'</b><small>'+esc(t.d)+'</small></span></button>'; }).join(''); }
-  function drop(id,big){ return '<label class="cs-drop'+(big?'':' sm')+'" id="'+id+'"><input type="file" accept="video/*" hidden><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8.5 12 4l5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h3>'+T('Glisse ta vidéo ici','Drop your video here')+'</h3><p>'+T('ou clique pour la choisir · MP4, MOV, WEBM','or click to pick it · MP4, MOV, WEBM')+'</p><span class="safe">'+T('Ta vidéo reste sur ton appareil','Your video stays on your device')+'</span></label>'; }
+  function drop(id,big){ return '<label class="cs-drop'+(big?'':' sm')+'" id="'+id+'"><input type="file" accept="video/*" hidden><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 8.5 12 4l5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h3>'+T('Glisse ta vidéo ici','Drop your video here')+'</h3><p>'+T('ou clique pour la choisir · MP4, MOV, WEBM','or click to pick it · MP4, MOV, WEBM')+'</p><span class="safe">'+T('Ta vidéo reste sur ton appareil','Your video stays on your device')+'</span></label>'+sampleLink(); }
+  function sampleLink(){ return '<p class="cs-sample">'+T('Pas de vidéo sous la main ?','No video at hand?')+' <button type="button" class="cs-link" data-sample>'+T('Essayer avec une vidéo d\'exemple','Try with a sample video')+'</button></p>'; }
+  function loadSample(){ if(P.loadingSample) return; P.loadingSample=true; toast(T('Chargement de la vidéo d\'exemple…','Loading the sample video…'));
+    fetch('demo-avant.mp4').then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ P.loadingSample=false; loadFile(new File([b],T('Exemple Captl\'instant','Captl\'instant sample')+'.mp4',{type:'video/mp4'})); }).catch(function(){ P.loadingSample=false; toast(T('Impossible de charger l\'exemple. Réessaie dans un instant.','Could not load the sample. Try again in a moment.')); }); }
   function home(){ var pr=store('csPrenom')||'';
     var date=new Date().toLocaleDateString(EN()?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'}); date=date.charAt(0).toUpperCase()+date.slice(1);
     var hasI=typeof ideas==='function', todo=hasI?ideas().filter(function(x){ return !x.done; }):[], hasV=typeof loadVids==='function';
@@ -2775,7 +2779,7 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
       [T('Choisis ton style','Pick your style'),T('Tes couleurs, ta police et ton logo, appliqués à chaque vidéo.','Your colours, font and logo, applied to every video.'),d1,
         '<button type="button" class="hk-dark" data-p="cfg">'+T('Créer mon style','Create my style')+' <span>→</span></button><button type="button" class="hk-light" data-hstyle>'+T('Garder Captl\'instant','Keep Captl\'instant')+'</button>'],
       [T('Importe ta vidéo','Import your video'),T('Filmée au téléphone. Elle reste sur ton appareil.','Filmed on your phone. It stays on your device.'),d2,
-        '<label class="hk-dark cs-drop hk-drop"><input type="file" accept="video/*" hidden>'+T('Choisir ma vidéo','Choose my video')+' <span>→</span></label><button type="button" class="hk-light" data-p="prompteur">'+T('Le prompteur','Teleprompter')+'</button>'],
+        '<label class="hk-dark cs-drop hk-drop"><input type="file" accept="video/*" hidden>'+T('Choisir ma vidéo','Choose my video')+' <span>→</span></label><button type="button" class="hk-light" data-sample>'+T('Essayer avec un exemple','Try a sample')+'</button>'],
       [T('Exporte ton Reel','Export your Reel'),T('Blancs coupés, sous-titres posés : tu vérifies et tu télécharges.','Silences cut, subtitles placed: you check and download.'),d3,
         '<button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button>']];
     var list='<ol class="hk-list">'+S.map(function(x,k){ return '<li class="hk-li'+(x[2]?' ok':'')+(k===cur?' on':'')+'" style="--d:'+(k*90+250)+'ms"><i>'+(x[2]?'✓':(k+1))+'</i><div><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(k===cur?'<div class="hk-acts">'+x[3]+'</div>':'')+'</div></li>'; }).join('')+'</ol>';
@@ -3002,6 +3006,7 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
     if(t.closest('[data-burger]')){ $('#csRail').classList.toggle('open'); return; }
     if(vClick(t)) return;
     if(edClick(t)) return;
+    if(t.closest('[data-sample]')){ loadSample(); return; }
     if(t.closest('[data-ref-make]')){ refMake(); return; }
     if(t.closest('[data-ref-copy]')){ refCopy(); return; }
     if(t.closest('[data-ref-share]')){ var c=myRef(); if(c&&navigator.share) navigator.share({title:'Capt Studio',url:refLink(c)}).catch(function(){}); return; }
