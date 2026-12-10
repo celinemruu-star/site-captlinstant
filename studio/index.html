@@ -3219,7 +3219,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     carrousel:'<rect x="7" y="5" width="10" height="14" rx="2"/><path d="M4 8v8M20 8v8"/>',
     descriptions:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
     styles:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
-    compte:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+    compte:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',parrainage:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v13M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zM12 8c1.5-3 5-4 5.5-2S15 8 12 8z"/>'};
   function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||IC.montage)+'</svg>';}
 
   /* ---------- types de contenu : réglages prêts à l'emploi ---------- */
@@ -3565,8 +3565,8 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
 
   /* ---------- pages ---------- */
   var page='home';
-  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['strategie',T('Ma stratégie','My strategy')],['idees',T('Mes idées','My ideas')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['videos',T('Mes vidéos','My videos')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')]]; };
-  var CRUMB=function(){ return {strategie:T('Ma stratégie','My strategy'),home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),idees:T('Mes idées','My ideas'),videos:T('Mes vidéos','My videos'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account')}[page]; };
+  var NAV=function(){ return [['home',T('Accueil','Home')],['sec',T('Créer','Create')],['strategie',T('Ma stratégie','My strategy')],['idees',T('Mes idées','My ideas')],['montage',T('Montage','Editor')],['prompteur',T('Prompteur','Teleprompter')],['transcription',T('Transcription','Transcript')],['couverture',T('Couverture','Cover')],['carrousel',T('Carrousel','Carousel'),1],['descriptions',T('Légendes','Captions'),1],['sec',T('Ranger','Organise')],['videos',T('Mes vidéos','My videos')],['styles',T('Mes styles','My styles')],['compte',T('Mon compte','My account')],['parrainage',T('Parrainage','Referral')]]; };
+  var CRUMB=function(){ return {strategie:T('Ma stratégie','My strategy'),home:T('Accueil','Home'),montage:T('Montage','Editor'),prompteur:T('Prompteur','Teleprompter'),transcription:T('Transcription','Transcript'),couverture:T('Couverture','Cover'),carrousel:T('Carrousel','Carousel'),descriptions:T('Légendes','Captions'),idees:T('Mes idées','My ideas'),videos:T('Mes vidéos','My videos'),styles:T('Mes styles','My styles'),compte:T('Mon compte','My account'),parrainage:T('Parrainage','Referral')}[page]; };
   function rail(){ return '<aside class="cs-rail" id="csRail"><a class="cs-logo" href="#studio" data-p="home"><span class="mk">c</span><span><b>Capt <em>Studio</em></b></span></a>'+NAV().map(function(x){ if(x[0]==='sec') return '<div class="cs-sec">'+x[1]+'</div>'; return '<button type="button" class="cs-nav" data-p="'+x[0]+'"'+(page===x[0]?' aria-current="page"':'')+'>'+ico(x[0])+'<span>'+x[1]+'</span>'+(x[2]?'<span class="soon">'+T('bientôt','soon')+'</span>':'')+'</button>'; }).join('')+
     '<div class="cs-railfoot">'+(unlocked()?'<div class="cs-stat on"><i></i>'+T('Studio débloqué','Studio unlocked')+'</div>':'<div class="cs-stat"><i></i>'+T('Version d\'essai','Trial version')+'</div><a class="cs-btn sm" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer','Unlock')+(price()?' · '+esc(price()):'')+'</a>')+'<a class="cs-back" href="#">← '+T('Retour au site','Back to the site')+'</a></div></aside>'; }
   function topbar(){ return '<div class="cs-bar"><div style="display:flex;align-items:center;gap:12px"><button type="button" class="cs-burger" data-burger aria-label="Menu">☰</button><span class="cs-crumb">Studio / <b>'+esc(CRUMB())+'</b></span></div>'+(unlocked()?'':'<div class="cs-trial"><span class="cs-pill">'+T('ESSAI · aperçu gratuit','TRIAL · free preview')+'</span></div>')+'</div>'; }
@@ -3662,6 +3662,32 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
     return topbar()+'<h1>'+T('Mon <em>compte.</em>','My <em>account.</em>')+'</h1><p class="lede">'+T('Tu es en version d\'essai : tout est gratuit à l\'écran, le téléchargement se débloque avec ton code.','You are on the trial: everything is free on screen, downloads unlock with your code.')+'</p>'+
       '<div class="cs-row3" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px"><div class="cs-box"><p class="cs-eyebrow">'+T('J\'ai un code','I have a code')+'</p><p class="mut" style="margin:0 0 14px">'+T('Il est dans l\'e-mail reçu après ton achat.','It is in your purchase email.')+'</p><div class="cs-acts"><input type="text" id="csCode" placeholder="CAPT-XXXXX" autocomplete="off" spellcheck="false" style="max-width:220px;font-family:var(--mono)" aria-label="'+T('Code d\'accès','Access code')+'"><button type="button" class="cs-btn" id="csCodeGo">'+T('Débloquer','Unlock')+'</button></div><p class="mut" id="csCodeMsg" role="status" style="min-height:1.4em;margin:10px 0 0"></p></div>'+
       '<div class="cs-box"><p class="cs-eyebrow">'+T('Pas encore de code','No code yet')+'</p><p class="mut" style="margin:0 0 14px">'+T('Un seul paiement : montage, sous-titres, accroche, musique, couverture, transcription et prompteur. Sans abonnement.','One payment: editing, subtitles, hook, music, cover, transcript and teleprompter. No subscription.')+'</p><a class="cs-btn" href="'+PAY+'" target="_blank" rel="noopener">'+T('Débloquer le studio','Unlock the studio')+(price()?' · '+esc(price()):'')+'</a></div></div>'; }
+
+  /* ---------- Parrainage : 2 amis abonnés avec ton lien = 1 mois offert ---------- */
+  function refBase(){ return location.origin+location.pathname; }
+  function myRef(){ return store('csMonParrain'); }
+  function refLink(c){ return refBase()+'?parrain='+encodeURIComponent(c); }
+  function parrainP(){ var c=myRef();
+    var steps='<div class="cs-row3" style="margin-top:24px">'+
+      [[ '1', T('Crée ton lien','Create your link'), T('Ton lien personnel, en un clic.','Your personal link, in one click.')],
+       [ '2', T('Partage-le','Share it'), T('À tes amis créateurs, en story, en message privé.','With creator friends, in a story, by DM.')],
+       [ '3', T('1 mois offert','1 month free'), T('Dès que 2 personnes s\'abonnent avec ton lien.','As soon as 2 people subscribe with your link.')]]
+      .map(function(x){ return '<div class="cs-box"><p class="cs-eyebrow">'+T('Étape','Step')+' '+x[0]+'</p><p style="margin:0 0 6px;font-size:17px"><b>'+x[1]+'</b></p><p class="mut" style="margin:0">'+x[2]+'</p></div>'; }).join('')+'</div>';
+    var box = c ?
+      '<div class="cs-box" style="margin-top:18px;max-width:720px"><p class="cs-eyebrow">'+T('Ton lien de parrainage','Your referral link')+'</p>'+
+        '<div class="cs-acts" style="flex-wrap:wrap"><input type="text" id="csRefLink" readonly value="'+esc(refLink(c))+'" style="flex:1;min-width:240px;font-family:var(--mono)" aria-label="'+T('Ton lien de parrainage','Your referral link')+'"><button type="button" class="cs-btn" data-ref-copy>'+T('Copier le lien','Copy link')+'</button></div>'+
+        '<div class="cs-acts" style="margin-top:12px;flex-wrap:wrap"><a class="cs-btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(T('Je monte mes Reels avec Capt Studio, essaie-le gratuitement : ','I edit my Reels with Capt Studio, try it for free: ')+refLink(c))+'">'+T('Envoyer sur WhatsApp','Send on WhatsApp')+'</a>'+(navigator.share?'<button type="button" class="cs-btn ghost" data-ref-share>'+T('Partager…','Share…')+'</button>':'')+'</div>'+
+        '<p class="mut" style="margin:14px 0 0">'+T('Ton code : ','Your code: ')+'<b style="font-family:var(--mono)">'+esc(c)+'</b>. '+T('Chaque abonnement fait avec ton lien est enregistré à ton code. Dès que 2 personnes se sont abonnées, ton mois offert t\'est envoyé par e-mail.','Every subscription made with your link is recorded under your code. As soon as 2 people have subscribed, your free month is sent to you by email.')+'</p></div>'
+      :
+      '<div class="cs-box" style="margin-top:18px;max-width:720px"><p class="cs-eyebrow">'+T('Crée ton lien','Create your link')+'</p><p class="mut" style="margin:0 0 14px">'+T('Ton prénom ou ton pseudo Instagram, pour qu\'on sache que ces abonnements viennent de toi.','Your first name or Instagram handle, so we know these subscriptions come from you.')+'</p>'+
+        '<div class="cs-acts"><input type="text" id="csRefName" placeholder="'+T('ex. celine.mru','e.g. celine.mru')+'" autocomplete="off" spellcheck="false" style="max-width:260px" aria-label="'+T('Prénom ou pseudo','First name or handle')+'"><button type="button" class="cs-btn" data-ref-make>'+T('Créer mon lien','Create my link')+'</button></div><p class="mut" id="csRefMsg" role="status" style="min-height:1.4em;margin:10px 0 0"></p></div>';
+    return topbar()+'<h1>'+T('Parraine, <em>gagne un mois.</em>','Refer friends, <em>earn a month.</em>')+'</h1><p class="lede">'+T('Invite tes amis sur Capt Studio : quand 2 personnes s\'abonnent avec ton lien, ton prochain mois est offert.','Invite your friends to Capt Studio: when 2 people subscribe with your link, your next month is free.')+'</p>'+steps+box; }
+  function refMake(){ var i=$('#csRefName'), v=(i&&i.value||'').trim();
+    var slug=v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^@/,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20);
+    if(!slug){ var m=$('#csRefMsg'); if(m) m.textContent=T('Écris ton prénom ou ton pseudo.','Type your first name or handle.'); return; }
+    var r=''; var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for(var k=0;k<4;k++) r+=A[Math.floor(Math.random()*A.length)];
+    store('csMonParrain', slug+'-'+r); draw(); toast(T('Ton lien est prêt.','Your link is ready.')); }
+  function refCopy(){ var i=$('#csRefLink'); if(!i) return; i.select(); try{ navigator.clipboard.writeText(i.value).then(function(){ toast(T('Lien copié.','Link copied.')); },function(){ document.execCommand('copy'); toast(T('Lien copié.','Link copied.')); }); }catch(_){ try{ document.execCommand('copy'); toast(T('Lien copié.','Link copied.')); }catch(__){} } }
 
   /* ---------- Mes idées : idées de vidéos rangées par thème + générateur d'idées ---------- */
   var ITH=['Conseils','Coulisses','Tendances','Inspiration','Perso'], IF='all', IGEN=[], ISUJ='', IOPEN=false;
@@ -3889,7 +3915,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       toast(TYPES()[x.ty].n+' · '+T('réglages prêts pour cette idée','settings ready for this idea')); return true; }
     return false; }
   function draw(){
-    var body={strategie:strategieP,home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,idees:ideesP,videos:videosP,compte:compte}[page]||home;
+    var body={strategie:strategieP,home:home,montage:montage,prompteur:prompteur,transcription:transcriptionP,couverture:couverture,carrousel:function(){return soon('carrousel');},descriptions:function(){return soon('descriptions');},styles:stylesP,idees:ideesP,videos:videosP,compte:compte,parrainage:parrainP}[page]||home;
     root.innerHTML='<div class="cs-app">'+rail()+'<main class="cs-main">'+body()+'</main></div>';
     var f=$('#csFrame'); if(f){ f.appendChild(cv); var ov=document.createElement('div'); ov.id='csOv'; f.appendChild(ov); refreshOv(); updCtl(); }
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
@@ -3929,6 +3955,9 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   root.addEventListener('click',function(e){ var t=e.target;
     if(t.closest('[data-burger]')){ $('#csRail').classList.toggle('open'); return; }
     if(stratClick(t)) return;
+    if(t.closest('[data-ref-make]')){ refMake(); return; }
+    if(t.closest('[data-ref-copy]')){ refCopy(); return; }
+    if(t.closest('[data-ref-share]')){ var c=myRef(); if(c&&navigator.share) navigator.share({title:'Capt Studio',url:refLink(c)}).catch(function(){}); return; }
     if(ivClick(t)) return;
     var p=t.closest('[data-p]'); if(p){ e.preventDefault(); go(p.dataset.p); return; }
     if(t.closest('[data-skiptype]')){ P.typed=true; draw(); return; }
@@ -3987,7 +4016,7 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
       case 'csMon': P.musOn=t.checked; musSync(P.playing); break;
       case 'csEo': P.end.on=t.checked; if(!P.end.on&&P.phase==='end') seekOut(contentDur()-.1); updTime(); break;
       case 'csPcam': PT.cam=t.checked; break; case 'csPmi': PT.mirror=t.checked; break; } });
-  root.addEventListener('keydown',function(e){ if(e.target.id==='csCode'&&e.key==='Enter'){ e.preventDefault(); checkCode(); } if(e.key==='Enter'&&e.target.id==='csPrn'){ e.preventDefault(); var hb=root.querySelector('[data-hsave]'); if(hb) hb.click(); } if(e.key==='Enter'&&e.target.id==='csNm'){ e.preventDefault(); e.target.blur(); } });
+  root.addEventListener('keydown',function(e){ if(e.target.id==='csCode'&&e.key==='Enter'){ e.preventDefault(); checkCode(); } if(e.key==='Enter'&&e.target.id==='csPrn'){ e.preventDefault(); var hb=root.querySelector('[data-hsave]'); if(hb) hb.click(); } if(e.key==='Enter'&&e.target.id==='csNm'){ e.preventDefault(); e.target.blur(); } if(e.key==='Enter'&&e.target.id==='csRefName'){ e.preventDefault(); refMake(); } });
   document.addEventListener('keydown',function(e){ if(root.hidden||page!=='montage'||!P.file) return; var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT')) return; if(e.key===' '){ e.preventDefault(); P.playing?pause():play(); } });
   window.addEventListener('resize',function(){ try{ drawTL(); }catch(_){} });
   async function checkCode(){ var inp=$('#csCode'), msg=$('#csCodeMsg'); var v=(inp.value||'').toUpperCase().replace(/[^A-Z0-9-]/g,''); var m=v.match(/^CAPT-?([A-Z0-9]{5})$/); if(m) v='CAPT-'+m[1];
@@ -4082,6 +4111,19 @@ const SFX={"doux": {"clic": "data:audio/wav;base64,UklGRmQYAABXQVZFZm10IBAAAAABA
   var started=false;
   function start(){ if(started) return; started=true; raf=requestAnimationFrame(tick); run(); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(); }); },{threshold:.3}).observe(tr); } else start();
+})();
+</script>
+<script>
+/* Parrainage : garde le code du lien ?parrain=... et l'envoie a Stripe (client_reference_id) au moment du paiement */
+(function(){
+  function get(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(_){ return null; } }
+  try{ var q=new URLSearchParams(location.search).get('parrain');
+    if(q){ q=q.toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40); if(q && q!==get('csMonParrain')) localStorage.setItem('csParrainDe', JSON.stringify(q)); } }catch(_){}
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href^="https://buy.stripe.com/"]'); if(!a) return;
+    var r=get('csParrainDe'); if(!r || r===get('csMonParrain')) return;
+    try{ var u=new URL(a.href); u.searchParams.set('client_reference_id', r); a.href=u.toString(); }catch(_){}
+  }, true);
 })();
 </script>
 </body>
