@@ -143,10 +143,31 @@ export async function onRequest(ctx) {
       return J({
         email: cus.email, name: cus.name || (cus.address && cus.name) || '', country: cus.address && cus.address.country || '',
         active: isOn(sub), premium: isPrem(sub), status: sub ? sub.status : 'none', cancelAtEnd: !!(sub && sub.cancel_at_period_end),
-        periodEnd: periodEnd || null, cancelAt: sub && (sub.cancel_at || null),
+        periodEnd: periodEnd || null, cancelAt: sub && (sub.cancel_at || null), startDate: sub && (sub.start_date || sub.created) || null,
         plan: item ? { name: isPremPrice(sub) ? 'Capt Studio Premium' : 'Capt Studio', premium: isPremPrice(sub), amount: item.price && item.price.unit_amount, currency: item.price && item.price.currency, interval: item.price && item.price.recurring && item.price.recurring.interval } : null,
         card, invoices
       });
+    }
+
+    // 6. Rétractation (15 jours) : Céline reçoit la demande par e-mail et rembourse depuis Stripe
+    if (path === '/withdraw' && req.method === 'POST') {
+      const acc = await findAccount(env, s.email);
+      const sub = acc && acc.sub;
+      if (!sub || !isOn(sub)) return J({ error: 'Aucun abonnement en cours.' }, 400);
+      const start = sub.start_date || sub.created;
+      if (Date.now() / 1000 - start > 15 * 86400) return J({ error: 'Le délai de 15 jours est dépassé. Tu peux toujours résilier.' }, 400);
+      if (!env.RESEND_KEY) return J({ error: 'Envoi d\'e-mail pas encore configuré.' }, 503);
+      const d = new Date(start * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const html = '<div style="font-family:Arial,sans-serif;color:#1E1915"><h2>Demande de rétractation Capt Studio</h2>' +
+        '<p><b>Cliente :</b> ' + (acc.cus.name ? acc.cus.name + ' — ' : '') + s.email + '</p><p><b>Abonnée depuis le :</b> ' + d + '</p>' +
+        '<p><b>Abonnement Stripe :</b> ' + sub.id + '<br><b>Fiche client :</b> https://dashboard.stripe.com/customers/' + acc.cus.id + '</p>' +
+        '<p>À faire : rembourser le paiement depuis Stripe (sous 14 jours au plus tard). La cliente résilie son abonnement de son côté.</p></div>';
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: env.MAIL_FROM || 'Capt Studio <studio@captlinstant.fr>', to: [env.ADMIN_EMAIL || 'celine.captlinstant@gmail.com'], reply_to: s.email, subject: 'Rétractation Capt Studio : ' + s.email, html })
+      });
+      if (!r.ok) return J({ error: 'La demande n\'a pas pu partir. Réessaie dans un instant.' }, 502);
+      return J({ ok: true });
     }
 
     // 5. Lien direct vers la page sécurisée Stripe (carte, infos, résiliation)
