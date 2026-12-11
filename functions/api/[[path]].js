@@ -54,13 +54,17 @@ async function findAccount(env, email) {
     const subs = await stripe(env, 'subscriptions', { customer: c.id, status: 'all', limit: 10 });
     for (const s of subs.data) {
       const rank = { active: 5, trialing: 5, past_due: 4, unpaid: 3, incomplete: 2, canceled: 1 }[s.status] || 0;
-      if (!best || rank > best.rank || (rank === best.rank && s.created > best.sub.created)) best = { rank, sub: s, cus: c };
+      const pr = isPremPrice(s) ? 1 : 0, bp = best && best.sub && isPremPrice(best.sub) ? 1 : 0;
+      if (!best || !best.sub || rank > best.rank || (rank === best.rank && (pr > bp || (pr === bp && s.created > best.sub.created)))) best = { rank, sub: s, cus: c };
     }
     if (!best) best = { rank: 0, sub: null, cus: c };
   }
   return best;
 }
 const isOn = (s) => !!s && ['active', 'trialing', 'past_due'].includes(s.status);
+// Formule Premium (19 €/mois) : reconnue au prix de l'abonnement.
+const isPremPrice = (s) => !!s && !!s.items && (s.items.data || []).some((it) => it.price && it.price.unit_amount >= 1900);
+const isPrem = (s) => isOn(s) && isPremPrice(s);
 
 async function sessionFrom(req, env) {
   const h = req.headers.get('authorization') || '';
@@ -138,9 +142,9 @@ export async function onRequest(ctx) {
       const periodEnd = sub && (sub.current_period_end || (item && item.current_period_end));
       return J({
         email: cus.email, name: cus.name || (cus.address && cus.name) || '', country: cus.address && cus.address.country || '',
-        active: isOn(sub), status: sub ? sub.status : 'none', cancelAtEnd: !!(sub && sub.cancel_at_period_end),
+        active: isOn(sub), premium: isPrem(sub), status: sub ? sub.status : 'none', cancelAtEnd: !!(sub && sub.cancel_at_period_end),
         periodEnd: periodEnd || null, cancelAt: sub && (sub.cancel_at || null),
-        plan: item ? { name: (item.price && item.price.nickname) || 'Capt Studio', amount: item.price && item.price.unit_amount, currency: item.price && item.price.currency, interval: item.price && item.price.recurring && item.price.recurring.interval } : null,
+        plan: item ? { name: isPremPrice(sub) ? 'Capt Studio Premium' : 'Capt Studio', premium: isPremPrice(sub), amount: item.price && item.price.unit_amount, currency: item.price && item.price.currency, interval: item.price && item.price.recurring && item.price.recurring.interval } : null,
         card, invoices
       });
     }
