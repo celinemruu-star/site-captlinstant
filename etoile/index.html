@@ -2963,6 +2963,29 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
   function sampleLink(){ return '<p class="cs-sample">'+T('Pas de vidéo sous la main ?','No video at hand?')+' <button type="button" class="cs-link" data-sample>'+T('Essayer avec une vidéo d\'exemple','Try with a sample video')+'</button></p>'; }
   function loadSample(){ if(P.loadingSample) return; P.loadingSample=true; toast(T('Chargement de la vidéo d\'exemple…','Loading the sample video…'));
     fetch('demo-avant.mp4').then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ P.loadingSample=false; loadFile(new File([b],T('Exemple Captl\'instant','Captl\'instant sample')+'.mp4',{type:'video/mp4'})); }).catch(function(){ P.loadingSample=false; toast(T('Impossible de charger l\'exemple. Réessaie dans un instant.','Could not load the sample. Try again in a moment.')); }); }
+  function homeDays(){ var td=new Date().toISOString().slice(0,10), L=store('csDays')||[]; if(L[L.length-1]!==td){ L.push(td); L=L.slice(-60); store('csDays',L); }
+    var n=0, d=new Date(); for(;;){ var k=d.toISOString().slice(0,10); if(L.indexOf(k)<0) break; n++; d.setDate(d.getDate()-1); } return n; }
+  function homePath(pr,nv){ var st=homeDays(), nk=P.caps?P.caps.length:0;
+    var C=[T('Plus qu\'un export et ta vidéo est prête à poster 🎬','One export away from a video ready to post 🎬'),
+      nk?T('Tes '+nk+' sous-titres sont posés : un dernier coup d\'œil et c\'est parti.','Your '+nk+' captions are in: one last look and go.'):T('Tes sous-titres t\'attendent : vérifie-les et c\'est parti.','Your captions are waiting: check them and go.'),
+      pr?T('Allez '+pr+', on la termine ? ✨','Come on '+pr+', shall we finish it? ✨'):T('Allez, on la termine ? ✨','Come on, shall we finish it? ✨')];
+    if(st>=2) C.push(T('🔥 '+st+' jours de suite dans ton studio, tu tiens le rythme !','🔥 '+st+' days in a row in your studio, keep it up!'));
+    if(nv) C.push(T('Déjà '+nv+' vidéo'+(nv>1?'s':'')+' montée'+(nv>1?'s':'')+' ici. Continue comme ça !','Already '+nv+' video'+(nv>1?'s':'')+' edited here. Keep going!'));
+    C.push(T('Une vidéo par semaine, c\'est déjà énorme. Tu es sur la bonne voie.','One video a week is already huge. You\'re on the right track.'));
+    var off=Math.floor(Date.now()/864e5)%C.length; C=C.slice(off).concat(C.slice(0,off)).slice(0,4); var dur=C.length*4;
+    var steps=[[T('Importée','Imported'),'ok'],[T('Vérifie','Check'),'on'],[T('Exporte','Export'),'']];
+    return '<div class="hk-path" aria-label="'+T('Étape 2 sur 3 : vérifier','Step 2 of 3: check')+'"><div class="hk-line"><i></i></div>'+steps.map(function(s,k){ return '<div class="hk-st '+s[1]+'" style="--d:'+(k*.35+.2)+'s"><span>'+(s[1]==='ok'?'✓':k+1)+'</span><b>'+s[0]+'</b>'+(s[1]==='on'?'<small>'+T('tu es ici','you are here')+'</small>':'')+'</div>'; }).join('')+'</div>'+
+      '<div class="hk-cheer" style="--n:'+C.length+';--dur:'+dur+'s">'+C.map(function(c,k){ return '<p style="--k:'+k+'">'+esc(c)+'</p>'; }).join('')+'</div>'; }
+  var HL=null;
+  function homeLoop(){ var th=$('#csResTh'); if(page!=='home'||!th||!P.file||!P.vc){ if(HL){ cancelAnimationFrame(HL.r); try{ P.vc.pause(); }catch(_){} HL=null; } return; }
+    var d=FMT[P.fmt]||FMT['9:16'], W=360, H=Math.round(360*d[1]/d[0]); if(th.width!==W||th.height!==H){ th.width=W; th.height=H; }
+    var v=P.vc, K=(P.keep||[]).filter(function(k){ return k[1]-k[0]>.2; }); if(!K.length&&P.dur) K=[[0,P.dur]];
+    if(!HL){ HL={r:0}; v.muted=true; try{ v.currentTime=K.length?K[0][0]:0; }catch(_){} var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+    var tt=v.currentTime, inK=K.filter(function(k){ return tt>=k[0]-.05&&tt<k[1]; })[0];
+    if(!inK&&K.length){ var nx=K.filter(function(k){ return k[0]>tt; })[0]||K[0]; try{ v.currentTime=nx[0]; }catch(_){} }
+    if(v.paused&&!v.seeking){ var p2=v.play(); if(p2&&p2.catch) p2.catch(function(){}); }
+    var g=th.getContext('2d'); try{ drawVideo(g,W,H,v); drawLogo&&drawLogo(g,W); drawCaption(g,W,H,v.currentTime); }catch(_){}
+    HL.r=requestAnimationFrame(homeLoop); }
   function home(){ var pr=store('csPrenom')||'';
     var date=new Date().toLocaleDateString(EN()?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'}); date=date.charAt(0).toUpperCase()+date.slice(1);
     var hasI=typeof ideas==='function', todo=hasI?ideas().filter(function(x){ return !x.done; }):[], hasV=typeof loadVids==='function';
@@ -2987,9 +3010,9 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
       '</div></div><div class="hk-dots"><span>1</span><span>2</span><span>3</span></div></div>';
     var main;
     if(cur>=0) main='<section class="hk-how"><div class="hk-hhead"><div><h2>'+T('Ta première vidéo <em>en 3 étapes</em>','Your first video <em>in 3 steps</em>')+'</h2><p>'+T('Environ 5 minutes, rien à installer.','About 5 minutes, nothing to install.')+'</p></div><div class="hk-ring" style="--p:'+(nd/3*100)+'"><span>'+nd+'/3</span></div></div><div class="hk-body">'+list+demo+'</div></section>';
-    else main='<section class="hk-how hk-done"><div class="hk-hhead"><div><h2>'+(P.file?T('Ton montage <em>en cours</em>','Your edit <em>in progress</em>'):T('Prête pour <em>la prochaine ?</em>','Ready for <em>the next one?</em>'))+'</h2><p>'+T('Tu connais la route : importe, vérifie, exporte.','You know the way: import, check, export.')+'</p></div><div class="hk-ring" style="--p:100"><span>3/3</span></div></div><div class="hk-body">'+
-      '<div class="hk-resume">'+(P.file?'<label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label>':'')+'<div class="hk-acts">'+(P.file?'<button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button>':'')+'<label class="'+(P.file?'hk-light':'hk-dark')+' hk-drop cs-drop"><input type="file" accept="video/*" hidden>+ '+T('Nouveau montage','New edit')+(P.file?'':' <span>→</span>')+'</label></div></div>'+
-      (P.file?'<div class="hk-demo"><div class="ch-th hk-bth" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="270" height="480"></canvas></div></div>':demo)+'</div></section>';
+    else main='<section class="hk-how hk-done"><div class="hk-hhead"><div><h2>'+(P.file?T('Ton montage <em>en cours</em>','Your edit <em>in progress</em>'):T('Prête pour <em>la prochaine ?</em>','Ready for <em>the next one?</em>'))+'</h2><p>'+T('Tu connais la route : importe, vérifie, exporte.','You know the way: import, check, export.')+'</p></div>'+(P.file?'<div class="hk-ring" style="--p:66"><span>2/3</span></div>':'<div class="hk-ring" style="--p:100"><span>3/3</span></div>')+'</div><div class="hk-body">'+
+      '<div class="hk-resume">'+(P.file?homePath(pr,nv):'')+(P.file?'<label class="ch-nm" title="'+T('Renommer mon projet','Rename my project')+'"><input type="text" id="csNm" value="'+esc(P.name)+'" maxlength="60" aria-label="'+T('Nom du projet','Project name')+'"><span>✎ '+T('Renommer','Rename')+'</span></label>':'')+'<div class="hk-acts">'+(P.file?'<button type="button" class="hk-dark" data-p="montage">'+T('Reprendre le montage','Resume editing')+' <span>→</span></button>':'')+'<label class="'+(P.file?'hk-light':'hk-dark')+' hk-drop cs-drop"><input type="file" accept="video/*" hidden>+ '+T('Nouveau montage','New edit')+(P.file?'':' <span>→</span>')+'</label></div></div>'+
+      (P.file?'<div class="hk-demo"><div class="ch-th hk-bth" style="aspect-ratio:'+P.fmt.replace(':','/')+'"><canvas id="csResTh" width="360" height="640"></canvas><span class="hk-live">● '+T('Aperçu','Preview')+'</span></div></div>':demo)+'</div></section>';
     var tile=function(k,c,t,d,n){ return '<button type="button" class="hk-tile '+c+'" data-p="'+k+'" style="--d:'+(n*80+350)+'ms"><span class="ic">'+ico(k)+'</span><b>'+t+'</b><small>'+d+'</small></button>'; };
     var tiles=tile('prompteur','t1',T('Prompteur','Teleprompter'),T('Ton texte défile pendant que tu filmes.','Your script scrolls while you film.'),0)+
       (hasI?tile('idees','t2',T('Mes idées','My ideas')+(todo.length?' · '+todo.length:''),T('Trouve et range tes idées de vidéos.','Find and sort your video ideas.'),1):tile('transcription','t2',T('Transcription','Transcript'),T('Le texte de ta vidéo, en .txt ou .srt.','Your video as text, .txt or .srt.'),1))+
@@ -3324,9 +3347,9 @@ delBox(false)+
     var tl=$('#csTL'); if(tl) tl.addEventListener('click',tlClick);
     if(page==='couverture'&&P.file) setCovTime();
     var nh=$('#csNewH'); if(nh) nh.addEventListener('change',function(){ if(nh.files[0]) loadFile(nh.files[0]); });
-    if(page==='home'&&P.file){ var th=$('#csResTh'); if(th){ th.width=cv.width/4; th.height=cv.height/4; try{ th.getContext('2d').drawImage(cv,0,0,th.width,th.height); }catch(_){} } }
+    if(page==='home'&&P.file){ var th=$('#csResTh'); if(th){ if(HL){ cancelAnimationFrame(HL.r); HL.r=requestAnimationFrame(homeLoop); } else homeLoop(); } }
     wireDrops(); ensureLogo(); fontsReady(); }
-  function go(p){ if(p==='cfg'){ edNew(); p='styleEd'; } if(page==='montage'&&p!=='montage') pause(); page=p; draw(); window.scrollTo({top:0}); }
+  function go(p){ if(p==='cfg'){ edNew(); p='styleEd'; } if(page==='montage'&&p!=='montage') pause(); if(page==='home'&&p!=='home'&&HL){ cancelAnimationFrame(HL.r); HL=null; try{ P.vc.pause(); }catch(_){} } page=p; draw(); window.scrollTo({top:0}); }
   function refreshOv(){ var o=$('#csOv'); if(!o) return;
     if(P.exporting){ o.className='ov'; o.innerHTML='<div><b>'+T('Export en cours','Exporting')+'</b>'+T('Garde cet onglet ouvert au premier plan.','Keep this tab open in front.')+'<div class="ce-prog"><i id="csExpBar"></i></div></div>'; }
     else if(P.st==='audio'){ o.className='ov'; o.innerHTML='<div><b>'+T('Un instant…','One moment…')+'</b>'+esc(stMsg())+'</div>'; }
@@ -3544,6 +3567,18 @@ delBox(false)+
 .hk2 .hk-dots span:nth-child(2){animation-delay:3s}.hk2 .hk-dots span:nth-child(3){animation-delay:6s}
 @keyframes hkDot{0%,30%{background:var(--acc);color:#fff}36%,100%{background:#EFE6DC;color:var(--dim)}}
 .hk2 .hk-resume{display:grid;gap:16px;justify-items:start}
+.hk-bth{position:relative}.hk2 .hk-done .hk-bth{height:clamp(260px,56vh,500px)}.hk-live{position:absolute;left:10px;top:10px;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:5px 8px;border-radius:99px}.hk-live{animation:hkBlink 2s ease-in-out infinite}@keyframes hkBlink{50%{opacity:.55}}
+.hk-path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:520px;margin:4px 0 2px}
+.hk-line{position:absolute;left:16.6%;right:16.6%;top:17px;height:3px;border-radius:3px;background:var(--line2)}.hk-line i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc);animation:hkFill 1.4s .3s cubic-bezier(.2,.8,.2,1) forwards}@keyframes hkFill{to{width:50%}}
+.hk-st{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;opacity:0;animation:hkUp .5s var(--d) forwards}@keyframes hkUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hk-st span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--line2);font-weight:800;font-size:14px;color:var(--mut)}
+.hk-st.ok span{background:var(--acc);border-color:var(--acc);color:#fff}.hk-st.on span{border-color:var(--acc);color:var(--acc);animation:hkPulse 1.8s ease-in-out infinite}
+@keyframes hkPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,128,95,.45)}50%{box-shadow:0 0 0 9px rgba(217,128,95,0)}}
+.hk-st b{font-size:14px}.hk-st.on b{color:var(--acc)}.hk-st small{font:500 10.5px/1 var(--mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.hk-cheer{position:relative;width:100%;max-width:520px;min-height:56px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,var(--tint),#fff 70%);border:1px solid var(--line)}
+.hk-cheer p{position:absolute;left:18px;right:18px;top:50%;margin:0;font:600 15.5px/1.35 var(--disp,inherit);opacity:0;transform:translateY(-50%);animation:hkCheer var(--dur) linear infinite;animation-delay:calc(var(--k) * 4s)}
+@keyframes hkCheer{0%{opacity:0;transform:translateY(-30%)}3%,22%{opacity:1;transform:translateY(-50%)}25%,100%{opacity:0;transform:translateY(-70%)}}
+
 .hk2 .hk-bth{height:clamp(180px,32vh,300px)}
 /* tuiles */
 .hk2 .hk-tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
