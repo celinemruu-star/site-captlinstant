@@ -5,6 +5,8 @@
 //   RESEND_KEY      clé API Resend, pour envoyer le lien de connexion par e-mail
 //   MAIL_FROM       expéditeur, ex. "Capt Studio <studio@captlinstant.fr>"
 //   SITE_URL        ex. https://captlinstant.fr
+// Liaison (Cloudflare > projet Pages > Paramètres > Liaisons) :
+//   USERS           espace KV qui garde les comptes (prénom, nom, mot de passe chiffré)
 
 const enc = new TextEncoder();
 const J = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -66,6 +68,31 @@ const isOn = (s) => !!s && ['active', 'trialing', 'past_due'].includes(s.status)
 const isPremPrice = (s) => !!s && !!s.items && (s.items.data || []).some((it) => it.price && it.price.unit_amount >= 1900);
 const isPrem = (s) => isOn(s) && isPremPrice(s);
 
+// ---------- Comptes avec mot de passe (stockés dans le KV USERS) ----------
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const normEmail = (e) => String(e || '').trim().toLowerCase();
+async function getUser(env, email) { if (!env.USERS) return null; const v = await env.USERS.get('user:' + email); return v ? JSON.parse(v) : null; }
+async function putUser(env, email, u) { await env.USERS.put('user:' + email, JSON.stringify(u)); }
+async function pwHash(password, saltB64) {
+  const salt = saltB64 ? Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0)) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256);
+  return { salt: btoa(String.fromCharCode(...salt)), hash: btoa(String.fromCharCode(...new Uint8Array(bits))) };
+}
+function sameStr(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+const pwOk = (pw) => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200;
+function splitName(n) { n = String(n || '').trim(); if (!n) return ['', '']; const i = n.indexOf(' '); return i < 0 ? [n, ''] : [n.slice(0, i), n.slice(i + 1)]; }
+async function sendMail(env, to, subject, html, replyTo) {
+  if (!env.RESEND_KEY) return false;
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify(Object.assign({ from: env.MAIL_FROM || 'Capt Studio <studio@captlinstant.fr>', to: [to], subject, html }, replyTo ? { reply_to: replyTo } : {})) });
+  return r.ok;
+}
+async function sessionFor(env, email) {
+  let cid = null; try { const acc = await findAccount(env, email); if (acc && acc.cus) cid = acc.cus.id; } catch (_) {}
+  return sign(env, { k: 'session', cid, email, exp: Date.now() + 60 * 24 * 3600e3 });
+}
+
 async function sessionFrom(req, env) {
   const h = req.headers.get('authorization') || '';
   return verify(env, h.replace(/^Bearer\s+/i, ''), 'session');
@@ -123,13 +150,87 @@ export async function onRequest(ctx) {
       return J({ ok: true, session: await newSession(env, cus), email: cus.email });
     }
 
+    // A. Connexion e-mail + mot de passe
+    if (path === '/auth/login' && req.method === 'POST') {
+      if (!env.USERS) return J({ error: 'Les comptes ne sont pas encore activés.' }, 503);
+      const email = normEmail(body.email), pw = String(body.password || '');
+      if (!EMAIL_RE.test(email) || !pw) return J({ error: 'Entre ton e-mail et ton mot de passe.' }, 400);
+      const lockKey = 'fail:' + email, fails = +(await env.USERS.get(lockKey) || 0);
+      if (fails >= 6) return J({ error: 'Trop d\'essais. Attends 15 minutes ou réinitialise ton mot de passe.' }, 429);
+      const u = await getUser(env, email);
+      if (!u || !u.hash) return J({ ok: false, reason: 'nopass' });
+      const h = await pwHash(pw, u.salt);
+      if (!sameStr(h.hash, u.hash)) { await env.USERS.put(lockKey, String(fails + 1), { expirationTtl: 900 }); return J({ error: 'E-mail ou mot de passe incorrect.' }, 401); }
+      await env.USERS.delete(lockKey);
+      return J({ ok: true, session: await sessionFor(env, email), email });
+    }
+
+    // B. Mot de passe oublié / première connexion : lien par e-mail (valable 1 h)
+    if (path === '/auth/reset' && req.method === 'POST') {
+      if (!env.USERS) return J({ error: 'Les comptes ne sont pas encore activés.' }, 503);
+      const email = normEmail(body.email);
+      if (!EMAIL_RE.test(email)) return J({ error: 'Adresse e-mail invalide.' }, 400);
+      const u = await getUser(env, email);
+      let known = !!u; if (!known) { try { const acc = await findAccount(env, email); known = !!(acc && acc.cus); } catch (_) {} }
+      if (known) {
+        const t = await sign(env, { k: 'reset', email, v: (u && u.v) || 0, exp: Date.now() + 3600e3 });
+        const link = site + '/?motdepasse=' + encodeURIComponent(t) + '#studio';
+        const first = !(u && u.hash);
+        await sendMail(env, email, first ? 'Crée ton mot de passe Capt Studio' : 'Réinitialise ton mot de passe Capt Studio',
+          '<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1E1915"><h2 style="margin:0 0 12px">' + (first ? 'Crée ton mot de passe' : 'Nouveau mot de passe') + '</h2>' +
+          '<p>' + (first ? 'Clique sur le bouton pour choisir ton mot de passe Capt Studio.' : 'Tu as demandé à changer ton mot de passe Capt Studio. Clique sur le bouton pour en choisir un nouveau.') + ' Le lien est valable 1 heure.</p>' +
+          '<p style="margin:26px 0"><a href="' + link + '" style="background:#D9805F;color:#fff;padding:13px 22px;border-radius:99px;text-decoration:none;font-weight:bold">Choisir mon mot de passe</a></p>' +
+          '<p style="color:#8A7F76;font-size:13px">Tu n\'as rien demandé ? Ignore cet e-mail, ton mot de passe ne change pas.</p></div>');
+      }
+      return J({ ok: true });
+    }
+
+    // C. Le lien de l'e-mail permet de choisir le mot de passe, puis connecte
+    if (path === '/auth/setpass' && req.method === 'POST') {
+      if (!env.USERS) return J({ error: 'Les comptes ne sont pas encore activés.' }, 503);
+      const p = await verify(env, body.token, 'reset');
+      if (!p) return J({ error: 'Ce lien a expiré. Demande un nouveau lien.' }, 401);
+      if (!pwOk(body.password)) return J({ error: 'Ton mot de passe doit faire au moins 8 caractères.' }, 400);
+      const u = (await getUser(env, p.email)) || { created: Date.now() };
+      if ((u.v || 0) !== (p.v || 0)) return J({ error: 'Ce lien a déjà servi. Demande un nouveau lien.' }, 401);
+      const h = await pwHash(body.password);
+      Object.assign(u, { salt: h.salt, hash: h.hash, v: (u.v || 0) + 1, pwAt: Date.now() });
+      await putUser(env, p.email, u); await env.USERS.delete('fail:' + p.email);
+      return J({ ok: true, session: await sessionFor(env, p.email), email: p.email });
+    }
+
     const s = await sessionFrom(req, env);
     if (!s) return J({ error: 'Connecte-toi pour voir ton compte.' }, 401);
+
+    // D. Mes informations (prénom, nom)
+    if (path === '/me/profile' && req.method === 'POST') {
+      if (!env.USERS) return J({ error: 'Les comptes ne sont pas encore activés.' }, 503);
+      const clean = (x) => String(x || '').replace(/[<>]/g, '').trim().slice(0, 60);
+      const u = (await getUser(env, s.email)) || { created: Date.now() };
+      u.first = clean(body.first); u.last = clean(body.last);
+      await putUser(env, s.email, u);
+      return J({ ok: true, first: u.first, last: u.last });
+    }
+
+    // E. Changer son mot de passe depuis Mon compte
+    if (path === '/me/password' && req.method === 'POST') {
+      if (!env.USERS) return J({ error: 'Les comptes ne sont pas encore activés.' }, 503);
+      if (!pwOk(body.password)) return J({ error: 'Ton nouveau mot de passe doit faire au moins 8 caractères.' }, 400);
+      const u = (await getUser(env, s.email)) || { created: Date.now() };
+      if (u.hash) { const h0 = await pwHash(String(body.current || ''), u.salt); if (!sameStr(h0.hash, u.hash)) return J({ error: 'Ton mot de passe actuel n\'est pas le bon.' }, 401); }
+      const h = await pwHash(body.password);
+      Object.assign(u, { salt: h.salt, hash: h.hash, v: (u.v || 0) + 1, pwAt: Date.now() });
+      await putUser(env, s.email, u);
+      return J({ ok: true });
+    }
 
     // 4. Les infos du compte
     if (path === '/account' && req.method === 'GET') {
       const acc = await findAccount(env, s.email);
-      const cus = acc ? acc.cus : await stripe(env, 'customers/' + s.cid);
+      const u = await getUser(env, s.email);
+      const profileOf = (cus) => { const sp = splitName(cus && cus.name); return { first: (u && u.first) || sp[0], last: (u && u.last) || sp[1], hasPassword: !!(u && u.hash), accounts: !!env.USERS }; };
+      if (!acc || !acc.cus) return J({ email: s.email, name: '', country: '', active: false, premium: false, status: 'none', cancelAtEnd: false, periodEnd: null, startDate: null, plan: null, card: null, invoices: [], profile: profileOf(null) });
+      const cus = acc.cus;
       const sub = acc && acc.sub;
       let card = null, item = null, invoices = [];
       if (sub) {
@@ -145,7 +246,7 @@ export async function onRequest(ctx) {
         active: isOn(sub), premium: isPrem(sub), status: sub ? sub.status : 'none', cancelAtEnd: !!(sub && sub.cancel_at_period_end),
         periodEnd: periodEnd || null, cancelAt: sub && (sub.cancel_at || null), startDate: sub && (sub.start_date || sub.created) || null,
         plan: item ? { name: isPremPrice(sub) ? 'Capt Studio Premium' : 'Capt Studio', premium: isPremPrice(sub), amount: item.price && item.price.unit_amount, currency: item.price && item.price.currency, interval: item.price && item.price.recurring && item.price.recurring.interval } : null,
-        card, invoices
+        card, invoices, profile: profileOf(cus)
       });
     }
 
