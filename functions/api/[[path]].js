@@ -109,6 +109,43 @@ export async function onRequest(ctx) {
   let body = {};
   if (req.method === 'POST') { try { body = await req.json(); } catch (_) { body = {}; } }
 
+  // Couverture publique d'un Reel Instagram (image d'aperçu du lien) pour copier ses couleurs
+  if (path === '/igcover' && req.method === 'GET') {
+    const raw = new URL(req.url).searchParams.get('u') || '';
+    const m = raw.match(/^https?:\/\/(?:www\.|m\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/);
+    if (!m) return J({ error: 'lien' }, 400);
+    const code = m[2], kind = m[1] === 'p' ? 'p' : 'reel';
+    const okImg = u => { try { const h = new URL(u).hostname; return /(^|\.)cdninstagram\.com$|(^|\.)fbcdn\.net$/.test(h); } catch (_) { return false; } };
+    const BS = String.fromCharCode(92), dec = s => s.split('&amp;').join('&').split(BS + 'u0026').join('&').split(BS + '/').join('/');
+    const tries = [
+      ['https://www.instagram.com/' + kind + '/' + code + '/', 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'],
+      ['https://www.instagram.com/' + kind + '/' + code + '/embed/captioned/', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'],
+      ['https://www.instagram.com/p/' + code + '/embed/', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1']
+    ];
+    let img = null;
+    for (const [u, ua] of tries) {
+      try {
+        const r = await fetch(u, { headers: { 'user-agent': ua, 'accept-language': 'fr-FR,fr;q=0.9' }, redirect: 'follow' });
+        if (!r.ok) continue;
+        const h = (await r.text()).slice(0, 600000);
+        const c = [];
+        let x = h.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i) || h.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i); if (x) c.push(dec(x[1]));
+        x = h.match(/class=["']EmbeddedMediaImage["'][^>]*src=["']([^"']+)/i) || h.match(/<img[^>]+class=["'][^"']*EmbeddedMediaImage[^"']*["'][^>]*src=["']([^"']+)/i); if (x) c.push(dec(x[1]));
+        x = h.match(/"display_url":"([^"]+)"/); if (x) c.push(dec(x[1]));
+        x = h.match(/"thumbnail_src":"([^"]+)"/); if (x) c.push(dec(x[1]));
+        img = c.find(okImg) || null;
+        if (img) break;
+      } catch (_) {}
+    }
+    if (!img) return J({ error: 'introuvable' }, 404);
+    const ir = await fetch(img, { headers: { 'user-agent': 'facebookexternalhit/1.1' } });
+    const ct = ir.headers.get('content-type') || '';
+    if (!ir.ok || !/^image\//.test(ct)) return J({ error: 'image' }, 502);
+    const buf = await ir.arrayBuffer();
+    if (buf.byteLength > 8e6) return J({ error: 'image' }, 502);
+    return new Response(buf, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=600' } });
+  }
+
   try {
     // 1. Demande d'un lien de connexion par e-mail
     if (path === '/login' && req.method === 'POST') {
