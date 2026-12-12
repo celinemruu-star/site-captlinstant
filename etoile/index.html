@@ -3580,6 +3580,17 @@ delBox(false)+
 .hk-cheer{position:relative;width:100%;max-width:520px;min-height:48px;padding:12px 18px;border-radius:16px;background:linear-gradient(120deg,var(--tint),#fff 70%);border:1px solid var(--line)}
 .hk-cheer p{position:absolute;left:18px;right:18px;top:50%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 15.5px/1.35 var(--disp,inherit);opacity:0;transform:translateY(-50%);animation:hkCheer var(--dur) linear infinite;animation-delay:calc(var(--k) * 4s)}
 @keyframes hkCheer{0%{opacity:0;transform:translateY(-30%)}3%,22%{opacity:1;transform:translateY(-50%)}25%,100%{opacity:0;transform:translateY(-70%)}}
+@media (max-width:600px){
+  .hk2 .hk-head{flex-wrap:nowrap;align-items:flex-end}.hk2 .hk-head h1{font-size:26px;line-height:1.1}.hk2 .hk-go{display:none}
+  .hk2 .hk-how{padding:18px 16px;border-radius:24px;gap:14px}.hk2 .hk-hhead h2{font-size:21px}
+  .hk2 .hk-done .hk-hhead p,.hk2 .hk-done .hk-ring{display:none}
+  .hk2 .hk-done .hk-body{grid-template-columns:1fr;gap:16px}
+  .hk2 .hk-done .hk-demo{display:block;order:-1;padding:0}.hk2 .hk-done .hk-bth{height:300px;margin:0 auto;border-radius:18px;box-shadow:0 12px 30px rgba(40,20,10,.18)}
+  .hk2 .hk-resume{gap:12px;justify-items:stretch}.hk-path,.hk-cheer{max-width:none}.hk-cheer p{font-size:14.5px}
+  .hk2 .hk-done .hk-acts{display:grid;grid-template-columns:1fr;gap:10px}.hk2 .hk-done .hk-acts>*{justify-content:center;width:100%;box-sizing:border-box}
+  .hk2 .hk-li{padding:12px}.hk2 .hk-ring{width:58px;height:58px}.hk2 .hk-ring span{width:47px;height:47px;font-size:14px}
+  .hk2 .hk-tiles{gap:10px}.hk2 .hk-tile{padding:12px;border-radius:18px;gap:10px;min-height:0;grid-template-columns:auto minmax(0,1fr);align-items:center}.hk2 .hk-tile small{display:none}.hk2 .hk-tiles .hk-tile b{font-size:15px!important;line-height:1.15}.hk2 .hk-tiles .hk-tile .ic{width:34px!important;height:34px!important;flex:none}
+}
 
 .hk2 .hk-bth{height:clamp(180px,32vh,300px)}
 /* tuiles */
