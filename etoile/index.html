@@ -2966,12 +2966,12 @@ body.cs-on > nav, body.cs-on > footer, body.cs-on .kitfloat, body.cs-on #langBtn
   function homeDays(){ var td=new Date().toISOString().slice(0,10), L=store('csDays')||[]; if(L[L.length-1]!==td){ L.push(td); L=L.slice(-60); store('csDays',L); }
     var n=0, d=new Date(); for(;;){ var k=d.toISOString().slice(0,10); if(L.indexOf(k)<0) break; n++; d.setDate(d.getDate()-1); } return n; }
   function homePath(pr,nv){ var st=homeDays(), nk=P.caps?P.caps.length:0;
-    var C=[T('Plus qu\'un export et ta vidéo est prête à poster 🎬','One export away from a video ready to post 🎬'),
-      nk?T('Tes '+nk+' sous-titres sont posés : un dernier coup d\'œil et c\'est parti.','Your '+nk+' captions are in: one last look and go.'):T('Tes sous-titres t\'attendent : vérifie-les et c\'est parti.','Your captions are waiting: check them and go.'),
-      pr?T('Allez '+pr+', on la termine ? ✨','Come on '+pr+', shall we finish it? ✨'):T('Allez, on la termine ? ✨','Come on, shall we finish it? ✨')];
-    if(st>=2) C.push(T('🔥 '+st+' jours de suite dans ton studio, tu tiens le rythme !','🔥 '+st+' days in a row in your studio, keep it up!'));
-    if(nv) C.push(T('Déjà '+nv+' vidéo'+(nv>1?'s':'')+' montée'+(nv>1?'s':'')+' ici. Continue comme ça !','Already '+nv+' video'+(nv>1?'s':'')+' edited here. Keep going!'));
-    C.push(T('Une vidéo par semaine, c\'est déjà énorme. Tu es sur la bonne voie.','One video a week is already huge. You\'re on the right track.'));
+    var C=[T('Plus qu\'un export ! 🎬','One export left! 🎬'),
+      nk?T('Tes sous-titres sont prêts ✨','Your captions are ready ✨'):T('Vérifie tes sous-titres ✨','Check your captions ✨'),
+      pr?T('Allez '+pr+', on finit ? 💪','Come on '+pr+', let\'s finish 💪'):T('Allez, on finit ? 💪','Come on, let\'s finish 💪')];
+    if(st>=2) C.push(T('🔥 '+st+' jours de suite !','🔥 '+st+' days in a row!'));
+    if(nv) C.push(T('Déjà '+nv+' vidéo'+(nv>1?'s':'')+' montée'+(nv>1?'s':'')+' !','Already '+nv+' video'+(nv>1?'s':'')+'!'));
+    C.push(T('Tu es sur la bonne voie !','You\'re on the right track!'));
     var off=Math.floor(Date.now()/864e5)%C.length; C=C.slice(off).concat(C.slice(0,off)).slice(0,4); var dur=C.length*4;
     var steps=[[T('Importée','Imported'),'ok'],[T('Vérifie','Check'),'on'],[T('Exporte','Export'),'']];
     return '<div class="hk-path" aria-label="'+T('Étape 2 sur 3 : vérifier','Step 2 of 3: check')+'"><div class="hk-line"><i></i></div>'+steps.map(function(s,k){ return '<div class="hk-st '+s[1]+'" style="--d:'+(k*.35+.2)+'s"><span>'+(s[1]==='ok'?'✓':k+1)+'</span><b>'+s[0]+'</b>'+(s[1]==='on'?'<small>'+T('tu es ici','you are here')+'</small>':'')+'</div>'; }).join('')+'</div>'+
@@ -3575,8 +3575,8 @@ delBox(false)+
 .hk-st.ok span{background:var(--acc);border-color:var(--acc);color:#fff}.hk-st.on span{border-color:var(--acc);color:var(--acc);animation:hkPulse 1.8s ease-in-out infinite}
 @keyframes hkPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,128,95,.45)}50%{box-shadow:0 0 0 9px rgba(217,128,95,0)}}
 .hk-st b{font-size:14px}.hk-st.on b{color:var(--acc)}.hk-st small{font:500 10.5px/1 var(--mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-.hk-cheer{position:relative;width:100%;max-width:520px;min-height:56px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,var(--tint),#fff 70%);border:1px solid var(--line)}
-.hk-cheer p{position:absolute;left:18px;right:18px;top:50%;margin:0;font:600 15.5px/1.35 var(--disp,inherit);opacity:0;transform:translateY(-50%);animation:hkCheer var(--dur) linear infinite;animation-delay:calc(var(--k) * 4s)}
+.hk-cheer{position:relative;width:100%;max-width:520px;min-height:48px;padding:12px 18px;border-radius:16px;background:linear-gradient(120deg,var(--tint),#fff 70%);border:1px solid var(--line)}
+.hk-cheer p{position:absolute;left:18px;right:18px;top:50%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 15.5px/1.35 var(--disp,inherit);opacity:0;transform:translateY(-50%);animation:hkCheer var(--dur) linear infinite;animation-delay:calc(var(--k) * 4s)}
 @keyframes hkCheer{0%{opacity:0;transform:translateY(-30%)}3%,22%{opacity:1;transform:translateY(-50%)}25%,100%{opacity:0;transform:translateY(-70%)}}
 
 .hk2 .hk-bth{height:clamp(180px,32vh,300px)}
